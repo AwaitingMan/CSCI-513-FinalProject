@@ -1,0 +1,634 @@
+% references.bib -- CSCI 513 Heterogeneous UAV Swarm SAR project
+% Built 2026-10-31 by the related-work research agent.
+%
+% RULES (T-DEL-2): every entry below was found in this session by web search
+% (and, where noted, by reading a project README on GitHub). The `note` field
+% records WHERE it was confirmed. No metadata API (Crossref, doi.org,
+% Semantic Scholar, DBLP, OpenAlex) was reachable from this environment, so
+% DOIs were NOT resolved by machine. Before the final report, run a link check
+% on every `doi`/`url` from a normal network (T-DEL-2).
+%
+% Author given names are included only where a source in this session showed
+% them; otherwise only surnames/initials are given. Fields we could not confirm
+% (pages, DOI) are omitted rather than guessed.
+
+% ======================================================================
+% (a) UAV / multi-UAV search and rescue
+% ======================================================================
+
+@article{lyu2023uavsar,
+  author  = {Lyu, Mingyang and Zhao, Yibo and Huang, Chao and Huang, Hailong},
+  title   = {Unmanned Aerial Vehicles for Search and Rescue: A Survey},
+  journal = {Remote Sensing},
+  volume  = {15},
+  number  = {13},
+  pages   = {3266},
+  year    = {2023},
+  doi     = {10.3390/rs15133266},
+  url     = {https://www.mdpi.com/2072-4292/15/13/3266},
+  note    = {Confirmed via web search: https://www.mdpi.com/2072-4292/15/13/3266 and https://research.polyu.edu.hk/en/publications/unmanned-aerial-vehicles-for-search-and-rescue-a-survey/}
+}
+
+@article{queralta2020collaborative,
+  author  = {Pe{\~n}a Queralta, Jorge and Taipalmaa and Pullinen and Sarker and Gia and Tenhunen and Gabbouj and Raitoharju and Westerlund},
+  title   = {Collaborative Multi-Robot Search and Rescue: Planning, Coordination, Perception, and Active Vision},
+  journal = {IEEE Access},
+  volume  = {8},
+  pages   = {191617--191643},
+  year    = {2020},
+  doi     = {10.1109/ACCESS.2020.3030190},
+  url     = {https://ieeexplore.ieee.org/document/9220149},
+  note    = {Confirmed via web search: https://trepo.tuni.fi/bitstream/10024/127921/1/09220149_Collaborative_Multi_Robot_Search_and_Rescue.pdf and https://research.utu.fi/converis/portal/detail/Publication/50080855 . Co-author given names not shown in sources.}
+}
+
+@inproceedings{scherer2015autonomous,
+  author    = {Scherer, J{\"u}rgen and Yahyanejad, Saeed and Hayat, Samira and Yanmaz, Evsen and Andre, Torsten and Khan, Asif and Vukadinovic, Vladimir and Bettstetter, Christian and Hellwagner, Hermann and Rinner, Bernhard},
+  title     = {An Autonomous Multi-{UAV} System for Search and Rescue},
+  booktitle = {Proceedings of the First Workshop on Micro Aerial Vehicle Networks, Systems, and Applications for Civilian Use (DroNet '15)},
+  pages     = {33--38},
+  year      = {2015},
+  doi       = {10.1145/2750675.2750683},
+  url       = {https://pervasive.uni-klu.ac.at/BR/pubs/2015/Scherer_DRONET2015.pdf},
+  note      = {Confirmed via web search: author PDF https://pervasive.uni-klu.ac.at/BR/pubs/2015/Scherer_DRONET2015.pdf ; author list and pages from DBLP listing https://dblp.dagstuhl.de/pid/14/2395.html . Booktitle wording follows the DroNet'15 workshop name; check against ACM page.}
+}
+
+@article{alotaibi2019lsar,
+  author  = {Alotaibi, Ebtehal Turki and Alqefari, Shahad Saleh and Koubaa, Anis},
+  title   = {{LSAR}: Multi-{UAV} Collaboration for Search and Rescue Missions},
+  journal = {IEEE Access},
+  volume  = {7},
+  pages   = {55817--55832},
+  year    = {2019},
+  doi     = {10.1109/ACCESS.2019.2912306},
+  url     = {https://ieeexplore.ieee.org/document/8695011},
+  note    = {Confirmed via web search: https://recipp.ipp.pt/entities/publication/4bc9b646-ba7e-489b-b9a6-d542c579fc21/full}
+}
+
+@inproceedings{hayat2017multiobjective,
+  author    = {Hayat, Samira and Yanmaz, Evsen and Brown, Timothy X. and Bettstetter, Christian},
+  title     = {Multi-objective {UAV} Path Planning for Search and Rescue},
+  booktitle = {IEEE International Conference on Robotics and Automation (ICRA)},
+  pages     = {5569--5574},
+  year      = {2017},
+  url       = {https://dblp.uni-trier.de/pid/154/3640.html},
+  note      = {Confirmed via web search (DBLP listing https://dblp.uni-trier.de/pid/154/3640.html and AAU record https://campus.aau.at/cris/vortrag/0f4de0c95e8648b5015e946693d70080). DOI not confirmed in this session.}
+}
+
+@inproceedings{waharte2009coordinated,
+  author    = {Waharte, Sonia and Trigoni, Niki and Julier, Simon J.},
+  title     = {Coordinated Search with a Swarm of {UAVs}},
+  booktitle = {6th Annual IEEE Communications Society Conference on Sensor, Mesh and Ad Hoc Communications and Networks Workshops (SECON Workshops)},
+  year      = {2009},
+  url       = {https://www.cs.ox.ac.uk/publications/publication3093-abstract.html},
+  note      = {Confirmed via web search: https://www.cs.ox.ac.uk/publications/publication3093-abstract.html . DOI 10.1109/sahcnw.2009.5172925 seen only on an aggregator -- UNCERTAIN, so omitted.}
+}
+
+% ======================================================================
+% (b) Heterogeneous teams, coordinator / worker architectures
+% ======================================================================
+
+@inproceedings{surmann2019integration,
+  author    = {Surmann, Hartmut and Worst, Rainer and Buschmann, Tim and Leinweber, Artur and Schmitz, Alexander and Senkowski, Gerhard and Goddemeier, Niklas},
+  title     = {Integration of {UAVs} in Urban Search and Rescue Missions},
+  booktitle = {IEEE International Symposium on Safety, Security, and Rescue Robotics (SSRR)},
+  pages     = {203--209},
+  year      = {2019},
+  doi       = {10.1109/SSRR.2019.8848940},
+  url       = {https://opus4.kobv.de/opus4-w-hs/frontdoor/index/index/year/2020/docId/3642},
+  note      = {Confirmed via web search: https://opus4.kobv.de/opus4-w-hs/frontdoor/index/index/year/2020/docId/3642 ; pages from DBLP https://dblp.org/pid/87/7005}
+}
+
+@article{gunn2015dynamic,
+  author  = {Gunn, Tyler and Anderson, John},
+  title   = {Dynamic Heterogeneous Team Formation for Robotic Urban Search and Rescue},
+  journal = {Journal of Computer and System Sciences},
+  volume  = {81},
+  number  = {3},
+  pages   = {553--567},
+  year    = {2015},
+  doi     = {10.1016/j.jcss.2014.11.009},
+  url     = {https://aalab.cs.umanitoba.ca/aalab/publications/Year/2015.complete.html},
+  note    = {Confirmed via web search: https://aalab.cs.umanitoba.ca/aalab/publications/Year/2015.complete.html and https://mspace.lib.umanitoba.ca/xmlui/handle/1993/5217}
+}
+
+@article{maza2011experimental,
+  author  = {Maza and Caballero and Capit{\'a}n and Mart{\'i}nez-de-Dios and Ollero},
+  title   = {Experimental Results in Multi-{UAV} Coordination for Disaster Management and Civil Security Applications},
+  journal = {Journal of Intelligent and Robotic Systems},
+  volume  = {61},
+  number  = {1--4},
+  pages   = {563--585},
+  year    = {2011},
+  doi     = {10.1007/s10846-010-9497-5},
+  url     = {https://investiga.upo.es/documentos/61abbf9e312acb289f76aa6c},
+  note    = {Confirmed via web search: https://investiga.upo.es/documentos/61abbf9e312acb289f76aa6c . Given names not shown in sources (add from publisher page).}
+}
+
+% ======================================================================
+% (c) Aerial person detection for SAR: datasets and detectors
+% ======================================================================
+
+@article{bozicstulic2019heridal,
+  author  = {Bo{\v z}i{\'c}-{\v S}tuli{\'c}, D. and Maru{\v s}i{\'c}, {\v Z}. and Gotovac, S.},
+  title   = {Deep Learning Approach in Aerial Imagery for Supporting Land Search and Rescue Missions},
+  journal = {International Journal of Computer Vision},
+  volume  = {127},
+  pages   = {1256--1278},
+  year    = {2019},
+  doi     = {10.1007/s11263-019-01177-1},
+  url     = {https://link.springer.com/doi/10.1007/s11263-019-01177-1},
+  note    = {HERIDAL dataset paper. Confirmed via web search: https://www.bib.irb.hr/994954 and https://link.springer.com/doi/10.1007/s11263-019-01177-1}
+}
+
+@article{sambolek2021sard,
+  author  = {Sambolek, Sasa and Ivasic-Kos, Marina},
+  title   = {Automatic Person Detection in Search and Rescue Operations Using Deep {CNN} Detectors},
+  journal = {IEEE Access},
+  volume  = {9},
+  pages   = {37905--37922},
+  year    = {2021},
+  doi     = {10.1109/ACCESS.2021.3063681},
+  url     = {https://ieee-dataport.org/documents/search-and-rescue-image-dataset-person-detection-sard},
+  note    = {SARD dataset paper. Confirmed via web search: https://ieee-dataport.org/documents/search-and-rescue-image-dataset-person-detection-sard and https://doaj.org/article/d60a84a3ce864bf4a1d5a41efdbe6ca0}
+}
+
+@misc{sambolek2021sarddata,
+  author       = {Sambolek, Sasa and Ivasic-Kos, Marina},
+  title        = {Search and Rescue Image Dataset for Person Detection ({SARD})},
+  howpublished = {IEEE DataPort},
+  year         = {2021},
+  doi          = {10.21227/ahxm-k331},
+  url          = {https://ieee-dataport.org/documents/search-and-rescue-image-dataset-person-detection-sard},
+  note         = {Confirmed via web search at the URL above. Year taken from companion paper; check on DataPort.}
+}
+
+@article{zhu2022visdrone,
+  author  = {Zhu, Pengfei and Wen, Longyin and Du, Dawei and Bian, Xiao and Fan, Heng and Hu, Qinghua and Ling, Haibin},
+  title   = {Detection and Tracking Meet Drones Challenge},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume  = {44},
+  number  = {11},
+  pages   = {7380--7399},
+  year    = {2022},
+  doi     = {10.1109/TPAMI.2021.3119563},
+  url     = {https://ieeexplore.ieee.org/abstract/document/9573394},
+  note    = {VisDrone. Bibliographic data from the official README https://raw.githubusercontent.com/VisDrone/VisDrone-Dataset/master/README.md (lists year 2021 = online date) and web search (IEEE Xplore 9573394; arXiv 2001.06303). DOI seen in a third-party reference list only.}
+}
+
+@inproceedings{yu2020scalematch,
+  author    = {Yu, Xuehui and Gong, Yuqi and Jiang, Nan and Ye, Qixiang and Han, Zhenjun},
+  title     = {Scale Match for Tiny Person Detection},
+  booktitle = {IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+  pages     = {1257--1265},
+  year      = {2020},
+  url       = {https://openaccess.thecvf.com/content_WACV_2020/html/Yu_Scale_Match_for_Tiny_Person_Detection_WACV_2020_paper.html},
+  note      = {TinyPerson dataset. Confirmed via web search (CVF open access page) and official README https://raw.githubusercontent.com/ucas-vg/TinyBenchmark/master/README.md . Preprint arXiv:1912.10664.}
+}
+
+@inproceedings{broyles2022wisard,
+  author    = {Broyles, Daniel and Hayner, Christopher R. and Leung, Karen},
+  title     = {{WiSARD}: A Labeled Visual and Thermal Image Dataset for Wilderness Search and Rescue},
+  booktitle = {IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  pages     = {9467--9474},
+  year      = {2022},
+  doi       = {10.1109/IROS47612.2022.9981298},
+  url       = {https://sites.google.com/uw.edu/wisard/},
+  note      = {Confirmed via web search: https://depts.washington.edu/ctrl/papers/BroylesHaynerIROS22 and arXiv 2309.04453}
+}
+
+@inproceedings{redmon2016yolo,
+  author    = {Redmon and Divvala and Girshick and Farhadi},
+  title     = {You Only Look Once: Unified, Real-Time Object Detection},
+  booktitle = {IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {779--788},
+  year      = {2016},
+  doi       = {10.1109/CVPR.2016.91},
+  url       = {https://openaccess.thecvf.com/content_cvpr_2016/html/Redmon_You_Only_Look_CVPR_2016_paper.html},
+  note      = {Confirmed via web search (CVF open access page; DOI from mlanthology.org/cvpr/2016/redmon2016cvpr-you).}
+}
+
+@misc{jocher2023yolov8,
+  author       = {Jocher, Glenn and Chaurasia, Ayush and Qiu, Jing},
+  title        = {Ultralytics {YOLOv8}},
+  version      = {8.0.0},
+  year         = {2023},
+  howpublished = {Software, \url{https://github.com/ultralytics/ultralytics}},
+  url          = {https://github.com/ultralytics/ultralytics},
+  note         = {Software citation as recommended at https://docs.ultralytics.com/yolov8 (confirmed via web search). No paper exists. Cite only if the perception agent actually uses Ultralytics.}
+}
+
+% ======================================================================
+% (d) Target geolocation from UAV imagery and multi-observation fusion
+% ======================================================================
+
+@article{barber2006vision,
+  author  = {Barber, D. and Redding, J. and McLain, T. and Beard, R. and Taylor, C.},
+  title   = {Vision-based Target Geo-location using a Fixed-wing Miniature Air Vehicle},
+  journal = {Journal of Intelligent and Robotic Systems},
+  volume  = {47},
+  number  = {4},
+  pages   = {361--382},
+  year    = {2006},
+  doi     = {10.1007/s10846-006-9088-7},
+  url     = {https://scholarsarchive.byu.edu/facpub/1502},
+  note    = {Confirmed via web search: https://scholarsarchive.byu.edu/facpub/1502}
+}
+
+@inproceedings{rudol2008human,
+  author    = {Rudol, Piotr and Doherty, Patrick},
+  title     = {Human Body Detection and Geolocalization for {UAV} Search and Rescue Missions Using Color and Thermal Imagery},
+  booktitle = {IEEE Aerospace Conference},
+  year      = {2008},
+  url       = {https://www.ida.liu.se/divisions/aiics/publications/AEROCONF-2008-Human-Body-Detection.pdf},
+  note      = {Paper PDF confirmed via web search at the URL above. Venue inferred from the hosting file name (AEROCONF-2008); DOI/pages not confirmed -- PARTIALLY VERIFIED.}
+}
+
+@misc{rudol2024fusion,
+  author       = {Rudol, Piotr and Doherty, Patrick and Wzorek, Mariusz and Sombattheera, Chattrakul},
+  title        = {{UAV}-Based Human Body Detector Selection and Fusion for Geolocated Saliency Map Generation},
+  howpublished = {arXiv preprint arXiv:2408.16501},
+  year         = {2024},
+  url          = {https://arxiv.org/abs/2408.16501},
+  note         = {Confirmed via web search: https://arxiv.org/abs/2408.16501v1 (preprint; no peer-reviewed venue found).}
+}
+
+@inproceedings{bourgault2003optimal,
+  author    = {Bourgault, Fr{\'e}d{\'e}ric and Furukawa, Tomonari and Durrant-Whyte, Hugh F.},
+  title     = {Optimal Search for a Lost Target in a {Bayesian} World},
+  booktitle = {Field and Service Robotics (FSR 2003)},
+  publisher = {Springer},
+  pages     = {209--222},
+  year      = {2003},
+  doi       = {10.1007/10991459_21},
+  url       = {https://api.crossref.org/works/10.1007%2F10991459_21},
+  note      = {Confirmed via web search (Crossref record surfaced by search engine; DBLP lists FSR 2003). Proceedings published 2006 in Springer Tracts in Advanced Robotics -- volume number not confirmed.}
+}
+
+% ======================================================================
+% (e) Coverage path planning and multi-robot task allocation
+% ======================================================================
+
+@inproceedings{choset1997boustrophedon,
+  author    = {Choset, Howie and Pignon, Philippe},
+  title     = {Coverage Path Planning: The Boustrophedon Cellular Decomposition},
+  booktitle = {Proceedings of the 1st International Conference on Field and Service Robotics (FSR '97)},
+  pages     = {216--222},
+  year      = {1997},
+  url       = {https://www.ri.cmu.edu/publications/coverage-path-planning-the-boustrophedon-decomposition},
+  note      = {Confirmed via web search: CMU RI page above and PDF https://publications.ri.cmu.edu/storage/publications/pub_files/pub1/choset_howie_1997_5/choset_howie_1997_5.pdf (CMU page title says 'Boustrophedon Decomposition').}
+}
+
+@article{galceran2013survey,
+  author  = {Galceran, Enric and Carreras, Marc},
+  title   = {A Survey on Coverage Path Planning for Robotics},
+  journal = {Robotics and Autonomous Systems},
+  volume  = {61},
+  number  = {12},
+  pages   = {1258--1276},
+  year    = {2013},
+  doi     = {10.1016/j.robot.2013.09.004},
+  url     = {https://dugi-doc.udg.edu/handle/10256/9088},
+  note    = {Confirmed via web search: https://dugi-doc.udg.edu/handle/10256/9088}
+}
+
+@article{kapoutsis2017darp,
+  author  = {Kapoutsis, Athanasios Ch. and Chatzichristofis, Savvas A. and Kosmatopoulos, Elias B.},
+  title   = {{DARP}: Divide Areas Algorithm for Optimal Multi-Robot Coverage Path Planning},
+  journal = {Journal of Intelligent \& Robotic Systems},
+  volume  = {86},
+  number  = {3--4},
+  year    = {2017},
+  doi     = {10.1007/s10846-016-0461-x},
+  url     = {https://github.com/alice-st/DARP},
+  note    = {Confirmed via web search: https://hephaestus.nup.ac.cy/handle/11728/10138 ; implementation https://github.com/alice-st/DARP}
+}
+
+@article{choi2009cbba,
+  author  = {Choi, Han-Lim and Brunet, Luc and How, Jonathan P.},
+  title   = {Consensus-Based Decentralized Auctions for Robust Task Allocation},
+  journal = {IEEE Transactions on Robotics},
+  volume  = {25},
+  number  = {4},
+  pages   = {912--926},
+  year    = {2009},
+  doi     = {10.1109/TRO.2009.2022423},
+  url     = {https://dspace.mit.edu/handle/1721.1/52330},
+  note    = {Confirmed via web search: https://dspace.mit.edu/handle/1721.1/52330}
+}
+
+@article{gerkey2004taxonomy,
+  author  = {Gerkey, Brian P. and Matari{\'c}, Maja J.},
+  title   = {A Formal Analysis and Taxonomy of Task Allocation in Multi-Robot Systems},
+  journal = {The International Journal of Robotics Research},
+  volume  = {23},
+  number  = {9},
+  pages   = {939--954},
+  year    = {2004},
+  doi     = {10.1177/0278364904045564},
+  url     = {https://robotics.usc.edu/publications/347},
+  note    = {Confirmed via web search: https://robotics.usc.edu/publications/347}
+}
+
+@article{dias2006market,
+  author  = {Dias, M. Bernardine and Zlot, Robert Michael and Kalra, Nidhi and Stentz, Anthony},
+  title   = {Market-Based Multirobot Coordination: A Survey and Analysis},
+  journal = {Proceedings of the IEEE},
+  volume  = {94},
+  number  = {7},
+  pages   = {1257--1270},
+  year    = {2006},
+  url     = {https://www.ri.cmu.edu/publications/market-based-multirobot-coordination-a-survey-and-analysis-2},
+  note    = {Confirmed via web search at the CMU RI page above. DOI not confirmed in this session.}
+}
+
+% ======================================================================
+% (f) Signal Temporal Logic, robustness, monitoring, falsification
+% ======================================================================
+
+@inproceedings{maler2004monitoring,
+  author    = {Maler, Oded and Nickovic, Dejan},
+  title     = {Monitoring Temporal Properties of Continuous Signals},
+  booktitle = {Formal Techniques, Modelling and Analysis of Timed and Fault-Tolerant Systems (FORMATS/FTRTFT 2004)},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {3253},
+  pages     = {152--166},
+  publisher = {Springer},
+  year      = {2004},
+  doi       = {10.1007/978-3-540-30206-3_12},
+  url       = {https://research-explorer.ista.ac.at/record/4372},
+  note      = {Confirmed via web search: https://research-explorer.ista.ac.at/record/4372 and https://people.irisa.fr/Nicolas.Markey/biblio/formats2004-MN}
+}
+
+@article{fainekos2009robustness,
+  author  = {Fainekos, Georgios E. and Pappas, George J.},
+  title   = {Robustness of Temporal Logic Specifications for Continuous-Time Signals},
+  journal = {Theoretical Computer Science},
+  volume  = {410},
+  number  = {42},
+  pages   = {4262--4291},
+  year    = {2009},
+  url     = {https://drops.dagstuhl.de/opus/volltexte/2016/6550},
+  note    = {Bibliographic data confirmed only via reference lists found by web search (e.g. Dagstuhl paper https://drops.dagstuhl.de/opus/volltexte/2016/6550). Publisher page/DOI NOT confirmed in this session -- add DOI after checking ScienceDirect.}
+}
+
+@inproceedings{donze2010robust,
+  author    = {Donz{\'e}, Alexandre and Maler, Oded},
+  title     = {Robust Satisfaction of Temporal Logic over Real-Valued Signals},
+  booktitle = {Formal Modeling and Analysis of Timed Systems (FORMATS 2010)},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {6246},
+  pages     = {92--106},
+  publisher = {Springer},
+  year      = {2010},
+  doi       = {10.1007/978-3-642-15297-9_9},
+  url       = {https://doi.org/10.1007/978-3-642-15297-9_9},
+  note      = {Confirmed via web search (doi.org link and https://ptolemy.berkeley.edu/projects/chess/pubs/855.html).}
+}
+
+@inproceedings{donze2010breach,
+  author    = {Donz{\'e}, Alexandre},
+  title     = {Breach, A Toolbox for Verification and Parameter Synthesis of Hybrid Systems},
+  booktitle = {Computer Aided Verification (CAV 2010)},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {6174},
+  pages     = {162--166},
+  publisher = {Springer},
+  year      = {2010},
+  doi       = {10.1007/978-3-642-14295-6_17},
+  url       = {https://dblp.dagstuhl.de/db/conf/cav/cav2010.html},
+  note      = {Confirmed via web search (DBLP CAV 2010 TOC lists it as an invited tool paper, pp. 162-166; DOI from Altmetric https://link.altmetric.com/details/8721626).}
+}
+
+@inproceedings{annapureddy2011staliro,
+  author    = {Annapureddy, Yashwant and Liu, Che and Fainekos, Georgios and Sankaranarayanan, Sriram},
+  title     = {{S-TaLiRo}: A Tool for Temporal Logic Falsification for Hybrid Systems},
+  booktitle = {Tools and Algorithms for the Construction and Analysis of Systems (TACAS 2011)},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {6605},
+  publisher = {Springer},
+  year      = {2011},
+  url       = {https://home.cs.colorado.edu/~srirams/papers/sTaliro-tacas11.pdf},
+  note      = {Confirmed via web search: author PDF above and https://plv.colorado.edu/papers/staliro-tool-paper.html . Pages/DOI not confirmed.}
+}
+
+@misc{thibeault2021psytaliro,
+  author       = {Thibeault, Quinn and Anderson, Jacob and Chandratre, Aniruddh and Pedrielli, Giulia and Fainekos, Georgios},
+  title        = {{PSY-TaLiRo}: A {Python} Toolbox for Search-Based Test Generation for Cyber-Physical Systems},
+  year         = {2021},
+  doi          = {10.48550/ARXIV.2106.02200},
+  url          = {https://arxiv.org/abs/2106.02200},
+  note         = {Citation as given in the official README https://github.com/cpslab-asu/psy-taliro/blob/main/README.md (fetched). Also published at FMICS 2021, LNCS 12863, pp. 223--231 (per web search summary; publisher DOI not confirmed).}
+}
+
+@inproceedings{nickovic2020rtamt,
+  author    = {Nickovic, Dejan and Yamaguchi, Tomoya},
+  title     = {{RTAMT}: Online Robustness Monitors from {STL}},
+  booktitle = {Automated Technology for Verification and Analysis (ATVA 2020)},
+  series    = {Lecture Notes in Computer Science},
+  pages     = {564--571},
+  publisher = {Springer},
+  year      = {2020},
+  doi       = {10.1007/978-3-030-59152-6_34},
+  url       = {https://arxiv.org/abs/2005.11827},
+  note      = {Confirmed via web search: https://portal.effra.eu/result/show/7266 ; preprint arXiv:2005.11827; tool https://github.com/nickovic/rtamt}
+}
+
+@inproceedings{menghi2023archcomp,
+  author    = {Menghi, Claudio and others},
+  title     = {{ARCH-COMP} 2023 Category Report: Falsification},
+  booktitle = {Proceedings of the 10th International Workshop on Applied Verification of Continuous and Hybrid Systems (ARCH23)},
+  series    = {EPiC Series in Computing},
+  volume    = {96},
+  pages     = {151--169},
+  publisher = {EasyChair},
+  year      = {2023},
+  doi       = {10.29007/6nqs},
+  url       = {https://easychair.org/publications/paper/wFh9},
+  note      = {Confirmed via web search: https://easychair.org/publications/paper/wFh9 and https://research.fi/en/results/publication/0680595523 . 15 authors; list the rest from EasyChair.}
+}
+
+@incollection{bartocci2018survey,
+  author    = {Bartocci and Deshmukh, Jyotirmoy and Donz{\'e}, Alexandre and Fainekos, Georgios and Maler, Oded and Ni{\v c}kovi{\'c}, Dejan and Sankaranarayanan, Sriram},
+  title     = {Specification-Based Monitoring of Cyber-Physical Systems: A Survey on Theory, Tools and Applications},
+  booktitle = {Lectures on Runtime Verification: Introductory and Advanced Topics},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {10457},
+  pages     = {135--175},
+  publisher = {Springer},
+  year      = {2018},
+  doi       = {10.1007/978-3-319-75632-5_5},
+  url       = {https://asu.elsevierpure.com/en/publications/specification-based-monitoring-of-cyber-physical-systems-a-survey},
+  note      = {Confirmed via web search at the URL above and https://repositum.tuwien.at/handle/20.500.12708/29840 . First author's given name not shown in sources.}
+}
+
+@article{deshmukh2017robust,
+  author  = {Deshmukh, J. and Donz{\'e}, A. and Ghosh, S. and Jin, X. and Juniwal, G. and Seshia, S.},
+  title   = {Robust Online Monitoring of Signal Temporal Logic},
+  journal = {Formal Methods in System Design},
+  volume  = {51},
+  number  = {1},
+  pages   = {5--30},
+  year    = {2017},
+  url     = {https://people.eecs.berkeley.edu/~sseshia/pubs/b2hd-deshmukh-fmsd17.html},
+  note    = {Confirmed via web search (Berkeley page above; reference lists give 51(1):5-30). Earlier version RV 2015; preprint arXiv:1506.08234. DOI not confirmed. Note: first author teaches CSCI 513.}
+}
+
+@article{corso2021survey,
+  author  = {Corso, Anthony and Moss, Robert J. and Koren, Mark and Lee, Ritchie and Kochenderfer, Mykel J.},
+  title   = {A Survey of Algorithms for Black-Box Safety Validation of Cyber-Physical Systems},
+  journal = {Journal of Artificial Intelligence Research},
+  volume  = {72},
+  pages   = {377--428},
+  year    = {2021},
+  doi     = {10.1613/jair.1.12716},
+  url     = {https://jair.org/index.php/jair/article/view/12716},
+  note    = {Confirmed via web search at the JAIR URL above.}
+}
+
+@inproceedings{raman2014mpc,
+  author    = {Raman and Donz{\'e} and Maasoumy and Murray and Sangiovanni-Vincentelli and Seshia},
+  title     = {Model Predictive Control with Signal Temporal Logic Specifications},
+  booktitle = {53rd IEEE Conference on Decision and Control (CDC)},
+  pages     = {81--87},
+  year      = {2014},
+  doi       = {10.1109/CDC.2014.7039363},
+  url       = {https://people.eecs.berkeley.edu/~sseshia/pubs/b2hd-raman-cdc14.html},
+  note      = {Confirmed via web search at the Berkeley URL above and https://murray.cds.caltech.edu/Model_Predictive_Control_with_Signal_Temporal_Logic_Specifications}
+}
+
+@inproceedings{pant2017smooth,
+  author    = {Pant, Yash Vardhan and Abbas, Houssam and Mangharam, Rahul},
+  title     = {Smooth Operator: Control Using the Smooth Robustness of Temporal Logic},
+  booktitle = {IEEE Conference on Control Technology and Applications (CCTA)},
+  pages     = {1235--1240},
+  year      = {2017},
+  url       = {https://repository.upenn.edu/mlab_papers/107},
+  note      = {Confirmed via web search (UPenn repository; DBLP pid 96/8063). DOI not confirmed.}
+}
+
+@inproceedings{pant2018flybylogic,
+  author    = {Pant, Yash Vardhan and Abbas, Houssam and Quaye, Rhudii A. and Mangharam, Rahul},
+  title     = {Fly-by-Logic: Control of Multi-Drone Fleets with Temporal Logic Objectives},
+  booktitle = {ACM/IEEE 9th International Conference on Cyber-Physical Systems (ICCPS)},
+  pages     = {186--197},
+  year      = {2018},
+  doi       = {10.1109/ICCPS.2018.00026},
+  url       = {https://xlab.upenn.edu/fly_by_logic/},
+  note      = {Confirmed via web search: https://xlab.upenn.edu/fly_by_logic/ and https://repository.upenn.edu/mlab_papers/106}
+}
+
+@inproceedings{bartocci2017strel,
+  author    = {Bartocci and Bortolussi and Loreti and Nenzi},
+  title     = {Monitoring Mobile and Spatially Distributed Cyber-Physical Systems},
+  booktitle = {15th ACM-IEEE International Conference on Formal Methods and Models for System Design (MEMOCODE)},
+  pages     = {146--156},
+  year      = {2017},
+  doi       = {10.1145/3127041.3127050},
+  url       = {https://arxiv.org/abs/1904.08847},
+  note      = {Confirmed via web search: https://arts.units.it/handle/11368/2915221 ; preprint arXiv:1904.08847. Given names not shown in sources.}
+}
+
+% ======================================================================
+% (g) Fault tolerance in multi-robot systems
+% ======================================================================
+
+@article{parker1998alliance,
+  author  = {Parker, Lynne E.},
+  title   = {{ALLIANCE}: An Architecture for Fault Tolerant Multirobot Cooperation},
+  journal = {IEEE Transactions on Robotics and Automation},
+  volume  = {14},
+  number  = {2},
+  pages   = {220--240},
+  year    = {1998},
+  url     = {https://www.osti.gov/biblio/34318},
+  note    = {Confirmed via web search (OSTI record above; course-hosted PDF https://www.eng.auburn.edu/~troppel/cooperative_robotics/Alliance_TRA.pdf). DOI not confirmed.}
+}
+
+@article{chandra1996failure,
+  author  = {Chandra, Tushar Deepak and Toueg, Sam},
+  title   = {Unreliable Failure Detectors for Reliable Distributed Systems},
+  journal = {Journal of the ACM},
+  volume  = {43},
+  number  = {2},
+  pages   = {225--267},
+  year    = {1996},
+  doi     = {10.1145/226643.226647},
+  url     = {https://cs.nyu.edu/~apanda/classes/sp25/papers/chandra-toueg.pdf},
+  note    = {Confirmed via web search (PDF above; DOI from https://www.citedrive.com/en/discovery/unreliable-failure-detectors-for-reliable-distributed-systems/).}
+}
+
+@article{ozkan2010faulttolerant,
+  author  = {Ozkan, Metin and Kirlik, Gokhan and Parlaktuna, Osman and Yufka, Alpaslan and Yazici, Ahmet},
+  title   = {A Multi-Robot Control Architecture for Fault-Tolerant Sensor-Based Coverage},
+  journal = {International Journal of Advanced Robotic Systems},
+  volume  = {7},
+  number  = {1},
+  pages   = {67--74},
+  year    = {2010},
+  doi     = {10.5772/7252},
+  url     = {https://doaj.org/article/64a666b5981c4bc58b678ba5211211d4},
+  note    = {Confirmed via web search: DOAJ record above and https://journals.sagepub.com/doi/abs/10.5772/7252}
+}
+
+@inproceedings{shriwastav2020coordinated,
+  author    = {Shriwastav, Sachin and Song, Zhuoyuan},
+  title     = {Coordinated Coverage and Fault Tolerance using Fixed-Wing Unmanned Aerial Vehicles},
+  booktitle = {International Conference on Unmanned Aircraft Systems (ICUAS)},
+  year      = {2020},
+  url       = {https://arxiv.org/abs/2005.08153},
+  note      = {arXiv:2005.08153 confirmed via web search. ICUAS 2020 venue only from a citing paper's reference list -- PARTIALLY VERIFIED.}
+}
+
+% ======================================================================
+% Closest related work (see 07-related-work.md section 3)
+% ======================================================================
+
+@misc{giacomossi2026market,
+  author       = {Giacomossi, Luiz and others},
+  title        = {Market-Based Replanning for Safety-Critical {UAV} Swarms in Search and Rescue Missions},
+  howpublished = {arXiv preprint arXiv:2606.01970; listed as MIPRO 2026 (IEEE)},
+  year         = {2026},
+  url          = {https://arxiv.org/abs/2606.01970},
+  note         = {Confirmed via web search: https://arxiv.org/pdf/2606.01970 and https://www.es.mdu.se/publications/7398-Market_Based_Replanning_for_Safety_Critical_UAV_Swarms_in_Search_and_Rescue_Missions . Co-authors not captured -- complete from the arXiv page.}
+}
+
+@mastersthesis{duarte2016stl,
+  author = {Duarte, Nuno Ricardo Ferreira},
+  title  = {Multi-{UAV} Mission Coordination using Signal Temporal Logic Specifications},
+  school = {Instituto Superior T{\'e}cnico, Universidade de Lisboa},
+  year   = {2016},
+  url    = {https://fenix.tecnico.ulisboa.pt/downloadFile/1689244997256089/Thesis.pdf},
+  note   = {Confirmed via web search (thesis PDF above; extended abstract https://fenix.tecnico.ulisboa.pt/downloadFile/1689244997256090/ExtendedAbstract.pdf dated Sept 2016). Year inferred from extended abstract date.}
+}
+
+@misc{tuncali2018uxas,
+  author       = {Tuncali, Cumhur and Fainekos, Georgios and Hoxha, Bardh},
+  title        = {Application of Falsification Methods on the {UxAS} System},
+  howpublished = {Talk slides, NASA Formal Methods Symposium (NFM 2018), Newport News, VA},
+  year         = {2018},
+  url          = {https://shemesh.larc.nasa.gov/NFM2018/talks/Hoxha.pdf},
+  note         = {Slides only (not a paper); confirmed via web search at the URL above.}
+}
+
+@misc{fiaz2019mtl,
+  author       = {Fiaz, Usman A. and Baras, John S.},
+  title        = {Fast, Composable Rescue Mission Planning for {UAVs} using Metric Temporal Logic},
+  howpublished = {arXiv preprint arXiv:1912.07848},
+  year         = {2019},
+  url          = {https://arxiv.org/abs/1912.07848},
+  note         = {Confirmed via web search (arXiv; https://isr.umd.edu/news/story/hybrid-compositional-planning-for-uav-rescue-missions). Peer-reviewed venue not confirmed.}
+}
+
+% ======================================================================
+% Simulation tooling (only if used)
+% ======================================================================
+
+@misc{shah2017airsim,
+  author       = {Shah and Dey and Lovett and Kapoor},
+  title        = {{AirSim}: High-Fidelity Visual and Physical Simulation for Autonomous Vehicles},
+  howpublished = {Field and Service Robotics (2017); arXiv:1705.05065},
+  year         = {2017},
+  doi          = {10.48550/arXiv.1705.05065},
+  url          = {https://arxiv.org/abs/1705.05065},
+  note         = {Confirmed via web search (arXiv; Microsoft Research page). Cite only if the project uses AirSim; listed in the CS513 project resources doc.}
+}
