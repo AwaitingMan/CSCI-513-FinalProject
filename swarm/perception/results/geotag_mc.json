@@ -1,0 +1,22 @@
+{
+ "what": "Monte Carlo consistency of the first-order geotag covariance, single observation, simulation",
+ "n_trials": 20000,
+ "seed": 513,
+ "altitude_m": 40.0,
+ "noise": {
+  "sigma_xy_m": 2.123322575165619,
+  "sigma_z_m": 0.5,
+  "sigma_rp_rad": 0.017453292519943295,
+  "sigma_yaw_rad": 0.03490658503988659,
+  "sigma_px": 3.0,
+  "sigma_t_s": 0.02,
+  "speed_mps": 8.0
+ },
+ "frac_inside_95_ellipse": 0.9508,
+ "frac_inside_99_gate": 0.98935,
+ "mean_nees": 2.0106462316509432,
+ "nees_ideal": 2.0,
+ "median_error_m": 2.746187349564701,
+ "p90_error_m": 4.942776585833648,
+ "truth_model": "true roll/pitch N(0,3 deg) wobble, yaw uniform, pixel uniform over the image; estimated pose = truth + consumer profile noise (GNSS 2.12 m/axis, baro 0.5 m, roll/pitch 1 deg, yaw 2 deg), timing N(0,20 ms) x 8 m/s along heading, detector centre N(0,3 px)"
+}

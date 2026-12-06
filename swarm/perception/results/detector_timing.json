@@ -1,0 +1,75 @@
+{
+ "what": "Per-frame CPU inference time of OnnxDetector.detect on one 1280x960 BGR frame (preprocess + ONNX Runtime + decode + NMS), YOLO11n COCO dev export, not the HERIDAL model",
+ "machine": {
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "cpu": "Apple M4 Pro",
+  "logical_cpus": 14,
+  "python": "3.12.14",
+  "onnxruntime": "1.32.0",
+  "load_avg_1_5_15_at_start": [
+   8.58,
+   8.11,
+   6.49
+  ],
+  "note": "other build agents were running on the same machine; numbers include that contention"
+ },
+ "frame": "make_dev_frame() 1280x960",
+ "runs": [
+  {
+   "variant": "tiled_640_fixed_batch1",
+   "model": "yolo11n.onnx",
+   "threads": 4,
+   "n_runs": 20,
+   "median_ms": 103.78,
+   "p90_ms": 112.81,
+   "min_ms": 96.37,
+   "max_ms": 115.23,
+   "n_detections": 3
+  },
+  {
+   "variant": "letterbox_640_fixed",
+   "model": "yolo11n.onnx",
+   "threads": 4,
+   "n_runs": 20,
+   "median_ms": 16.69,
+   "p90_ms": 19.01,
+   "min_ms": 15.04,
+   "max_ms": 19.87,
+   "n_detections": 3
+  },
+  {
+   "variant": "tiled_640_dynamic_batch6",
+   "model": "yolo11n_dynamic.onnx",
+   "threads": 4,
+   "n_runs": 20,
+   "median_ms": 213.93,
+   "p90_ms": 217.87,
+   "min_ms": 206.94,
+   "max_ms": 220.4,
+   "n_detections": 3
+  },
+  {
+   "variant": "letterbox_native_1280x960_dynamic",
+   "model": "yolo11n_dynamic.onnx",
+   "threads": 4,
+   "n_runs": 20,
+   "median_ms": 55.05,
+   "p90_ms": 60.26,
+   "min_ms": 48.47,
+   "max_ms": 65.68,
+   "n_detections": 4
+  },
+  {
+   "variant": "native_960x1280_fixed_one_pass",
+   "model": "yolo11n_960x1280.onnx",
+   "threads": 4,
+   "n_runs": 20,
+   "median_ms": 53.32,
+   "p90_ms": 58.37,
+   "min_ms": 42.9,
+   "max_ms": 62.44,
+   "n_detections": 4
+  }
+ ]
+}

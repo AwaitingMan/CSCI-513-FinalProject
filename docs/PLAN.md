@@ -1,5 +1,10 @@
 # Build plan
 
+> **2026-12-05:** the acceptance targets referenced below (T-SIM, T-PER, T-COORD, T-FAULT, T-FORM, T-EVAL,
+> T-DEL) were removed. `docs/TARGETS.md` v2 now holds only course requirements and the pitch scope; its change log
+> maps each old target. Agent briefs that build a dashboard, explainer video or Linux check are no longer needed.
+
+
 Version 1, 2026-10-31. Written by the coordinating agent from the seven research reports in
 `docs/research/`. Targets are in `docs/TARGETS.md` and are not changed by this plan.
 

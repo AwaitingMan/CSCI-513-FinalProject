@@ -1,80 +1,131 @@
-# Acceptance targets (locked)
+# Requirements
 
-Version 1, locked 2026-10-31, before any research or code.
+Version 2, 2026-12-05. Version 1 (locked 2026-10-31) listed 26 pass/fail targets that the AI coordinator
+wrote before the research phase. Most of them were our own additions, not course requirements, and cost
+time without being asked for. On 2026-12-05 Hirak Desai removed every requirement that is not a course
+requirement or part of the registered pitch. The change log at the bottom lists each one.
 
-These are the bar the project is measured against. The rules:
+Only a human team member changes this file, and every change goes in the change log.
 
-1. A target is never lowered, reworded or re-scoped to make a result pass. If a target is missed, the
-   coordinator sends a change request to the owning agent (code, model, parameters), and the miss is
-   reported honestly if it still cannot be met.
-2. Only the team (a human) can change a target. Every change is logged at the bottom of this file
-   with date, old value, new value and reason.
-3. Tuning happens on tuning seeds / training splits only. Every reported number comes from held-out
-   seeds / test splits and is produced by a script from logged data, never typed by hand.
-4. Source of scope: the registered pitch (3 scouts + 1 coordinator, simulation only, open-source tools).
+## 1. Course requirements (CSCI 513, Fall 2026)
 
-## T-SIM: Simulation
+Source: the course website (`https://jdeshmukh.github.io/teaching/cs513-autocps-fall-2026/`, schedule and
+policies pages) and the course report template, as recorded in `docs/research/07-related-work.md` section 2.
 
-| ID | Target | How it is verified |
+| ID | Requirement |
+|---|---|
+| C-1 | Final project report, due **Dec 10, 2026** (hard deadline). |
+| C-2 | Report follows the course template `docs/course/final_report_template.pdf` (section 1.1 below). |
+| C-3 | Team project presentation: a **recorded 10-minute talk** (date still to be confirmed). Rubric: `docs/course/presentation_rubric.pdf`. |
+| C-4 | Every use of a GenAI tool is cited and indicated (`AI_LOG.md`, plus a declaration in the report). |
+| C-5 | Equal distribution of work across team members. |
+
+The template sets no page limit, and no report rubric was found.
+
+### 1.1 Report template (from `docs/course/final_report_template.pdf`)
+
+| Section | What it must contain |
+|---|---|
+| Title, authors | All team members (template shows five) |
+| Abstract | One self-contained paragraph: problem, motivation, approach, principal results |
+| 1 Introduction | Motivation (why important and challenging); problem statement (inputs, outputs, objectives, requirements), kept separate from the solution |
+| 2 Background and related work | Math concepts, notation, models; prior work with citations and how we differ |
+| 3 Solution overview | Architecture (diagram where useful); assumptions and constraints |
+| 4 Methods / algorithms | Methods in enough detail (equations, pseudocode, formal definitions); **novelty**: our contributions vs existing tools |
+| 5 Implementation | Software stack, libraries, simulators, hardware; new components, integration, nontrivial challenges |
+| 6 Experimental results | Setup (scenarios, datasets, metrics, baselines, parameters); quantitative results with labelled axes, units, captions; qualitative examples; **analysis and discussion ("this is important")**: interpret, failure cases, limitations, evidence vs conjecture |
+| 7 Conclusion | Contributions, key challenge overcome, limitations, future work |
+| References | All papers, software, datasets, consistent style |
+| Appendices | Optional |
+
+Throughout the report: explain how, where and why formal reasoning was used, its assumptions, and what it
+established. **Distinguish formal guarantees from empirical evidence.**
+
+### Presentation rubric (from `docs/course/presentation_rubric.pdf`)
+
+Suggested structure, about 10 minutes in total:
+
+| Time | Section | What it must do |
 |---|---|---|
-| T-SIM-1 | One command launches a generated scenario: 3 scout drones + 1 coordinator drone take off and fly waypoints, headless, on CPU-only Linux (4 cores, no GPU). | Command run by coordinator; trace file + rendered frame/video produced. |
-| T-SIM-2 | Scenario generator is parametric (map size, obstacle density, victim count, no-fly-zone count) and deterministic: same config + seed gives an identical trace. | Run twice, compare trace hashes. |
-| T-SIM-3 | Scouts carry a simulated downward camera producing images (or an explicitly documented sensor model) that the perception stack consumes. | Saved sample frames from a mission. |
-| T-SIM-4 | Evaluation mode is fast enough that the full evaluation matrix (T-EVAL-1) completes in under 3 hours wall-clock on this machine. | Timed matrix run. |
+| 1 min | Motivation | Why the problem matters |
+| 2 min | Problem definition | Precise problem, assumptions, objectives, constraints; no solution yet |
+| 3 min | Solution approach | Key technical ingredients and why we chose them |
+| 3 min | Results and findings | What the results tell us, not just the numbers |
+| 1 min | Challenges and conclusion | Hardest challenge, contributions, key takeaway |
 
-## T-PER: Perception and geotagging
+Graded on 5 criteria, 20 points each (100 total):
 
-| ID | Target | How it is verified |
-|---|---|---|
-| T-PER-1 | Person detection uses a real trained detector on images; it never reads ground-truth victim positions. | Code review + a test that the detector module has no access to ground truth. |
-| T-PER-2 | Detector evaluated on the held-out test split of a real, public aerial person / SAR dataset: AP50 >= 0.50, with precision and recall reported. | Evaluation script output + per-image visual samples. |
-| T-PER-3 | Geotags are computed from pixel coordinates + drone pose + camera model (not copied from truth). Median geotag error <= 3.0 m at nominal survey altitude in simulation, with pose noise enabled. | Script comparing geotags to truth across >= 3 held-out scenarios. |
-| T-PER-4 | Every tag carries a confidence score in [0, 1] and an estimated location. | Schema test on logged tags. |
+| Criterion | What earns points |
+|---|---|
+| A. Novelty | Say clearly what is new: a new domain, approach, or combination of existing methods counts |
+| B. Perceived difficulty | Convince the audience why it was hard (uncertainty, integration, scale), not that it took long |
+| C. Technical rigor and formal reasoning | Precise formulation; correct techniques; formal reasoning that actually contributed; evidence; known assumptions and limits |
+| D. Clarity of slides | Readable fonts, logical order, meaningful figures; unrefined AI-generated slides lose points |
+| E. Communication | Clear narrative, time management, key takeaways |
 
-## T-COORD: Swarm coordination
+Rules that apply:
+1. The talk must explain **how, where and why formal reasoning was used**, and what it let us establish.
+   Naming a method or showing an equation is not enough.
+2. Narration must be the students' own voices. **No AI-generated voice.**
+3. GenAI may help make slides, but the team is responsible for their accuracy and quality.
+4. Negative results and limitations are acceptable if they are investigated rigorously.
+5. Not every member has to speak.
 
-| ID | Target | How it is verified |
-|---|---|---|
-| T-COORD-1 | Coordinator merges duplicate tags. Final victim list on no-fault held-out runs: victim recall >= 0.90 and false-victim rate <= 0.10. | Scoring script vs ground truth. |
-| T-COORD-2 | Coverage of reachable cells (cells outside no-fly zones and obstacles) >= 95% within T_max on 100% of no-fault held-out runs. T_max is fixed per map size in the scenario config before evaluation. | Coverage time series from traces. |
-| T-COORD-3 | Coordinator issues confirmation tasks for tags whose confidence is below threshold, and confirmation changes the tag state. | Log shows confirm tasks and resulting state change. |
-| T-COORD-4 | All scout-to-coordinator messages pass through a comms channel model with configurable loss and delay. | Config sweep shows loss/delay take effect. |
+## 2. Project scope (registered pitch)
 
-## T-FAULT: Fault tolerance
+| ID | Scope |
+|---|---|
+| P-1 | Heterogeneous UAV swarm for search and rescue: 3 scout drones + 1 coordinator drone. |
+| P-2 | Simulation only. |
+| P-3 | Open-source tools only. |
 
-| ID | Target | How it is verified |
-|---|---|---|
-| T-FAULT-1 | Scout failure is detected by heartbeat timeout and the failed scout's sector and pending tasks are reassigned within 10 s of simulated time after the timeout. | Event log timing across fault runs. |
-| T-FAULT-2 | With one scout killed at a random time, reachable coverage still reaches >= 95% within 1.5 x T_max in >= 90% of held-out fault runs. | Evaluation matrix results. |
-| T-FAULT-3 | With a coordinator comms blackout interval and packet loss up to 30%, the mission still completes (same coverage criterion as T-FAULT-2). | Evaluation matrix results. |
+## 3. What we build (no pass/fail bars)
 
-## T-FORM: Formal specification and falsification
+This is the project as built, so the report has something to describe. None of these items has a numeric
+threshold. Results are measured and reported as they come out.
 
-| ID | Target | How it is verified |
-|---|---|---|
-| T-FORM-1 | Specs written in Signal Temporal Logic with an established open-source monitor: minimum separation, no-fly-zone compliance, coverage-by-deadline, and fault recovery. Each evaluated with a robustness value on every logged trace. | Spec file + monitor output per run. |
-| T-FORM-2 | Minimum separation and no-fly-zone specs hold (robustness > 0) on 100% of evaluation-matrix runs. | Monitor results table. |
-| T-FORM-3 | Falsification with a real search/optimization method over scenario and fault parameters, budget >= 200 simulations per spec. Any counterexample found is saved, replayable, and either fixed (then re-verified) or explained in the report. Specs are never weakened to remove a counterexample. | Falsification logs + replay of each counterexample. |
+- Simulator: generated scenarios, 3 scouts + 1 coordinator, downward cameras streaming frames.
+- Perception: a person detector trained on real aerial images (HERIDAL) that sees only camera frames, geotags
+  computed from pixel, pose and camera model, a confidence on every tag.
+- Coordination: tag merging, coverage planning, task allocation, a lossy and delayed radio model.
+- Fault tolerance: heartbeat failure detection and reassignment of a failed scout's area.
+- Formal methods: STL specs (separation, no-fly zones, coverage, fault recovery) monitored on runs, and
+  falsification over scenario and fault parameters (both are course topics).
+- Experiments: whatever runs we report, from scripts, with the configuration recorded.
 
-## T-EVAL: Evaluation
+## 4. Honesty rules (kept: they cost nothing)
 
-| ID | Target | How it is verified |
-|---|---|---|
-| T-EVAL-1 | Matrix: map size {small, medium, large} x failure level {none, low, high} x >= 5 held-out seeds (>= 45 runs). Records coverage time, victim recall/precision, geotag error, spec robustness. | Results CSV + generated plots. |
-| T-EVAL-2 | A stats check script verifies every number and figure in the report against the results CSVs and fails on any mismatch. `make check` (unit tests + stats check) passes. | CI-style run by coordinator. |
-
-## T-DEL: Deliverables
-
-| ID | Target | How it is verified |
-|---|---|---|
-| T-DEL-1 | Final report <= 15 pages, PDF, following the skeleton: problem, related work, architecture, perception, coordination, formal specs and falsification, fault tolerance, evaluation, limitations, per-member contributions, AI-use declaration. | Page count + section check. |
-| T-DEL-2 | Every reference in the report resolves (DOI or URL checked) and supports the claim it is cited for. No invented sources. | Link check + spot review. |
-| T-DEL-3 | Interactive dashboard that replays any logged run: map, drone trails, coverage over time, tags vs ground truth, spec robustness over time, fault events. | Screenshots captured headlessly by coordinator. |
-| T-DEL-4 | Browser-based presentation deck that works offline, with embedded demo media. | Screenshots of every slide. |
-| T-DEL-5 | Narrated explainer video, 3 to 5 minutes, 1080p MP4, showing one full mission with an injected fault, with captions. | ffprobe metadata + sampled frames reviewed. |
-| T-DEL-6 | Repo reproducible from a clean clone with documented commands; AI-use log maintained. | Fresh-clone run by coordinator. |
+1. No invented facts, numbers or references.
+2. Tune on tuning seeds and the train/val split only; report from held-out seeds and the test split.
+3. Simulation numbers are labelled as simulation.
 
 ## Change log
 
-| Date | Target | Old | New | Reason | Approved by |
+| Date | Target (v1) | Old | New | Reason | Approved by |
 |---|---|---|---|---|---|
+| 2026-12-05 | T-SIM-1 | One command, 4 drones, headless, on CPU-only Linux (4 cores, no GPU) | Removed (one command still exists) | Linux/4-core constraint described the old cloud container; not a course requirement | Hirak Desai |
+| 2026-12-05 | T-SIM-2 | Parametric and deterministic generator, identical trace hash | Removed (already true in code) | Not a course requirement | Hirak Desai |
+| 2026-12-05 | T-SIM-3 | Simulated downward camera | Moved to section 3 (no bar) | Not a course requirement | Hirak Desai |
+| 2026-12-05 | T-SIM-4 | Full matrix in under 3 h on "this machine" | Removed | Not a course requirement | Hirak Desai |
+| 2026-12-05 | T-PER-1 | Real detector, never reads ground truth | Moved to section 3 (no bar) | Not a course requirement | Hirak Desai |
+| 2026-12-05 | T-PER-2 | Test-split AP50 >= 0.50 | Removed bar; AP50 measured and reported | Not a course requirement | Hirak Desai |
+| 2026-12-05 | T-PER-3 | Median geotag error <= 3.0 m on >= 3 held-out scenarios | Removed bar; error measured and reported | Not a course requirement | Hirak Desai |
+| 2026-12-05 | T-PER-4 | Confidence and location on every tag | Moved to section 3 (no bar) | Not a course requirement | Hirak Desai |
+| 2026-12-05 | T-COORD-1 | Recall >= 0.90, false-victim rate <= 0.10 | Removed bar; measured and reported | Not a course requirement | Hirak Desai |
+| 2026-12-05 | T-COORD-2 | >= 95% coverage within T_max on 100% of no-fault runs | Removed bar; measured and reported | Not a course requirement | Hirak Desai |
+| 2026-12-05 | T-COORD-3 | Confirmation tasks change tag state | Removed | Not a course requirement | Hirak Desai |
+| 2026-12-05 | T-COORD-4 | Comms channel with configurable loss and delay | Moved to section 3 (no bar) | Not a course requirement | Hirak Desai |
+| 2026-12-05 | T-FAULT-1 | Reassignment within 10 s of timeout | Removed bar; measured and reported | Not a course requirement | Hirak Desai |
+| 2026-12-05 | T-FAULT-2 | >= 95% coverage within 1.5 x T_max in >= 90% of fault runs | Removed | Not a course requirement | Hirak Desai |
+| 2026-12-05 | T-FAULT-3 | Mission completes under blackout and 30% loss | Removed | Not a course requirement | Hirak Desai |
+| 2026-12-05 | T-FORM-1 | STL specs with an open-source monitor | Moved to section 3 (no bar) | Course topic, but no course requirement on the project | Hirak Desai |
+| 2026-12-05 | T-FORM-2 | Separation and NFZ specs hold on 100% of matrix runs | Removed bar; robustness reported | Not a course requirement | Hirak Desai |
+| 2026-12-05 | T-FORM-3 | Falsification budget >= 200 simulations per spec | Removed budget minimum | Not a course requirement | Hirak Desai |
+| 2026-12-05 | T-EVAL-1 | Matrix >= 45 runs (3 sizes x 3 failure levels x >= 5 seeds) | Removed minimum | Not a course requirement | Hirak Desai |
+| 2026-12-05 | T-EVAL-2 | Stats-check script and `make check` must pass | Removed (tool stays, optional) | Not a course requirement | Hirak Desai |
+| 2026-12-05 | T-DEL-1 | Report <= 15 pages with our own skeleton | Replaced by C-1, C-2 (official course template `docs/course/final_report_template.pdf`; it sets no page limit) | 15-page limit had no course source | Hirak Desai |
+| 2026-12-05 | T-DEL-2 | Every reference link-checked | Removed; honesty rule 1 stays | Not a course requirement | Hirak Desai |
+| 2026-12-05 | T-DEL-3 | Interactive replay dashboard | Removed | Not a course requirement | Hirak Desai |
+| 2026-12-05 | T-DEL-4 | Offline browser-based deck | Replaced by C-3 (any presentation format) | Not a course requirement | Hirak Desai |
+| 2026-12-05 | T-DEL-5 | Narrated 3-5 min 1080p video | Replaced by C-3: the recorded 10-minute presentation, narrated by students (no AI voice) | The course rubric requires a recorded talk, not a separate explainer | Hirak Desai |
+| 2026-12-05 | T-DEL-6 | Clean-clone reproduction; AI log | Clean-clone check removed; AI log kept as C-4 | Only the AI log is a course requirement | Hirak Desai |

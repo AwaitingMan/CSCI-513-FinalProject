@@ -1,6 +1,6 @@
 # Project state (for resuming in another session)
 
-Last updated: 2026-12-06 (team decisions made, build plan agreed; no code yet), by the coordinating agent in the cloud session.
+Last updated: 2026-12-05 19:30 PST (local build session: sim, perception, coordination, formal/eval built and verified; detector training running), by the coordinating agent.
 
 ## How to resume on a local machine
 
@@ -40,18 +40,36 @@ Then follow `docs/HANDOFF.md` (complete handoff, written at the end of the resea
 
 Prototype code, result files and key plots from the research agents are in `spikes/` (see `spikes/README.md`).
 
-## Phase 2: build (not started as of 2026-12-06)
+## Phase 2: build (in progress, local Mac session, worktree branch `claude/project-decisions-review-97e3e6`)
 
-All team decisions are made (`docs/PLAN.md` section 9). The build runs in a local Claude Code session
-on the Mac, in `~/Developer/USC/CSCI-513-FinalProject`, following `docs/BUILD_PLAN.md`.
+Verified by the coordinator this session (commands rerun, outputs looked at):
+
+| Area | Where | Evidence |
+|---|---|---|
+| Shared formats | `swarm/interfaces.py` | schema tests pass |
+| Data | `data/` (git-ignored; symlink in worktrees) | HERIDAL 1,546 trainval / 101 test; splits val 95, croppool 104, train 786 labelled photos, test 101; 0 overlap. 11,603 train / 1,500 val tiles at 640 px. LINZ tiles 3512, 3513, 3612, 3613 (adjacency checked from GeoTIFF tiepoints) |
+| Sim crops | `data/crops/person` (262), `data/crops/distractor` (200) | all from croppool photos, none from train/val/test; person-tight grabCut masks |
+| Simulator | `swarm/sim` | one command runs 4 drones; trace sha256 identical across reruns and PYTHONHASHSEED; large map uses the real 2x2 mosaic |
+| Perception runtime | `swarm/perception` | ONNX CPU detector (tiled ~100 ms/frame, one-pass ~53 ms, dev COCO model); geotag Monte Carlo 95.1% inside 95% ellipse, median 2.75 m (simulation) |
+| Coordination | `swarm/coordination` | runs in the sim via `--controller swarm.coordination.sim_adapter:make_controller`; medium seed 2 high fault: kill 282.0 s, declared 285.0 s, coverage 1.0, all applicable STL specs pass |
+| Formal / eval | `swarm/formal`, `swarm/experiments`, `Makefile` | RTAMT == numpy reference on every spec; report-number checker self-test passes; falsification so far on a TOY model only |
+| Tests | `swarm/tests` | 159 passed |
+| Detector training | `runs/heridal_y11n_t640` | YOLO11n, 640 tiles, 80 epochs, patience 15, started 18:25, ~5.3 min/epoch, expected done ~01:40 Dec 6. YOLO11s projected ~11 h, over the 8 h rule |
+
+Requirements cut on 2026-12-05: `docs/TARGETS.md` v2 keeps only course requirements and the pitch scope (no Linux/Docker check, no accuracy bars, no run minimums, no dashboard or explainer video). Course documents: `docs/course/presentation_rubric.pdf`, `docs/course/final_report_template.pdf`.
+
+Not done yet: perception not wired into sim missions (no victims scored in the sim); evaluation runs; real-sim falsification; HERIDAL test-split evaluation; slides and recorded 10-minute talk (students narrate; no AI voice); report.
 
 ## Next steps
 
-1. Clone into `~/Developer/USC` on the Mac and start Claude Code there (`docs/HANDOFF.md` section 0).
-2. Step 0-1 of `docs/BUILD_PLAN.md`: set up the environment, download HERIDAL, start YOLO11n training.
-3. Steps 2-11 with the build agents (`docs/HANDOFF.md` section 6).
+1. When training ends: pick threshold on val photos (eval_person.py SAHI), then evaluate ONCE on the 101 test photos and report AP50, precision, recall. Export ONNX for the sim.
+2. Wire perception into sim missions (`onnx_perception` in `swarm/coordination/sim_adapter.py`); add a look flush (`max_look_s`) to the tracker; fit the sensor model and confidence calibration on tuning seeds only.
+3. Decide detector mode in the sim (tiled vs one-pass; baked vs sharp sprites) on tuning seeds, then freeze `camera.rate_hz`.
+4. Set `frozen=true`, `make calibrate`, `make eval`, real-sim falsification.
+5. Slides and the recorded talk, built around the rubric (formal reasoning, novelty, difficulty); then the report on the course template.
 
 ## Open questions for the team
 
+- D7 teammate availability (the rubric says teams of five).
 - Exact presentation date.
 - Source of the 15-page report limit (not found on the public course site).

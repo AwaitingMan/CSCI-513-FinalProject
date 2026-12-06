@@ -131,3 +131,31 @@ always ship. Anything cut is reported honestly as missed.
 3 scouts + 1 coordinator; a killed scout lands; consumer-grade GPS noise; geotag error measured on
 single sightings; 5 m victim match radius; falsification uses a measured detector model; train on the
 Mac; AGPL-3.0 licence; RTAMT + PSY-TaLiRo. Details in `docs/PLAN.md` section 9.
+
+## 10. Changes on 2026-12-05 (local build session)
+
+1. **Simulator: our 2.5D Python sim stays.** Webots was considered as an open-source alternative;
+   after the planning review (`docs/plan/BUILD_PLAN_EXPLAINER.pdf`) Hirak chose "Python sim, skip
+   gate": no Webots trial.
+2. **Schedule:** the gates G0 to G5 in `docs/plan/BUILD_PLAN_EXPLAINER.pdf` are the working schedule.
+3. **Camera is a video stream:** each scout's camera produces frames at a fixed rate and every frame
+   goes through the detector. 1 frame/s for the evaluation runs, 10 frames/s for the demo; one config
+   value (`CameraSpec.rate_hz`), frozen at gate G3 before any held-out run.
+4. **Victim crops are held out of training:** about 10% of HERIDAL trainval photos form a "crop pool"
+   split that the detector never trains on; the simulator pastes people only from it
+   (`training/heridal_prep.py --crop-frac 0.1`, `data/heridal_yolo/splits.json`).
+5. **Environments:** Python 3.12 in two venvs: `.venv` (simulator, perception runtime, RTAMT,
+   PSY-TaLiRo) and `.venv-train` (PyTorch MPS, Ultralytics, SAHI).
+6. **Shared formats:** `swarm/interfaces.py`, owned by the coordinator agent.
+7. **Requirements cut to the course (Hirak, 2026-12-05).** `docs/TARGETS.md` v2 keeps only course
+   requirements (report by Dec 10 on the course template, recorded 10-minute presentation graded by
+   `docs/course/presentation_rubric.pdf`, AI use declared, fair work split) and the pitch scope. All 26 v1
+   pass/fail targets are gone: no Linux/4-core check, no runtime limit, no accuracy bars, no minimum run counts
+   or falsification budgets, no dashboard, no separate explainer video, no 15-page limit. Results are measured
+   and reported as they come out.
+8. **Decisions closed by that change:** D1 (which machine) and D5 (pooling) no longer matter. D3 failure levels
+   and D4 d_min use the proposed defaults. D6: the rubric forbids AI voices, so the team narrates the talk
+   itself. D8: no page limit found; the rubric fixes a 10-minute talk.
+9. **Presentation focus (from the rubric):** explain how, where and why formal reasoning was used (STL specs
+   and robustness, falsification, control-barrier separation filter, Kalman/Mahalanobis tag fusion,
+   geotag covariance propagation), what is novel, and why the problem is hard.

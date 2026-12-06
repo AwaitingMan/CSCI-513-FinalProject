@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UAV swarm search and rescue: how we build it (Dec 5 to Dec 10)</title>
+<style>
+@page { size: Letter; margin: 11mm 12mm 11mm 12mm; }
+:root { --ink:#16222b; --mute:#55656f; --rule:#d5dde2; --panel:#f3f6f8; --reuse:#0b6b5c; --reuse-bg:#e1f3ee; --ours:#b4541a; --ours-bg:#fdeede; --risk:#a32a2a; --risk-bg:#fbe9e7; --blue:#1f4e79; --blue-bg:#e6eef6; }
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin:0; color:var(--ink); font: 9.1pt/1.36 -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+h1 { font-size: 21pt; line-height:1.12; margin:0 0 4px; letter-spacing:-0.01em; }
+h2 { font-size: 13.5pt; margin: 0 0 7px; padding-bottom:4px; border-bottom:2px solid var(--ink); }
+h3 { font-size: 10pt; margin: 7px 0 3px; }
+p { margin: 0 0 5px; }
+ul, ol { margin: 0 0 6px; padding-left: 16px; }
+li { margin-bottom: 2px; }
+section { break-before: page; }
+section.first { break-before: auto; }
+.sub { color: var(--mute); font-size: 9.6pt; margin-bottom: 8px; }
+table { table-layout: fixed; border-collapse: collapse; width: 100%; margin: 3px 0 6px; font-size: 8.1pt; line-height:1.27; }
+th { text-align:left; background: var(--ink); color:#fff; padding: 3px 6px; font-weight:600; }
+td { padding: 2.6px 6px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+tr { break-inside: avoid; }
+tr.pick td { background: var(--reuse-bg); }
+.tag { display:inline-block; font-size:7.2pt; font-weight:700; padding:0 4px; border-radius:3px; line-height:1.5; white-space:nowrap; }
+.m { background:var(--reuse-bg); color:var(--reuse); }
+.s { background:var(--blue-bg); color:var(--blue); }
+.e { background:var(--ours-bg); color:var(--ours); }
+.u { background:var(--risk-bg); color:var(--risk); }
+.box { border:1px solid var(--rule); border-left:4px solid var(--ink); background:var(--panel); padding:5px 9px; margin: 5px 0 6px; border-radius:3px; break-inside: avoid; }
+.box.pick { border-left-color: var(--reuse); background: var(--reuse-bg); }
+.box.warn { border-left-color: var(--risk); background: var(--risk-bg); }
+.box.ours { border-left-color: var(--ours); background: var(--ours-bg); }
+.cols { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px; }
+.cols3 { display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.small { font-size: 7.9pt; color: var(--mute); }
+code { font: 7.7pt Menlo, Consolas, monospace; background:#eef1f3; padding:0 3px; border-radius:2px; overflow-wrap:anywhere; word-break:break-word; }
+.key span { margin-right: 10px; }
+svg { display:block; width:100%; height:auto; }
+svg text { font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.hi { color: var(--risk); font-weight:700; }
+.lo { color: var(--reuse); font-weight:700; }
+.md { color: var(--ours); font-weight:700; }
+figure { margin: 6px 0 4px; break-inside: avoid; }
+figcaption { font-size: 8.2pt; color: var(--mute); margin-top: 3px; }
+</style>
+</head>
+<body>
+
+<!-- ============================ PAGE 1 ============================ -->
+<section class="first">
+<h1>UAV swarm search and rescue: how we build it</h1>
+<p class="sub">CSCI 513 final project. Build explainer for the team. Written Dec 5, 2026 (evening). Report is due Dec 10. Team aim: everything done by Dec 7.</p>
+
+<div class="box">
+<b>Read this first.</b> Nothing is built yet. Only research prototypes exist (<code>spikes/</code>). The acceptance targets in <code>docs/TARGETS.md</code> are locked and are not changed by this plan. This document says what we build, with which tools, in what order, and who does what.
+<div class="key small" style="margin-top:4px">Every claim is labelled:
+<span><span class="tag m">MEASURED</span> ran in the research phase or probed today, source file named</span>
+<span><span class="tag s">SOURCED</span> from a public page, listed on the last page</span>
+<span><span class="tag e">ESTIMATE</span> arithmetic or judgement</span>
+<span><span class="tag u">NOT VERIFIED</span> nobody has run it</span></div>
+</div>
+
+<h2>1. What we are building</h2>
+<p>Three <b>scout drones</b> fly a search pattern over a disaster area. Each one films the ground with a downward camera. A <b>trained detector</b> looks at every video frame and finds people. Each finding becomes a <b>tag</b>: a map position plus a confidence score. A fourth drone, the <b>coordinator</b>, flies higher. It merges duplicate tags, tracks which ground has been searched, sends scouts to re-check uncertain tags, and re-assigns work if a scout dies or the radio drops. Safety rules are written as <b>Signal Temporal Logic (STL)</b> formulas. We check every run against them, and a search algorithm tries to break them on purpose (<b>falsification</b>). Everything is simulation. All tools are open source.</p>
+
+<figure>
+<svg viewBox="0 0 780 372" role="img" aria-label="Architecture and data flow">
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#16222b"/></marker>
+    <marker id="arg" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#55656f"/></marker>
+  </defs>
+  <!-- row 1: mission loop -->
+  <rect x="4" y="6" width="772" height="204" rx="8" fill="#f3f6f8" stroke="#d5dde2"/>
+  <text x="14" y="23" font-size="10.5" font-weight="700" fill="#55656f">MISSION LOOP (one simulated run)</text>
+
+  <rect x="14" y="34" width="118" height="62" rx="5" fill="#fdeede" stroke="#b4541a"/>
+  <text x="73" y="52" font-size="10.5" font-weight="700" text-anchor="middle">Scenario maker</text>
+  <text x="73" y="66" font-size="8.6" text-anchor="middle">map size, obstacles,</text>
+  <text x="73" y="77" font-size="8.6" text-anchor="middle">victims, no-fly zones,</text>
+  <text x="73" y="88" font-size="8.6" text-anchor="middle">faults, seed</text>
+
+  <rect x="162" y="34" width="150" height="100" rx="5" fill="#fdeede" stroke="#b4541a"/>
+  <text x="237" y="52" font-size="10.5" font-weight="700" text-anchor="middle">Simulator</text>
+  <text x="237" y="66" font-size="8.6" text-anchor="middle">4 drones move (numpy)</text>
+  <text x="237" y="78" font-size="8.6" text-anchor="middle">ground = real aerial photo</text>
+  <text x="237" y="90" font-size="8.6" text-anchor="middle">3 cameras, fixed-rate stream</text>
+  <text x="237" y="102" font-size="8.6" text-anchor="middle">(OpenCV warp, 1280 x 960)</text>
+  <text x="237" y="124" font-size="8.6" text-anchor="middle" fill="#b4541a" font-weight="700">truth kept in a locked box</text>
+
+  <rect x="344" y="34" width="124" height="62" rx="5" fill="#e1f3ee" stroke="#0b6b5c"/>
+  <text x="406" y="52" font-size="10.5" font-weight="700" text-anchor="middle">Person detector</text>
+  <text x="406" y="66" font-size="8.6" text-anchor="middle">YOLO11, trained on</text>
+  <text x="406" y="77" font-size="8.6" text-anchor="middle">real SAR photos (HERIDAL)</text>
+  <text x="406" y="88" font-size="8.6" text-anchor="middle">runs via ONNX Runtime</text>
+
+  <rect x="498" y="34" width="110" height="62" rx="5" fill="#fdeede" stroke="#b4541a"/>
+  <text x="553" y="52" font-size="10.5" font-weight="700" text-anchor="middle">Geotag</text>
+  <text x="553" y="66" font-size="8.6" text-anchor="middle">pixel + drone pose</text>
+  <text x="553" y="77" font-size="8.6" text-anchor="middle">+ camera model</text>
+  <text x="553" y="88" font-size="8.6" text-anchor="middle">= map position</text>
+
+  <rect x="638" y="34" width="128" height="62" rx="5" fill="#fdeede" stroke="#b4541a"/>
+  <text x="702" y="52" font-size="10.5" font-weight="700" text-anchor="middle">Radio model</text>
+  <text x="702" y="66" font-size="8.6" text-anchor="middle">loss, delay, range,</text>
+  <text x="702" y="77" font-size="8.6" text-anchor="middle">blackout</text>
+  <text x="702" y="88" font-size="8.6" text-anchor="middle">(every message passes)</text>
+
+  <rect x="430" y="132" width="336" height="66" rx="5" fill="#fdeede" stroke="#b4541a"/>
+  <text x="598" y="150" font-size="10.5" font-weight="700" text-anchor="middle">Coordinator drone logic</text>
+  <text x="598" y="164" font-size="8.6" text-anchor="middle">merge duplicate tags  |  coverage map  |  split the area (SciPy)</text>
+  <text x="598" y="176" font-size="8.6" text-anchor="middle">assign search and confirm tasks (SciPy Hungarian)</text>
+  <text x="598" y="188" font-size="8.6" text-anchor="middle">heartbeat: detect a dead scout, re-assign its area</text>
+
+  <line x1="132" y1="65" x2="160" y2="65" stroke="#16222b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="312" y1="65" x2="342" y2="65" stroke="#16222b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="327" y="58" font-size="7.8" text-anchor="middle" fill="#55656f">frames</text>
+  <line x1="468" y1="65" x2="496" y2="65" stroke="#16222b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="482" y="58" font-size="7.8" text-anchor="middle" fill="#55656f">boxes</text>
+  <line x1="608" y1="65" x2="636" y2="65" stroke="#16222b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="622" y="58" font-size="7.8" text-anchor="middle" fill="#55656f">tags</text>
+  <line x1="702" y1="96" x2="702" y2="130" stroke="#16222b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M430,168 L237,168 L237,136" fill="none" stroke="#16222b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="330" y="162" font-size="7.8" text-anchor="middle" fill="#55656f">tasks and waypoints (through the radio model)</text>
+
+  <!-- row 2: after the run -->
+  <rect x="4" y="222" width="772" height="146" rx="8" fill="#f3f6f8" stroke="#d5dde2"/>
+  <text x="14" y="239" font-size="10.5" font-weight="700" fill="#55656f">AFTER EACH RUN (reads only the saved trace file)</text>
+
+  <path d="M190,134 L190,270 L206,270" fill="none" stroke="#16222b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="140" y="262" font-size="7.8" text-anchor="middle" fill="#55656f">trace file</text>
+  <text x="140" y="272" font-size="7.8" text-anchor="middle" fill="#55656f">10 rows per second</text>
+
+  <rect x="208" y="248" width="128" height="50" rx="5" fill="#e1f3ee" stroke="#0b6b5c"/>
+  <text x="272" y="266" font-size="10.5" font-weight="700" text-anchor="middle">STL monitor</text>
+  <text x="272" y="280" font-size="8.6" text-anchor="middle">RTAMT: a score per rule</text>
+  <text x="272" y="291" font-size="8.6" text-anchor="middle">(robustness) per run</text>
+
+  <rect x="366" y="248" width="128" height="50" rx="5" fill="#fdeede" stroke="#b4541a"/>
+  <text x="430" y="266" font-size="10.5" font-weight="700" text-anchor="middle">Scoring</text>
+  <text x="430" y="280" font-size="8.6" text-anchor="middle">compares to the truth box</text>
+  <text x="430" y="291" font-size="8.6" text-anchor="middle">results CSV + plots</text>
+
+  <rect x="524" y="248" width="242" height="50" rx="5" fill="#e1f3ee" stroke="#0b6b5c"/>
+  <text x="645" y="266" font-size="10.5" font-weight="700" text-anchor="middle">What people see</text>
+  <text x="645" y="280" font-size="8.6" text-anchor="middle">dashboard (Plotly)  |  slides (reveal.js)</text>
+  <text x="645" y="291" font-size="8.6" text-anchor="middle">video (ffmpeg)  |  report (pandoc)</text>
+
+  <line x1="336" y1="273" x2="364" y2="273" stroke="#16222b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="494" y1="273" x2="522" y2="273" stroke="#16222b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="208" y="312" width="286" height="46" rx="5" fill="#e1f3ee" stroke="#0b6b5c"/>
+  <text x="351" y="330" font-size="10.5" font-weight="700" text-anchor="middle">Falsifier (PSY-TaLiRo + Optuna)</text>
+  <text x="351" y="344" font-size="8.6" text-anchor="middle">picks new fault and scenario values to push a rule's score below zero</text>
+  <path d="M208,335 L73,335 L73,98" fill="none" stroke="#55656f" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arg)"/>
+  <text x="140" y="328" font-size="7.8" text-anchor="middle" fill="#55656f">tries 200+ runs per rule</text>
+  <line x1="272" y1="298" x2="272" y2="310" stroke="#55656f" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arg)"/>
+
+  <rect x="524" y="318" width="12" height="12" fill="#e1f3ee" stroke="#0b6b5c"/><text x="541" y="328" font-size="8.6">open-source tool does the job</text>
+  <rect x="524" y="338" width="12" height="12" fill="#fdeede" stroke="#b4541a"/><text x="541" y="348" font-size="8.6">small Python code we write (ported from the prototypes)</text>
+</svg>
+<figcaption>Figure 1. Data flow. The detector only ever receives camera frames. The true victim positions sit in a separate object that the perception code cannot import; a test enforces this (T-PER-1).</figcaption>
+</figure>
+
+<div class="cols">
+<div class="box" style="margin:4px 0 0"><b>Why the coordinator is a drone and not a server.</b> It is the only radio hub. If scouts fly out of range or the hub goes dark, that is a real fault we can inject and test. <span class="tag m">MEASURED</span> design from <code>docs/research/04-coordination.md</code>.</div>
+<div class="box" style="margin:4px 0 0"><b>Why 3 scouts.</b> In the prototype sweep, after losing 1 of 3 scouts, 96.7% of runs still finished within 1.5 times the normal time. With 2 scouts only 42%. <span class="tag m">MEASURED</span> <code>docs/research/04-coordination.md</code> section 6.2.</div>
+</div>
+<div class="box pick" style="margin-top:8px"><b>The plan at a glance.</b>
+<ol style="margin:3px 0 0">
+<li><b>Tonight:</b> download the training photos and start training the detector on the Mac. It is the slowest step, so it goes first.</li>
+<li><b>Simulator:</b> a small Python simulator built on numpy and OpenCV. It already ran in the research phase. Webots stays as the fallback (section 2).</li>
+<li><b>Camera:</b> each scout sends a fixed-rate video stream. Every frame goes through the detector (section 2c).</li>
+<li><b>Six gates</b> with clock times. At each one a human looks at real output before work moves on (section 6).</li>
+<li><b>Eight open decisions</b> need a yes or no from a team member, most of them tonight (section 8).</li>
+<li><b>Biggest risks:</b> geotag accuracy, victim recall with the real detector, and zero near-collisions in all 45 runs (section 4).</li>
+</ol></div>
+</section>
+
+<!-- ============================ PAGE 2 ============================ -->
+<section>
+<h2>2. The simulator: how it works, and why this one</h2>
+
+<div class="box pick"><b>Pick: keep the small Python simulator (numpy + OpenCV), ported from the working prototype <code>spikes/simulator/sim25d.py</code>.</b>
+Fallback: Webots R2027a. The test that decides is the "Webots gate" on the next page.</div>
+
+<figure>
+<svg viewBox="0 0 780 150" role="img" aria-label="How one camera frame is made">
+  <defs><marker id="ar2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#16222b"/></marker></defs>
+  <!-- ortho -->
+  <rect x="6" y="14" width="170" height="112" rx="4" fill="#cfd8c4" stroke="#55656f"/>
+  <path d="M6,90 Q60,70 100,96 T176,84 L176,126 L6,126 z" fill="#b9a98a"/>
+  <rect x="120" y="30" width="26" height="18" fill="#8d99a3"/><rect x="34" y="38" width="20" height="14" fill="#8d99a3"/>
+  <polygon points="70,52 112,46 118,78 76,86" fill="none" stroke="#b4541a" stroke-width="2"/>
+  <circle cx="94" cy="20" r="0" />
+  <text x="91" y="141" font-size="9" text-anchor="middle" fill="#55656f">1. Real aerial photo of a flood zone</text>
+  <text x="94" y="70" font-size="8" text-anchor="middle" fill="#b4541a" font-weight="700">camera view</text>
+  <!-- drone -->
+  <line x1="176" y1="66" x2="238" y2="66" stroke="#16222b" stroke-width="1.5" marker-end="url(#ar2)"/>
+  <rect x="240" y="30" width="150" height="74" rx="5" fill="#fdeede" stroke="#b4541a"/>
+  <text x="315" y="48" font-size="10" font-weight="700" text-anchor="middle">Drone pose + camera maths</text>
+  <text x="315" y="62" font-size="8.6" text-anchor="middle">position, height 40 m, tilt</text>
+  <text x="315" y="74" font-size="8.6" text-anchor="middle">cv2.warpPerspective cuts and</text>
+  <text x="315" y="86" font-size="8.6" text-anchor="middle">warps exactly what the lens sees</text>
+  <text x="315" y="141" font-size="9" text-anchor="middle" fill="#55656f">2. One OpenCV call per frame</text>
+  <line x1="390" y1="66" x2="428" y2="66" stroke="#16222b" stroke-width="1.5" marker-end="url(#ar2)"/>
+  <!-- paste -->
+  <rect x="430" y="30" width="150" height="74" rx="5" fill="#fdeede" stroke="#b4541a"/>
+  <text x="505" y="48" font-size="10" font-weight="700" text-anchor="middle">Paste victims</text>
+  <text x="505" y="62" font-size="8.6" text-anchor="middle">real people cut from held-out</text>
+  <text x="505" y="74" font-size="8.6" text-anchor="middle">HERIDAL photos, blended in,</text>
+  <text x="505" y="86" font-size="8.6" text-anchor="middle">plus look-alike junk objects</text>
+  <text x="505" y="141" font-size="9" text-anchor="middle" fill="#55656f">3. At known map positions</text>
+  <line x1="580" y1="66" x2="618" y2="66" stroke="#16222b" stroke-width="1.5" marker-end="url(#ar2)"/>
+  <!-- frame -->
+  <rect x="620" y="22" width="150" height="100" rx="4" fill="#cfd8c4" stroke="#16222b" stroke-width="1.5"/>
+  <path d="M620,86 Q670,70 700,92 T770,80 L770,122 L620,122 z" fill="#b9a98a"/>
+  <rect x="664" y="54" width="9" height="20" rx="3" fill="#3b4a6b"/><rect x="658" y="48" width="21" height="32" fill="none" stroke="#a32a2a" stroke-width="1.5"/>
+  <rect x="726" y="92" width="8" height="18" rx="3" fill="#7a2f2f" transform="rotate(50 730 101)"/><rect x="716" y="88" width="28" height="26" fill="none" stroke="#a32a2a" stroke-width="1.5"/>
+  <text x="695" y="141" font-size="9" text-anchor="middle" fill="#55656f">4. A 1280 x 960 frame for the detector</text>
+</svg>
+<figcaption>Figure 2. How a camera frame is made. Drones are moving points with speed and acceleration limits and wind gusts. Nothing here needs a graphics card.</figcaption>
+</figure>
+
+<h3>Options checked against the locked simulator targets</h3>
+<table>
+<tr><th style="width:15%">Option (licence)</th><th style="width:17%">T-SIM-1: one command, headless, CPU-only Linux</th><th style="width:16%">T-SIM-2: same seed, identical trace</th><th style="width:18%">T-SIM-3: camera images feed the detector</th><th style="width:19%">T-SIM-4 and T-FORM-3: 45 runs under 3 h, plus 800+ falsification runs</th><th>Verdict</th></tr>
+<tr class="pick"><td><b>Small Python sim</b> (ours; numpy BSD-3, OpenCV Apache-2.0)</td><td>Yes. Ran on a 4-core Linux box with no GPU. <span class="tag m">MEASURED</span></td><td>Yes. Trace and every frame byte-identical on a re-run. <span class="tag m">MEASURED</span></td><td>Real photo ground, real person crops, 21.6 ms per frame. <span class="tag m">MEASURED</span></td><td>15x real time with 3 HD cameras. About 1000x with cameras off. <span class="tag m">MEASURED</span></td><td><b>Pick</b></td></tr>
+<tr><td><b>Webots R2027a</b> (Apache-2.0 <span class="tag s">SOURCED</span>)</td><td>Linux build is x86 only; needs a virtual screen and OpenGL; docs ask for an NVIDIA or AMD card. <span class="tag s">SOURCED</span> <span class="tag u">NOT VERIFIED</span> on CPU</td><td>Has a seed setting; needs all controllers synchronised. <span class="tag s">SOURCED</span> <span class="tag u">NOT VERIFIED</span></td><td>3D scene. A detector trained on real photos would look at 3D-model people. <span class="tag u">NOT VERIFIED</span></td><td>Cameras always render through OpenGL, even headless. Physics step 8 ms. <span class="tag s">SOURCED</span> Speed <span class="tag u">NOT VERIFIED</span></td><td>Fallback, only if it passes the gate</td></tr>
+<tr><td>Gazebo Harmonic + PX4 (Apache-2.0 / BSD-3)</td><td>Worked after manual graphics fixes. <span class="tag m">MEASURED</span></td><td>No, controller runs out of step. <span class="tag m">MEASURED</span></td><td>Textured plane.</td><td>1.0x real time with 3 HD cameras. <span class="tag m">MEASURED</span></td><td>Reject</td></tr>
+<tr><td>gym-pybullet-drones (MIT)</td><td>Yes. <span class="tag m">MEASURED</span></td><td>Yes. <span class="tag m">MEASURED</span></td><td>877 ms per HD frame; models a 27 g toy drone. <span class="tag m">MEASURED</span></td><td>0.37x real time with HD cameras. <span class="tag m">MEASURED</span></td><td>Reject</td></tr>
+<tr><td>MuJoCo + drone models (Apache-2.0)</td><td colspan="3">Not tried. No drone search-and-rescue world exists for it, so we would write the same scenario, victim, radio and logging code, plus set up its renderer. <span class="tag u">NOT VERIFIED</span></td><td>Unknown.</td><td>Reject: no evidence, no time</td></tr>
+<tr><td>Unity, Unreal/AirSim, Isaac Sim</td><td colspan="4">Not open source (breaks the registered pitch), or needs an NVIDIA card this Mac does not have. <span class="tag s">SOURCED</span></td><td>Reject</td></tr>
+</table>
+<p class="small">Measured rows come from <code>docs/research/01-simulator.md</code> and <code>spikes/simulator/v2_a/run.json</code> (cloud Linux box, 4 cores, no GPU, Oct 31). None of these speeds has been re-measured on the Mac yet.</p>
+
+<div class="cols">
+<div class="box ours"><b>The honest answer to "do not write our own simulator".</b>
+The worry is fair: home-made code can be hard to get running. But here the "simulator" is small. The prototype is 217 lines and already ran a 15-minute mission with 4 drones and 2,685 camera frames in 60 seconds. <span class="tag m">MEASURED</span> It installs with one <code>pip</code> command and runs the same on Mac and Linux. The heavy lifting is done by OpenCV and numpy, which are the open-source tools.</div>
+<div class="box"><b>What Webots would not save us.</b> Scenario maker, victims in the scene, radio model, fault injection, trace logging, flight controllers for 4 drones, and all coordinator logic are our code in either case. Webots only replaces the 217 lines that already work. In exchange it adds a desktop app, one process per drone, a graphics stack, and three unknowns on the locked targets.</div>
+</div>
+</section>
+
+<!-- ============================ PAGE 3 ============================ -->
+<section>
+<h2>2b. Webots: checked facts, and the test that decides</h2>
+<div class="cols">
+<div>
+<h3>What we checked today</h3>
+<table>
+<tr><th>Fact</th><th>Label</th></tr>
+<tr><td>R2027a released Dec 3, 2026. Licence Apache-2.0.</td><td><span class="tag s">SOURCED</span> GitHub releases</td></tr>
+<tr><td>Ships a DJI Mavic 2 Pro model with camera, GPS, gyro, and a Python patrol controller. Default camera is 400 x 240.</td><td><span class="tag s">SOURCED</span> Webots repo</td></tr>
+<tr><td>Linux downloads and the Docker image are x86 (amd64) only. On this Apple Silicon Mac a Linux container would run under emulation.</td><td><span class="tag s">SOURCED</span> release assets, Docker Hub</td></tr>
+<tr><td>Camera frames are OpenGL renders. <code>--no-rendering</code> only switches off the main window, not the cameras.</td><td><span class="tag s">SOURCED</span> Webots docs</td></tr>
+<tr><td>Official requirements list macOS 12 to 14. This Mac runs macOS 27.</td><td><span class="tag s">SOURCED</span> docs; <span class="tag m">MEASURED</span> <code>sw_vers</code></td></tr>
+<tr><td>Webots is not installed on this Mac. Docker is installed but its engine is not running.</td><td><span class="tag m">MEASURED</span> today</td></tr>
+<tr><td>Speed with 3 HD cameras; same-seed repeatability; whether our detector finds Webots people.</td><td><span class="tag u">NOT VERIFIED</span></td></tr>
+</table>
+<p class="small">Also: Webots camera rendering would use the Mac's graphics chip. Detector training needs that same chip for most of the first night.</p>
+</div>
+<div>
+<h3>The Webots gate (optional, 2 hours maximum)</h3>
+<p>Run it only if the lead still wants Webots. Run it tonight before detector training starts. <b>All four must pass</b> for Webots to replace the Python sim. Otherwise we stay with the pick.</p>
+<table>
+<tr><th style="width:9%">#</th><th style="width:50%">Test</th><th>Pass line</th></tr>
+<tr><td>W1</td><td>4 Mavics, 3 downward cameras at 1280 x 960, fast mode, on the Mac</td><td>At least 4x real time in total across parallel copies <span class="tag e">ESTIMATE</span> of need</td></tr>
+<tr><td>W2</td><td>Same world, same seed, run twice; hash the pose log</td><td>Hashes identical</td></tr>
+<tr><td>W3</td><td>Same world in the Webots Docker image, 4 CPUs, no GPU</td><td>Launches, flies, saves a frame</td></tr>
+<tr><td>W4</td><td>Cameras off, for falsification</td><td>At least 20x real time in total <span class="tag e">ESTIMATE</span> of need</td></tr>
+</table>
+<p class="small">Why 4x and 20x: 45 missions of about 900 simulated seconds must fit in 3 hours (needs 3.75x). 800 falsification runs must fit in one night of about 10 hours (needs 20x). Mission length is taken from the prototype.</p>
+</div>
+</div>
+
+<h2 style="margin-top:8px">2c. The camera is a video stream</h2>
+<p>The lead asked for a continuous video stream into the detector, not occasional stills. <b>We agree, with one limit.</b> The old plan fired the camera only when the drone had moved far enough (about one frame every 3.7 s). The new plan uses a <b>fixed frame rate</b>. Every frame the camera produces goes through the detector. It is simpler, and each person is seen several times, which helps the confidence score.</p>
+<div class="cols">
+<div>
+<table>
+<tr><th>Stream rate per scout</th><th>Looks at each ground point</th><th>Time for the 45-run matrix, 4-core Linux box</th><th>On the Mac, 8 runs in parallel</th></tr>
+<tr><td>10 frames/s</td><td>about 45</td><td>about 58 h</td><td>about 7 h</td></tr>
+<tr><td>2 frames/s</td><td>9</td><td>about 12 h</td><td>about 1.5 h</td></tr>
+<tr class="pick"><td><b>1 frame/s (plan)</b></td><td>4 to 5</td><td>about 5.8 h</td><td>about 45 min</td></tr>
+<tr><td>0.5 frame/s</td><td>2</td><td>about 2.9 h</td><td>about 25 min</td></tr>
+<tr><td>Old plan (0.27/s)</td><td>1 to 2</td><td>about 1.6 h</td><td>about 12 min</td></tr>
+</table>
+<p class="small"><span class="tag e">ESTIMATE</span> from measured parts: 21.6 ms to render a frame, 95 ms for YOLO11n on a 1280 px image on 4 CPU cores (<code>spikes/perception/runs/visdrone_testdev300_yolo11n_coco_full1280/metrics.json</code>), about 60,000 simulated seconds for the whole matrix. The Mac column assumes each of 8 workers is as fast as the cloud box. <span class="tag u">NOT VERIFIED</span></p>
+</div>
+<div>
+<div class="box"><b>What this means.</b>
+<ul>
+<li><b>Evaluation runs:</b> 1 frame per second per scout. The drone moves 8 m between frames and sees 36 m along its path, so frames overlap by about 78%.</li>
+<li><b>The demo mission for the video:</b> 10 frames per second with detector boxes drawn on. Same code, one config value (<code>camera_hz</code>).</li>
+<li><b>30 frames per second through the detector for all 45 runs does not fit</b> the locked 3-hour limit on any machine we have. <span class="tag e">ESTIMATE</span></li>
+<li>The final rate is set once, at gate G3, from a measured mission time. It is then frozen before any held-out run.</li>
+</ul></div>
+<div class="box warn"><b>Needs a human answer (decision D1).</b> T-SIM-4 says "on this machine". The target was written on the 4-core Linux box. If that box is the judge, even 1 frame per second is too slow and we must drop to 0.5 or lower. If the Mac is the judge, 1 frame per second fits with room.</div>
+</div>
+</div>
+</section>
+
+<!-- ============================ PAGE 4 ============================ -->
+<section>
+<h2>3. The pipeline, step by step, with the tool for each job</h2>
+<table>
+<tr><th style="width:3%">#</th><th style="width:19%">Job</th><th style="width:25%">Open-source tool</th><th style="width:15%">Licence</th><th>What we still write (and where it comes from)</th></tr>
+<tr><td>1</td><td>Training data: real people seen from drones</td><td>HERIDAL dataset, 8.31 GB, 1,546 train + 101 test photos</td><td>CC BY 3.0 <span class="tag s">SOURCED</span> Zenodo</td><td>Split script: train / validation / a held-out "crop pool" for the simulator. Port of <code>spikes/perception/code/heridal_prep.py</code>.</td></tr>
+<tr><td>2</td><td>Train the detector on the Mac GPU</td><td>Ultralytics YOLO11 (PyTorch, Apple MPS)</td><td>AGPL-3.0 <span class="tag s">SOURCED</span> PyPI</td><td>Nothing. Two commands. Our repo becomes AGPL-3.0 (already decided).</td></tr>
+<tr><td>3</td><td>Run the detector inside the sim, on CPU</td><td>ONNX Runtime 1.32</td><td>MIT <span class="tag s">SOURCED</span> PyPI</td><td>Small wrapper: image in, boxes out. No access to truth.</td></tr>
+<tr><td>4</td><td>Ground imagery</td><td>LINZ Cyclone Gabrielle aerial photos, 10 cm per pixel</td><td>CC BY 4.0 <span class="tag m">MEASURED</span> research 01</td><td>Nothing. One 46 MB download per tile.</td></tr>
+<tr><td>5</td><td>Simulator: motion, cameras, pasted victims</td><td>numpy, OpenCV (<code>warpPerspective</code>, <code>seamlessClone</code>)</td><td>BSD-3, Apache-2.0</td><td>Port of <code>sim25d.py</code>. Add scenario maker, no-fly zones, fixed-rate camera.</td></tr>
+<tr><td>6</td><td>Pixel to map position (geotag)</td><td>numpy, SciPy <code>Rotation</code></td><td>BSD-3</td><td>Port of <code>spikes/geotag/geotag_core.py</code> (102 lines, checked against OpenCV).</td></tr>
+<tr><td>7</td><td>Radio and faults</td><td>numpy random streams</td><td>BSD-3</td><td>Port of <code>spikes/coordination/src/comms_spike.py</code>. Loss, delay, range, blackout, scout kill.</td></tr>
+<tr><td>8</td><td>Coordinator: merge tags, coverage, tasks, heartbeat, keep-apart filter</td><td>SciPy (Hungarian assignment, QP solver), Shapely</td><td>BSD-3</td><td>Port of <code>cov.py</code>, <code>fusion_sim.py</code>, <code>allocator_spike.py</code>, <code>separation_spike.py</code>. This is the largest piece of our own code.</td></tr>
+<tr><td>9</td><td>Check the safety rules on every run</td><td>RTAMT 0.4.10 (STL monitor)</td><td>BSD-3 <span class="tag s">SOURCED</span> PyPI</td><td>The rule text. Already written in <code>spikes/formal/monitor_rtamt.py</code>.</td></tr>
+<tr><td>10</td><td>Try to break the rules (falsification)</td><td>PSY-TaLiRo 3.2.0 + Optuna (TPE search)</td><td>BSD-3, MIT</td><td>Glue between the falsifier and our sim. Port of <code>falsify_toy.py</code>.</td></tr>
+<tr><td>11</td><td>Run the 45-run matrix, plots</td><td>Python process pool, matplotlib</td><td>PSF, BSD-style</td><td>Runner script, scoring script, stats check.</td></tr>
+<tr><td>12</td><td>Dashboard</td><td>Plotly (one offline HTML file)</td><td>MIT <span class="tag s">SOURCED</span> PyPI</td><td>Port of <code>spikes/viz/dashboard_static/</code>.</td></tr>
+<tr><td>13</td><td>Slides</td><td>reveal.js 6.0.2, copied into the repo</td><td>MIT</td><td>Slide content only.</td></tr>
+<tr><td>14</td><td>Video with narration and captions</td><td>matplotlib frames, ffmpeg, Kokoro text-to-speech</td><td>LGPL/GPL, Apache-2.0 + MIT</td><td>Script text. Captions are drawn into the frames by our render code (Pillow), so no special ffmpeg build is needed.</td></tr>
+<tr><td>15</td><td>Report PDF</td><td>pandoc + headless Chrome (both installed)</td><td>GPL-2+</td><td>The writing. Numbers are filled in from the results CSV by script.</td></tr>
+<tr><td>16</td><td>Linux check and clean-clone check</td><td>Docker, 4 CPUs, no GPU</td><td>Apache-2.0 (Docker engine)</td><td>One Dockerfile, one <code>make</code> target. Note: this Mac runs Docker through OrbStack, which is not open source; Colima (MIT) is the open option.</td></tr>
+</table>
+<p class="small">Prototype code that already exists for these ports: 3,768 lines across <code>spikes/</code> <span class="tag m">MEASURED</span> <code>wc -l</code>. It is throwaway quality, so "port" means rewrite cleanly with tests, not copy.</p>
+
+<div class="cols">
+<div class="box"><b>One Python version: 3.12.</b> RTAMT and PSY-TaLiRo refuse Python 3.13 <span class="tag s">SOURCED</span> PyPI. Python 3.13 is not installed on the Mac anyway <span class="tag m">MEASURED</span>. So everything uses 3.12. Two environments only: <code>.venv</code> (sim, coordinator, formal, plots) and <code>.venv-train</code> (PyTorch + Ultralytics, Mac only). That all runtime packages install together in one 3.12 environment is <span class="tag u">NOT VERIFIED</span>; it is the first check of step 0.</div>
+<div class="box"><b>The detector runs on CPU inside the sim.</b> Three reasons. T-SIM-1 demands CPU-only Linux. The same seed must give the same trace (T-SIM-2), and CPU inference is the safest way to get that. And the Mac GPU is busy training on the first night.</div>
+</div>
+
+<div style="break-inside:avoid"><h3>How the detector training goes first</h3>
+<table>
+<tr><th style="width:4%">#</th><th style="width:36%">Step</th><th>Why</th></tr>
+<tr><td>a</td><td>Start the 8.31 GB download. Keep the Mac awake (<code>caffeinate</code>).</td><td>Slowest step of the whole project. Starts before anything else.</td></tr>
+<tr><td>b</td><td>Split by photo: train, validation, and a crop pool (about 10% of photos) that the detector never trains on.</td><td>The sim pastes people from the crop pool. If the detector had trained on them, its score in the sim would be inflated. This split cannot be redone after training starts.</td></tr>
+<tr><td>c</td><td>Cut photos into 640 px tiles. Run 1 epoch on 10% of tiles to time it.</td><td>No one has published a training speed for this chip. Estimate 1.5 to 5 h for YOLO11n <span class="tag e">ESTIMATE</span> research 02.</td></tr>
+<tr><td>d</td><td>Start the full YOLO11n run in the background. If the timing run projects under 8 h for YOLO11s, train YOLO11s instead (rule fixed now).</td><td>Bigger model, better score, only if it finishes overnight.</td></tr>
+<tr><td>e</td><td>Next morning: pick the confidence threshold on validation photos. Then score <b>once</b> on the 101 test photos.</td><td>T-PER-2 needs AP50 of at least 0.50 on the test split. A third-party YOLO11s trained on HERIDAL scored 0.865 on this split <span class="tag m">MEASURED</span>; untrained YOLO11n scored 0.20 <span class="tag m">MEASURED</span>. Ours: unknown until trained.</td></tr>
+</table></div>
+</section>
+
+<!-- ============================ PAGE 5 ============================ -->
+<section class="first" style="margin-top:12px">
+<h2>4. Every locked target: how we meet it, how we check it</h2>
+<p class="small">Targets are quoted in short form. The exact wording in <code>docs/TARGETS.md</code> is what counts. Risk is our judgement <span class="tag e">ESTIMATE</span>: <span class="lo">low</span>, <span class="md">medium</span>, <span class="hi">high</span>.</p>
+<table>
+<thead><tr><th style="width:11%">Target</th><th style="width:24%">Asks for</th><th style="width:32%">How the plan meets it</th><th style="width:24%">The check</th><th>Risk</th></tr></thead>
+<tr><td style="white-space:nowrap"><b>T-SIM-1</b></td><td>One command; 3 scouts + 1 coordinator fly waypoints; headless; CPU-only Linux, 4 cores</td><td><code>make demo</code>. Also run inside a Linux Docker container limited to 4 CPUs.</td><td>Trace file + frames + short MP4 from inside the container</td><td class="md">medium</td></tr>
+<tr><td style="white-space:nowrap"><b>T-SIM-2</b></td><td>Parametric scenarios; same config + seed gives identical trace</td><td>Separate seeded random streams for motion, sensors, radio, faults. No wall-clock time anywhere. Detector on CPU.</td><td>Run twice, compare SHA-256. Repeat with a different <code>PYTHONHASHSEED</code></td><td class="md">medium</td></tr>
+<tr><td style="white-space:nowrap"><b>T-SIM-3</b></td><td>Downward camera images used by perception</td><td>OpenCV warp of the real photo, 1280 x 960, fixed-rate stream</td><td>Saved frames from a mission</td><td class="lo">low</td></tr>
+<tr><td style="white-space:nowrap"><b>T-SIM-4</b></td><td>45-run matrix under 3 h wall-clock</td><td>Run missions in parallel. Stream rate frozen at gate G3 from a measured time.</td><td>Timed <code>make matrix</code></td><td class="md">medium</td></tr>
+<tr><td style="white-space:nowrap"><b>T-PER-1</b></td><td>Real trained detector; never reads truth</td><td>Detector gets only pixels. Truth lives in a separate object.</td><td>Unit test that perception cannot reach truth</td><td class="lo">low</td></tr>
+<tr><td style="white-space:nowrap"><b>T-PER-2</b></td><td>AP50 at least 0.50 on a real public test split; precision and recall reported</td><td>Our YOLO11 trained on HERIDAL. Threshold from validation. Test split scored once.</td><td>Eval script output + annotated photos</td><td class="md">medium</td></tr>
+<tr><td style="white-space:nowrap"><b>T-PER-3</b></td><td>Geotag from pixel + pose + camera; median error at most 3.0 m with pose noise</td><td>Pinhole projection. Consumer-GPS noise profile (decided).</td><td>Script over 3+ held-out scenarios</td><td class="hi">high</td></tr>
+<tr><td style="white-space:nowrap"><b>T-PER-4</b></td><td>Every tag has confidence in [0, 1] and a location</td><td>One <code>Tag</code> data class</td><td>Schema test on logged tags</td><td class="lo">low</td></tr>
+<tr><td style="white-space:nowrap"><b>T-COORD-1</b></td><td>Merged victim list: recall at least 0.90, false-victim rate at most 0.10</td><td>Tag fusion from the prototype. 4 to 5 looks per person from the stream. Confirm tasks.</td><td>Scoring script against truth, 5 m match radius</td><td class="hi">high</td></tr>
+<tr><td style="white-space:nowrap"><b>T-COORD-2</b></td><td>95% coverage within T_max on 100% of no-fault runs</td><td>Balanced area split + lawnmower sweep. T_max = 1.1 x slowest tuning run, fixed before held-out runs.</td><td>Coverage curve from each trace</td><td class="md">medium</td></tr>
+<tr><td style="white-space:nowrap"><b>T-COORD-3</b></td><td>Confirm tasks for low-confidence tags change the tag state</td><td>Tags between 0.15 and 0.85 get a re-visit by another scout</td><td>Event log</td><td class="lo">low</td></tr>
+<tr><td style="white-space:nowrap"><b>T-COORD-4</b></td><td>All scout-to-coordinator messages go through the channel model</td><td>One <code>Channel</code> class is the only way to send</td><td>Sweep of loss and delay shows an effect</td><td class="lo">low</td></tr>
+<tr><td style="white-space:nowrap"><b>T-FAULT-1</b></td><td>Dead scout found by heartbeat; area re-assigned within 10 s</td><td>Heartbeat 5 times a second, 3 s timeout, global re-plan</td><td>Event log timing</td><td class="lo">low</td></tr>
+<tr><td style="white-space:nowrap"><b>T-FAULT-2</b></td><td>One scout killed: 95% coverage within 1.5 x T_max in at least 90% of runs</td><td>Same re-plan. 3 scouts.</td><td>Matrix results</td><td class="md">medium</td></tr>
+<tr><td style="white-space:nowrap"><b>T-FAULT-3</b></td><td>Blackout + up to 30% packet loss: mission still completes</td><td>Scouts keep sweeping and store tags until the link returns</td><td>Matrix results</td><td class="md">medium</td></tr>
+<tr><td style="white-space:nowrap"><b>T-FORM-1</b></td><td>STL specs with an established monitor: separation, no-fly zone, coverage deadline, fault recovery</td><td>RTAMT on every trace, one robustness number per rule</td><td>Spec file + JSON per run</td><td class="lo">low</td></tr>
+<tr><td style="white-space:nowrap"><b>T-FORM-2</b></td><td>Separation and no-fly rules hold on 100% of matrix runs</td><td>Separate sectors, keep-apart filter, routes that never enter a zone</td><td>Monitor results table</td><td class="hi">high</td></tr>
+<tr><td style="white-space:nowrap"><b>T-FORM-3</b></td><td>Falsification, 200+ runs per spec; counterexamples saved, replayable, fixed or explained</td><td>PSY-TaLiRo + Optuna against random search. Cameras off, with a measured detector model (decided, stated in the report).</td><td>Logs + replay script</td><td class="lo">low</td></tr>
+<tr><td style="white-space:nowrap"><b>T-EVAL-1</b></td><td>3 map sizes x 3 failure levels x 5+ held-out seeds</td><td>Seed list frozen in a file before any tuning</td><td>Results CSV + plots</td><td class="md">medium</td></tr>
+<tr><td style="white-space:nowrap"><b>T-EVAL-2</b></td><td>Stats check; <code>make check</code> passes</td><td>Report numbers are inserted from the CSV by script, then re-checked</td><td><code>make check</code></td><td class="lo">low</td></tr>
+<tr><td style="white-space:nowrap"><b>T-DEL-1</b></td><td>Report, at most 15 pages, fixed sections</td><td>Markdown to PDF</td><td>Page count + section check</td><td class="md">medium</td></tr>
+<tr><td style="white-space:nowrap"><b>T-DEL-2</b></td><td>Every reference resolves and supports its claim</td><td>A person opens each link (51 references)</td><td>Link-check list</td><td class="md">medium</td></tr>
+<tr><td style="white-space:nowrap"><b>T-DEL-3</b></td><td>Dashboard replays any run</td><td>One HTML file built from a trace</td><td>Headless Chrome screenshots</td><td class="lo">low</td></tr>
+<tr><td style="white-space:nowrap"><b>T-DEL-4</b></td><td>Offline browser slides with demo media</td><td>reveal.js in the repo</td><td>Screenshot of every slide, network off</td><td class="lo">low</td></tr>
+<tr><td style="white-space:nowrap"><b>T-DEL-5</b></td><td>Narrated video, 3 to 5 min, 1080p, one mission with a fault, captions</td><td>matplotlib frames + ffmpeg + narration</td><td><code>ffprobe</code> + sampled frames</td><td class="md">medium</td></tr>
+<tr><td style="white-space:nowrap"><b>T-DEL-6</b></td><td>Reproducible from a clean clone; AI log kept</td><td>Clean clone built and run in Docker</td><td>Fresh-clone run</td><td class="md">medium</td></tr>
+</table>
+<div class="box warn"><b>The three high-risk targets, said plainly.</b>
+<b>T-PER-3:</b> the prototype measured a median of about 2.7 m against the 3.0 m limit. The margin is about 0.3 m. <span class="tag m">MEASURED</span> <code>docs/research/03-geotagging.md</code>.
+<b>T-COORD-1:</b> with a stand-in detector the prototype passed in 92.5% of runs, not all. <span class="tag m">MEASURED</span> same file. The real detector on pasted people is untested.
+<b>T-FORM-2:</b> it demands 100%. One close pass in 45 runs is a miss. The keep-apart filter is known to fail when neighbour positions are 1 s old. <span class="tag m">MEASURED</span> <code>docs/research/04-coordination.md</code>.
+We plan to meet all three. If one misses, it is reported as a miss.</div>
+</section>
+
+<!-- ============================ PAGE 6 ============================ -->
+<section>
+<h2>5. What changes from the old plan</h2>
+<div class="cols">
+<div>
+<h3>Cut or simplified (it was over-engineered for the time left)</h3>
+<table>
+<tr><th style="width:42%">Old plan</th><th>Now</th></tr>
+<tr><td>9 specialist build agents, including a design-system agent</td><td>4 build tracks. One plot style file and one CSS file.</td></tr>
+<tr><td>Python 3.13 and 3.12, three environments</td><td>Python 3.12 only, two environments</td></tr>
+<tr><td>Camera fires by survey geometry</td><td>Fixed-rate video stream (simpler; what the lead asked for)</td></tr>
+<tr><td>Sliced inference (SAHI) on every sim frame</td><td>One detector pass per frame. A 1280 x 960 frame is about one training tile. Slicing stays only for the 4000 x 3000 test photos.</td></tr>
+<tr><td>Hand-written colour transfer, drop shadows, halo fixes for pasted people</td><td>OpenCV <code>seamlessClone</code> blend + blur match. The "shortcut test" stays and decides if it is good enough. <span class="tag u">NOT VERIFIED</span></td></tr>
+<tr><td>Ground height map and terrain ray-casting</td><td>Flat ground. The flood plain photo has no height data.</td></tr>
+<tr><td>Three optimisers (TPE, CMA-ES, annealing)</td><td>One (TPE) plus the random baseline</td></tr>
+<tr><td>Burst-loss radio model option</td><td>Plain loss + delay + range + blackout</td></tr>
+<tr><td>Blender 3D replay; Rerun viewer</td><td>Cut</td></tr>
+<tr><td>Special ffmpeg build for burned captions</td><td>Captions drawn into frames by our render code. The installed ffmpeg has no <code>subtitles</code> or <code>drawtext</code> filter <span class="tag m">MEASURED</span> but can add a soft caption track.</td></tr>
+<tr><td>Playwright for screenshots</td><td>Headless Chrome, already installed</td></tr>
+<tr><td>Final video rendered in the cloud Linux box</td><td>Everything on the Mac</td></tr>
+</table>
+<p class="small"><b>Kept on purpose:</b> tag fusion (Kalman + matching) and the keep-apart filter. They look heavy, but working prototypes with measured results exist. Rewriting them simpler would be new, untested work.</p>
+</div>
+<div>
+<h3>Added (it was under-planned)</h3>
+<table>
+<tr><th style="width:42%">Gap in the old plan</th><th>Now</th></tr>
+<tr><td>T-SIM-1 needs CPU-only Linux, but the build moved to a Mac. No way to check.</td><td>Docker container with 4 CPUs. Someone must start the Docker engine first (it is off <span class="tag m">MEASURED</span>).</td></tr>
+<tr><td>Training starts first, but the crop-pool split was a later step</td><td>Split happens before training (section 3, step b)</td></tr>
+<tr><td>No plan B if the detector scores low</td><td>Gate G1: validation check in the morning; second run with a bigger model the next night</td></tr>
+<tr><td>"Finish in one day", no checkpoints</td><td>Six gates with clock times (next page)</td></tr>
+<tr><td>Detector speed inside the sim never measured</td><td>Gate G3 measures it and freezes the stream rate</td></tr>
+<tr><td>Training and sim both wanted the Mac GPU</td><td>Sim detector runs on CPU</td></tr>
+<tr><td>Failure levels "none / low / high", the separation distance, and the held-out seed list are not written down anywhere</td><td>Written into one config file and frozen before the first held-out run (decisions D3, D4)</td></tr>
+<tr><td>Abhinav had no real task. Three teammates not mentioned.</td><td>A human track that needs no Mac (next page). Report needs per-member contributions (T-DEL-1).</td></tr>
+<tr><td>51 references never link-checked (cloud box could not reach DOI sites)</td><td>A person checks them on a normal network</td></tr>
+<tr><td>Presentation date unknown, video and slides planned last</td><td>Slides before video. Slides must work with whatever results exist.</td></tr>
+<tr><td><code>AI_LOG.md</code> "Reviewed by" column is empty in every row <span class="tag m">MEASURED</span></td><td>Humans sign rows as they review</td></tr>
+</table>
+</div>
+</div>
+
+<div class="box ours"><b>Where this plan disagrees with the lead. Honest view, for discussion.</b>
+<ol style="margin-bottom:0">
+<li><b>Simulator.</b> We recommend staying with the small Python sim, not Webots. Webots fails nothing on paper, but it is unmeasured on three locked targets, its Linux build cannot run natively on this Mac, and it would still need all of our own scenario, radio, fault and coordinator code. With five days left, the option that already ran is the safe one.</li>
+<li><b>Video stream.</b> Agreed as a fixed-rate stream. Not agreed at full video rate for all 45 runs: that breaks the 3-hour target. 1 frame per second in evaluation, 10 in the demo mission.</li>
+<li><b>"Done by Dec 7".</b> Core results by Dec 7 is possible but tight. The video and report polish will likely land on Dec 8. Dec 9 stays as the submit day.</li>
+</ol></div>
+</section>
+
+<!-- ============================ PAGE 7 ============================ -->
+<section>
+<h2>6. Build order and timeline</h2>
+<figure>
+<svg viewBox="0 0 780 318" role="img" aria-label="Timeline with parallel tracks">
+  <!-- columns: x from 120 to 776; 8 columns of 82 -->
+  <g font-size="8.6" fill="#16222b">
+    <rect x="120" y="4" width="82" height="26" fill="#16222b"/><text x="161" y="15" fill="#fff" text-anchor="middle" font-weight="700">Dec 5</text><text x="161" y="26" fill="#fff" text-anchor="middle">evening</text>
+    <rect x="202" y="4" width="82" height="26" fill="#2a3a46"/><text x="243" y="15" fill="#fff" text-anchor="middle" font-weight="700">Dec 5 to 6</text><text x="243" y="26" fill="#fff" text-anchor="middle">night</text>
+    <rect x="284" y="4" width="82" height="26" fill="#16222b"/><text x="325" y="15" fill="#fff" text-anchor="middle" font-weight="700">Dec 6</text><text x="325" y="26" fill="#fff" text-anchor="middle">morning</text>
+    <rect x="366" y="4" width="82" height="26" fill="#2a3a46"/><text x="407" y="15" fill="#fff" text-anchor="middle" font-weight="700">Dec 6</text><text x="407" y="26" fill="#fff" text-anchor="middle">afternoon</text>
+    <rect x="448" y="4" width="82" height="26" fill="#16222b"/><text x="489" y="15" fill="#fff" text-anchor="middle" font-weight="700">Dec 6 to 7</text><text x="489" y="26" fill="#fff" text-anchor="middle">night</text>
+    <rect x="530" y="4" width="82" height="26" fill="#2a3a46"/><text x="571" y="15" fill="#fff" text-anchor="middle" font-weight="700">Dec 7</text><text x="571" y="26" fill="#fff" text-anchor="middle">day</text>
+    <rect x="612" y="4" width="82" height="26" fill="#16222b"/><text x="653" y="15" fill="#fff" text-anchor="middle" font-weight="700">Dec 8 to 9</text><text x="653" y="26" fill="#fff" text-anchor="middle">buffer</text>
+    <rect x="694" y="4" width="82" height="26" fill="#a32a2a"/><text x="735" y="15" fill="#fff" text-anchor="middle" font-weight="700">Dec 10</text><text x="735" y="26" fill="#fff" text-anchor="middle">hard deadline</text>
+  </g>
+  <!-- row backgrounds -->
+  <g>
+    <rect x="4" y="34" width="772" height="40" fill="#f3f6f8"/><rect x="4" y="118" width="772" height="40" fill="#f3f6f8"/><rect x="4" y="202" width="772" height="40" fill="#f3f6f8"/>
+    <g stroke="#d5dde2"><line x1="202" y1="30" x2="202" y2="286"/><line x1="284" y1="30" x2="284" y2="286"/><line x1="366" y1="30" x2="366" y2="286"/><line x1="448" y1="30" x2="448" y2="286"/><line x1="530" y1="30" x2="530" y2="286"/><line x1="612" y1="30" x2="612" y2="286"/><line x1="694" y1="30" x2="694" y2="286"/></g>
+  </g>
+  <g font-size="9" font-weight="700" fill="#16222b">
+    <text x="8" y="50">A. Detector</text><text x="8" y="62" font-weight="400" font-size="8">Mac GPU, background</text>
+    <text x="8" y="92">B. Sim + coordinator</text><text x="8" y="104" font-weight="400" font-size="8">Claude agents, CPU</text>
+    <text x="8" y="134">C. Rules + evaluation</text><text x="8" y="146" font-weight="400" font-size="8">Claude agents, CPU</text>
+    <text x="8" y="176">D. Things people see</text><text x="8" y="188" font-weight="400" font-size="8">Claude agents</text>
+    <text x="8" y="218">Hirak</text><text x="8" y="230" font-weight="400" font-size="8">runs the Mac session</text>
+    <text x="8" y="260">Abhinav</text><text x="8" y="272" font-weight="400" font-size="8">no Mac needed</text>
+  </g>
+  <g font-size="8.2" fill="#16222b">
+    <!-- A -->
+    <rect x="122" y="38" width="78" height="32" rx="3" fill="#e1f3ee" stroke="#0b6b5c"/><text x="161" y="51" text-anchor="middle">download, split,</text><text x="161" y="62" text-anchor="middle">timing run</text>
+    <rect x="204" y="38" width="78" height="32" rx="3" fill="#e1f3ee" stroke="#0b6b5c"/><text x="243" y="51" text-anchor="middle">full training</text><text x="243" y="62" text-anchor="middle">run</text>
+    <rect x="286" y="38" width="78" height="32" rx="3" fill="#e1f3ee" stroke="#0b6b5c"/><text x="325" y="51" text-anchor="middle">validation check,</text><text x="325" y="62" text-anchor="middle">test once, export</text>
+    <rect x="368" y="38" width="160" height="32" rx="3" fill="#fff" stroke="#0b6b5c" stroke-dasharray="4 3"/><text x="448" y="51" text-anchor="middle">only if G1 fails: second run</text><text x="448" y="62" text-anchor="middle">with the bigger model</text>
+    <!-- B -->
+    <rect x="122" y="80" width="160" height="32" rx="3" fill="#fdeede" stroke="#b4541a"/><text x="202" y="93" text-anchor="middle">data formats, then simulator</text><text x="202" y="104" text-anchor="middle">(stand-in detector)</text>
+    <rect x="286" y="80" width="78" height="32" rx="3" fill="#fdeede" stroke="#b4541a"/><text x="325" y="93" text-anchor="middle">coordinator,</text><text x="325" y="104" text-anchor="middle">radio, faults</text>
+    <rect x="368" y="80" width="78" height="32" rx="3" fill="#fdeede" stroke="#b4541a"/><text x="407" y="93" text-anchor="middle">real detector in,</text><text x="407" y="104" text-anchor="middle">full mission</text>
+    <rect x="450" y="80" width="160" height="32" rx="3" fill="#fff" stroke="#b4541a" stroke-dasharray="4 3"/><text x="530" y="93" text-anchor="middle">fixes from matrix and</text><text x="530" y="104" text-anchor="middle">falsification findings</text>
+    <!-- C -->
+    <rect x="286" y="122" width="78" height="32" rx="3" fill="#e6eef6" stroke="#1f4e79"/><text x="325" y="135" text-anchor="middle">STL monitors on</text><text x="325" y="146" text-anchor="middle">first traces</text>
+    <rect x="368" y="122" width="78" height="32" rx="3" fill="#e6eef6" stroke="#1f4e79"/><text x="407" y="135" text-anchor="middle">set T_max on</text><text x="407" y="146" text-anchor="middle">tuning seeds</text>
+    <rect x="450" y="122" width="78" height="32" rx="3" fill="#e6eef6" stroke="#1f4e79"/><text x="489" y="135" text-anchor="middle">45-run matrix +</text><text x="489" y="146" text-anchor="middle">800 falsification</text>
+    <rect x="532" y="122" width="78" height="32" rx="3" fill="#e6eef6" stroke="#1f4e79"/><text x="571" y="135" text-anchor="middle">replays, plots,</text><text x="571" y="146" text-anchor="middle">make check</text>
+    <!-- D -->
+    <rect x="368" y="164" width="78" height="32" rx="3" fill="#f0eaf5" stroke="#5b3f7a"/><text x="407" y="177" text-anchor="middle">dashboard on a</text><text x="407" y="188" text-anchor="middle">first real trace</text>
+    <rect x="532" y="164" width="78" height="32" rx="3" fill="#f0eaf5" stroke="#5b3f7a"/><text x="571" y="177" text-anchor="middle">slides, report</text><text x="571" y="188" text-anchor="middle">draft, video</text>
+    <rect x="614" y="164" width="78" height="32" rx="3" fill="#f0eaf5" stroke="#5b3f7a"/><text x="653" y="177" text-anchor="middle">video + report</text><text x="653" y="188" text-anchor="middle">polish, submit Dec 9</text>
+    <!-- Hirak -->
+    <rect x="122" y="206" width="78" height="32" rx="3" fill="#fff" stroke="#16222b"/><text x="161" y="219" text-anchor="middle">start session,</text><text x="161" y="230" text-anchor="middle">answer D1 to D8</text>
+    <rect x="286" y="206" width="160" height="32" rx="3" fill="#fff" stroke="#16222b"/><text x="366" y="219" text-anchor="middle">look at frames, detections,</text><text x="366" y="230" text-anchor="middle">coverage maps at each gate</text>
+    <rect x="532" y="206" width="160" height="32" rx="3" fill="#fff" stroke="#16222b"/><text x="612" y="219" text-anchor="middle">review results and report;</text><text x="612" y="230" text-anchor="middle">sign AI log; rehearse talk</text>
+    <!-- Abhinav -->
+    <rect x="122" y="248" width="160" height="32" rx="3" fill="#fff" stroke="#16222b"/><text x="202" y="261" text-anchor="middle">ask on Piazza: talk date, page limit,</text><text x="202" y="272" text-anchor="middle">teammates' availability</text>
+    <rect x="286" y="248" width="160" height="32" rx="3" fill="#fff" stroke="#16222b"/><text x="366" y="261" text-anchor="middle">open and check 51 references;</text><text x="366" y="272" text-anchor="middle">draft intro + related work</text>
+    <rect x="532" y="248" width="160" height="32" rx="3" fill="#fff" stroke="#16222b"/><text x="612" y="261" text-anchor="middle">narration script; review detections;</text><text x="612" y="272" text-anchor="middle">limitations + contributions text</text>
+  </g>
+  <!-- gates -->
+  <g font-size="8.4" font-weight="700" fill="#a32a2a">
+    <g><polygon points="202,290 208,298 202,306 196,298"/><text x="202" y="316" text-anchor="middle">G0</text></g>
+    <g><polygon points="300,290 306,298 300,306 294,298"/><text x="300" y="316" text-anchor="middle">G1</text></g>
+    <g><polygon points="350,290 356,298 350,306 344,298"/><text x="350" y="316" text-anchor="middle">G2</text></g>
+    <g><polygon points="436,290 442,298 436,306 430,298"/><text x="436" y="316" text-anchor="middle">G3</text></g>
+    <g><polygon points="530,290 536,298 530,306 524,298"/><text x="530" y="316" text-anchor="middle">G4</text></g>
+    <g><polygon points="606,290 612,298 606,306 600,298"/><text x="606" y="316" text-anchor="middle">G5</text></g>
+    <text x="8" y="302" fill="#a32a2a">Gates</text>
+  </g>
+</svg>
+<figcaption>Figure 3. Four build tracks run in parallel on the Mac. Tracks B, C and D use a stand-in detector until the real one is ready, so nothing waits for training. Dates only, no weekday names (the Mac's clock says Dec 5 is a Saturday).</figcaption>
+</figure>
+
+<h3>Gates: we stop and look at real output before moving on</h3>
+<table>
+<tr><th style="width:5%">Gate</th><th style="width:14%">When</th><th style="width:40%">Passes when</th><th>If it fails</th></tr>
+<tr><td>G0</td><td>Dec 5, about 22:00</td><td>Data split done. Timing run finished. Full training is running. Mac set to stay awake.</td><td>Training on Mac CPU instead of GPU (slower). Report the delay at once.</td></tr>
+<tr><td>G1</td><td>Dec 6, 09:00</td><td>Validation AP50 is 0.60 or more (0.10 above the target, as a safety margin).</td><td>Start the bigger model for the next night. Keep building with the stand-in.</td></tr>
+<tr><td>G2</td><td>Dec 6, 11:00</td><td>One command flies 4 drones. Two runs give the same hash, on the Mac and inside the 4-CPU Linux container. Three camera frames look right to a human.</td><td>Fix before anything else. Everything depends on this.</td></tr>
+<tr><td>G3</td><td>Dec 6, 16:00</td><td>One full mission with the real detector. Mission wall time measured. Stream rate frozen so the matrix fits in 2 h (1 h spare).</td><td>Lower the stream rate (1 to 0.5 frame/s). Never the target.</td></tr>
+<tr><td>G4</td><td>Dec 7, 09:00</td><td>Results CSV from 45 held-out runs exists. Falsification logs exist for all 4 specs.</td><td>Re-run failed pieces during the day. Deliverables start on partial data.</td></tr>
+<tr><td>G5</td><td>Dec 7, 21:00</td><td><code>make check</code> passes. A clean clone builds and runs in Docker. Slides and report draft exist.</td><td>Use Dec 8 to 9. Cut order: video extras, then dashboard extras. Report and core results always ship.</td></tr>
+</table>
+
+<div class="cols">
+<div class="box"><b>Who does what.</b>
+<ul style="margin-bottom:0">
+<li><b>Claude Code on Hirak's Mac:</b> coordinates, builds all four tracks with sub-agents, re-runs every key command before committing.</li>
+<li><b>Hirak Desai:</b> runs the session, answers decisions, looks at real outputs at each gate.</li>
+<li><b>Abhinav Vadhera:</b> the human track above. None of it needs the Mac.</li>
+<li><b>Jaanaki Dave, Shubham Kulkarni, Skyler Wang:</b> availability unknown. Nothing in this plan depends on them. If free: split the reference check, review slides, write their own contribution paragraph.</li>
+</ul></div>
+<div class="box"><b>Rules that do not bend.</b>
+<ul style="margin-bottom:0">
+<li>Targets are never edited to make a result pass.</li>
+<li>Tune only on tuning seeds and train/validation data. Report only from held-out seeds and the test split.</li>
+<li>Numbers in the report come from scripts, not from typing.</li>
+<li>Simulation numbers are always labelled as simulation.</li>
+<li>Every AI contribution goes in <code>AI_LOG.md</code>.</li>
+</ul></div>
+</div>
+</section>
+
+<!-- ============================ PAGE 8 ============================ -->
+<section>
+<h2>7. Risks, and the fallback for each</h2>
+<table>
+<tr><th style="width:3%">#</th><th style="width:30%">Risk</th><th style="width:9%">Chance</th><th>Fallback</th></tr>
+<tr><td>1</td><td>Detector training is slow or crashes on the Mac GPU (known Ultralytics issues on Apple chips: memory growth, NaN loss) <span class="tag s">SOURCED</span> research 02</td><td class="md">medium</td><td>Resume from the last checkpoint. Smaller batch. Mac CPU. If no model reaches AP50 0.50 by Dec 8, T-PER-2 is reported as missed and the sim results are labelled as using the stand-in.</td></tr>
+<tr><td>2</td><td>Detector trained on real photos does poorly on pasted people in the sim, so T-COORD-1 misses</td><td class="hi">high</td><td>Better blending, more looks per person (stream rate), confirm re-visits at 25 m. Shortcut test tells us if the blend is the problem. If still under 0.90 recall: report the miss with the cause.</td></tr>
+<tr><td>3</td><td>Geotag error over 3.0 m (margin is only about 0.3 m)</td><td class="md">medium</td><td>Use the bottom-centre of the box, not the middle. Noise profile stays as decided. If it misses, report it; fused error is reported next to it.</td></tr>
+<tr><td>4</td><td>One near-collision in the 45 runs breaks T-FORM-2</td><td class="md">medium</td><td>Falsify separation on tuning seeds first and fix what it finds (bigger safety radius, id-based right of way) before the held-out matrix.</td></tr>
+<tr><td>5</td><td>Matrix takes more than 3 h</td><td class="lo">low</td><td>Gate G3 measures first. Lower stream rate, more parallel workers.</td></tr>
+<tr><td>6</td><td>Same seed gives different traces once the real detector is in the loop</td><td class="md">medium</td><td>Detector on CPU, fixed thread count, sorted box order, rounded scores in the trace. Tested at G2 and again at G3.</td></tr>
+<tr><td>7</td><td>Linux container step fails (engine off, package missing on Linux ARM)</td><td class="md">medium</td><td>Runtime needs only numpy, SciPy, OpenCV, Shapely, ONNX Runtime; all publish Linux ARM builds for Python 3.12 <span class="tag s">SOURCED</span> PyPI. Start the engine at step 0, not on the last day.</td></tr>
+<tr><td>8</td><td>Two people, five days, 26 targets. Something slips, or the talk is called early.</td><td class="hi">high</td><td>Fixed cut order: video extras, dashboard extras. Slides before video, built from whatever has passed its gate. Report and core results are never cut. Misses are reported, not hidden.</td></tr>
+</table>
+
+<h2 style="margin-top:10px">8. Decisions that need a human yes or no</h2>
+<table>
+<tr><th style="width:4%">#</th><th style="width:42%">Question</th><th style="width:30%">Our recommendation</th><th>Needed by</th></tr>
+<tr><td>D1</td><td>In T-SIM-4, is "this machine" the Mac (where the build now runs) or the 4-core Linux box (where the target was written)?</td><td>The Mac, logged in the target change log by a team member. We also report the 4-core Linux time.</td><td>G3, Dec 6</td></tr>
+<tr><td>D2</td><td>Simulator: accept the small Python sim, or spend 2 hours on the Webots gate first?</td><td>Accept the Python sim. Skip the gate.</td><td>Tonight</td></tr>
+<tr><td>D3</td><td>What exactly are failure levels none / low / high?</td><td>None: no faults. Low: 10% packet loss + one 10 s blackout. High: one scout killed at a random time + 30% loss + one 30 s blackout.</td><td>Before T_max tuning</td></tr>
+<tr><td>D4</td><td>Minimum separation distance for the STL rule</td><td>2.0 m, as in the prototype spec. Fix it before any run.</td><td>Before T_max tuning</td></tr>
+<tr><td>D5</td><td>T-COORD-1: is recall 0.90 judged per run, or pooled over all no-fault held-out runs?</td><td>Pooled, with the per-run spread shown. A human must choose before evaluation.</td><td>Before the matrix</td></tr>
+<tr><td>D6</td><td>Narration: synthetic voice (Kokoro, open source) or a teammate's voice?</td><td>Kokoro, disclosed in credits and the AI log. Re-renders in minutes when the script changes.</td><td>Dec 7</td></tr>
+<tr><td>D7</td><td>Are Jaanaki, Shubham and Skyler available? What goes in "per-member contributions" for each?</td><td>Ask today. The report must state contributions truthfully.</td><td>Dec 8</td></tr>
+<tr><td>D8</td><td>Exact presentation date; source of the 15-page limit</td><td>Abhinav asks on Piazza tonight.</td><td>As soon as possible</td></tr>
+</table>
+
+<div class="cols">
+<div>
+<h3>Not verified by anyone yet</h3>
+<ul class="small" style="color:#16222b">
+<li>Any Webots number on this Mac: speed, repeatability, Linux container run, macOS 27 support.</li>
+<li>Training time on the M4 Pro GPU. YOLO11n accuracy on HERIDAL. The split script on the real archive.</li>
+<li>Python sim speed and byte-identical traces on the Mac and in an ARM Linux container (measured only on the x86 cloud box).</li>
+<li>Detector time per frame on the Mac CPU with ONNX Runtime. The whole matrix-time table on page 3 is arithmetic.</li>
+<li>That <code>seamlessClone</code> blending is good enough. That all runtime packages install together on Python 3.12.</li>
+</ul>
+</div>
+<div>
+<h3>Sources</h3>
+<ul class="small" style="color:#16222b">
+<li>Measured numbers: <code>docs/research/01</code> to <code>06</code> and result files under <code>spikes/</code> (cloud box, Oct 31). Machine probes run Dec 5 on the Mac.</li>
+<li>Webots release, licence, Linux assets, docs, Mavic model: github.com/cyberbotics/webots (releases; <code>docs/guide</code>, <code>docs/reference</code>; <code>projects/robots/dji/mavic</code>). Docker image: hub.docker.com/r/cyberbotics/webots/tags</li>
+<li>Package versions, licences, Python limits: pypi.org/pypi/&lt;name&gt;/json for rtamt, psy-taliro, ultralytics, onnxruntime, plotly, numpy, scipy, opencv-python-headless, shapely.</li>
+<li>HERIDAL size and licence: zenodo.org/records/5662351</li>
+</ul>
+</div>
+</div>
+</section>
+
+</body>
+</html>
