@@ -30,11 +30,7 @@ cd CSCI-513-FinalProject
 claude
 ```
 
-First message to Claude:
-
-> Read CLAUDE.md, docs/HANDOFF.md, docs/TARGETS.md and docs/PLAN.md. You are the coordinating
-> agent. Confirm the team decisions in HANDOFF section 4 with me, then start Phase 2 as described in
-> HANDOFF section 5.
+First message to Claude: use the one in section 0 (decisions are already made).
 
 ## 2. The project in one paragraph
 

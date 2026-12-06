@@ -43,7 +43,7 @@ Prototype code, result files and key plots from the research agents are in `spik
 ## Phase 2: build (not started as of 2026-12-06)
 
 All team decisions are made (`docs/PLAN.md` section 9). The build runs in a local Claude Code session
-on the Mac, in `~/Developer/USC/drone-project`, following `docs/BUILD_PLAN.md`.
+on the Mac, in `~/Developer/USC/CSCI-513-FinalProject`, following `docs/BUILD_PLAN.md`.
 
 ## Next steps
 

@@ -16,7 +16,8 @@ only, open-source tools only.
 | Path | Contents |
 |---|---|
 | `docs/TARGETS.md` | Acceptance targets, fixed before any work started |
-| `docs/PLAN.md` | Build plan and design decisions |
+| `docs/BUILD_PLAN.md` | Simple build plan: environment, tools, build order (start here) |
+| `docs/PLAN.md` | Detailed plan and team decisions |
 | `docs/HANDOFF.md` | Current status, open decisions, setup steps and next steps |
 | `docs/STATE.md` | Short running status |
 | `docs/research/` | Research notes behind each decision, and `references.bib` |
