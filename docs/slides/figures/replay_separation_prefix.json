@@ -1,0 +1,23 @@
+{
+ "simulation": true,
+ "figure": "docs/slides/figures/replay_separation_prefix.png",
+ "run_dir": "runs/falsify_real/replay_runs/seed1_57cecf32c0a3",
+ "record": "results/falsification_prefix/falsification_figures/replay_separation__sep_vs_failed_drifting_scout.replay.json",
+ "failed_scout": "s0",
+ "t_fail_s": 210.5,
+ "closest_working_scout_at_min": "s1",
+ "min_distance_m": 0.6834,
+ "t_min_s": 217.8,
+ "threshold_m": 2.0,
+ "threshold_source": "swarm/formal/specs.py separation spec (MonitorParams.from_config)",
+ "logged_robustness_m": -1.3166,
+ "rtamt_robustness_m": -1.3166,
+ "blackouts_s": [
+  [
+   47.2,
+   57.1
+  ]
+ ],
+ "x_end_s": 287.4,
+ "x_end_source": "mission_complete event"
+}

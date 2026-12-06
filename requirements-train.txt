@@ -1,0 +1,11 @@
+# Detector training and HERIDAL evaluation (.venv-train, Python 3.12, Apple MPS or CUDA)
+torch==2.15.0
+torchvision==0.29.2
+ultralytics==8.4.194
+sahi==0.12.8
+pycocotools==2.0.11
+onnx==1.23.2
+onnxslim==0.1.99
+onnxruntime==1.32.0
+opencv-python==5.1.0.95
+numpy==2.5.5

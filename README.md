@@ -11,23 +11,82 @@ covered, and assigns follow-up search or confirmation tasks. Safety and liveness
 are written in Signal Temporal Logic and tested by searching for violating scenarios. Simulation
 only, open-source tools only.
 
+## Status (2026-12-06)
+
+Built and running end to end on a Mac (CPU only for the simulator; detector trained on Apple MPS).
+
+| Part | State | Where |
+|---|---|---|
+| Simulator | 4 drones on real LINZ aerial photos, pasted HERIDAL people, rendered 1280 x 960 cameras, faults (packet loss, blackout, scout kill) | `swarm/sim` |
+| Detector | YOLO11n on 640 px HERIDAL tiles, exported to ONNX. Scored once on the 101 HERIDAL test photos at the threshold picked on val: AP50 0.779, precision 0.79, recall 0.76 | `training/`, `results/detector_test.csv` |
+| Perception in the sim | ONNX detector on camera frames, geotagging, tracking, calibrated confidence (fitted on tuning seeds only) | `swarm/perception`, `swarm/experiments/fitted/` |
+| Coordination | sectors, tag fusion, confirmation re-looks, heartbeat failure detection and reassignment, CBF separation filter, no-fly-zone planning | `swarm/coordination` |
+| Formal methods | STL specs monitored with RTAMT (checked against a numpy reference); falsification with PSY-TaLiRo + Optuna TPE vs random on the real simulator; defects found, fixed and re-falsified | `swarm/formal`, `results/falsification*` |
+| T_max | 1.1 x slowest no-fault time to 95 % coverage on tuning seeds 0-4, rounded up: small 240 s, medium 710 s, large 2460 s | `swarm/experiments/t_max.json` |
+| Held-out evaluation | 45 runs (3 map sizes x 3 failure levels x seeds 1001-1005), config frozen before the first run. **In progress**: `results/matrix.csv` is written when it finishes | `swarm/experiments/config.toml` |
+| Report, slides | drafts; every number in the report is checked against the result CSVs by `make report-check` | `docs/report/`, `docs/slides/` |
+
+All simulator numbers are simulation results. Running status and open items: `docs/STATE.md`.
+Requirements: `docs/TARGETS.md` (v2, 2026-12-05: course requirements and pitch scope only, no
+pass/fail accuracy bars).
+
+## Setup
+
+Python 3.12 (RTAMT and PSY-TaLiRo do not import on 3.13). Two virtual environments:
+
+```bash
+uv venv --python 3.12 .venv
+uv pip install --python .venv/bin/python -r requirements.txt
+```
+
+```bash
+uv venv --python 3.12 .venv-train
+uv pip install --python .venv-train/bin/python -r requirements-train.txt
+```
+
+`.venv` runs the simulator, perception runtime, coordination, monitors, falsification, figures and
+tests. `.venv-train` is only for training and scoring the detector.
+
+Data and weights are not in git (`/data` is ignored). Download steps: `docs/HANDOFF.md` section 5.
+The ONNX detector the evaluation expects is `data/weights/heridal_y11n_640.onnx`; its sha256 is
+pinned in `swarm/experiments/config.toml`.
+
+## Commands
+
+```bash
+make check      # unit tests + monitors on sample traces + report numbers vs result CSVs
+make demo DEMO_FLAGS="--perception onnx --fitted"   # one small mission with a scout failure -> runs/demo/demo.mp4
+make calibrate  # T_max on tuning seeds -> swarm/experiments/t_max.json
+make eval       # held-out matrix -> results/matrix.csv, results/plots/
+make falsify    # real-simulator falsification -> results/falsification*.csv
+make figures    # report and slide figures -> results/figures/
+```
+
+`python scripts/verify_plan.py` checks the done condition of every work stream in `docs/FINAL_PLAN.md`.
+
 ## Repository
 
 | Path | Contents |
 |---|---|
-| `docs/TARGETS.md` | Acceptance targets, fixed before any work started |
-| `docs/BUILD_PLAN.md` | Simple build plan: environment, tools, build order (start here) |
-| `docs/PLAN.md` | Detailed plan and team decisions |
-| `docs/HANDOFF.md` | Current status, open decisions, setup steps and next steps |
-| `docs/STATE.md` | Short running status |
+| `swarm/sim` | Simulator: scenarios, imagery, compositor, cameras, sensors, comms, faults, trace output |
+| `swarm/perception` | ONNX detector runtime, geotagging, tracker, confidence calibration |
+| `swarm/coordination` | Coordinator and scout logic, tag store, heartbeat, CBF, path planning |
+| `swarm/formal` | STL specs, monitors, falsification, counterexample replay |
+| `swarm/experiments` | Frozen eval config, T_max calibration, matrix runner, scoring, report-number checker |
+| `swarm/figures`, `swarm/demo` | Figure scripts and the demo video renderer |
+| `swarm/tests` | Tests (`make test`) |
+| `training/` | HERIDAL prep, crop extraction, SAHI evaluation, detector CSV |
+| `results/` | Generated result CSVs, summaries and figures |
+| `docs/FINAL_PLAN.md` | Work streams and their script-checked done conditions |
+| `docs/TARGETS.md` | Course requirements and project scope (v2) |
+| `docs/STATE.md` | Running status and open items |
+| `docs/report/`, `docs/slides/` | Report draft and slide deck (with their build scripts) |
+| `docs/explainer/` | One-page project explainer |
+| `docs/media/` | Index of presentation screenshots (images regenerate with `scripts/media_collector.py`) |
+| `docs/BUILD_PLAN.md`, `docs/PLAN.md`, `docs/HANDOFF.md` | Build plan, detailed plan and team decisions, setup |
 | `docs/research/` | Research notes behind each decision, and `references.bib` |
-| `spikes/` | Prototype code and results from the research phase (reference only) |
+| `spikes/` | Prototype code from the research phase (reference only) |
 | `AI_LOG.md` | Record of AI tool use, as the course requires |
-
-## Getting started
-
-See `docs/HANDOFF.md`, section 5, for environment setup and data downloads. Datasets and model
-weights are not stored in the repository.
 
 ## Data and licences
 

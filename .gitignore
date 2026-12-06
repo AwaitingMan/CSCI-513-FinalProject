@@ -28,3 +28,12 @@ node_modules/
 .vscode/
 /data
 swarm/perception/_dev/
+
+# presentation media: binaries regenerate from scripts/media_collector.py; index files are committed
+/docs/media/**
+!/docs/media/*/
+!/docs/media/index.md
+!/docs/media/index.jsonl
+
+# slide preview PNGs regenerate with docs/slides/render_preview.py
+/docs/slides/preview/

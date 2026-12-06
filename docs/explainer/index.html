@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drone Swarm Search</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE  a field briefing for someone who has never heard of the project: plain, exact, honest about status
+   IDEA   a search-and-rescue mission sheet: the real flood photo, the sweep lines, the rules every drone must keep
+   PICTURE the real simulated mission: three scouts' sweep trails over the post-cyclone aerial photo, beside the mission steps
+   COLOUR white ground, near-black ink, rescue orange as the one flat band and accent, scout trail colours in the picture
+   TYPE   Barlow Semi Condensed 700 for titles (field signage), Barlow for text
+   LAYOUT laptop: orange title band, then photo left with the step route right; phone: title, photo, steps stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#151515,#ececec);--mute:light-dark(#5b5b5b,#a8a8a8);--rule:light-dark(#e2e2e2,#2c2c2c);--panel:light-dark(#f5f5f3,#1b1b1b);--or:#ff5a1f;--or-ink:light-dark(#b83a0c,#ff8a5c);--ok:light-dark(#0b7a45,#4fd08e);--run:light-dark(#9a6200,#f0b24a);--todo:light-dark(#6b6b6b,#9a9a9a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Barlow,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,54px);max-width:20ch}
+h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:14px}
+h3{font-size:20px;margin-bottom:4px}
+p{margin:0 0 10px;max-width:68ch}
+a{color:var(--or-ink)}
+img{max-width:100%;display:block;border-radius:4px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.top{background:var(--or);color:#160700}
+.top p{color:#160700}
+.lead{font-size:19px;margin-top:14px;max-width:62ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:10px 22px;margin-top:26px;border-top:2px solid #160700;padding-top:14px}
+.facts b{display:block;font:700 24px/1.1 "Barlow Semi Condensed",sans-serif}
+.facts span{font-size:14.5px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;gap:4px 18px;overflow-x:auto;padding:10px max(5vw,16px);font-size:15px;white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:600}
+nav a:hover{color:var(--or-ink)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3vw,44px);align-items:start}
+.hero figure{margin:0}
+figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.route{list-style:none;margin:0;padding:0;border-left:4px solid var(--or);counter-reset:s}
+.route li{position:relative;padding:0 0 18px 26px;counter-increment:s}
+.route li::before{content:counter(s);position:absolute;left:-17px;top:-1px;width:30px;height:30px;border-radius:50%;background:var(--bg);border:4px solid var(--or);font:700 15px/22px "Barlow Semi Condensed",sans-serif;text-align:center;color:var(--ink)}
+.route li:last-child{padding-bottom:0}
+.route p{margin:2px 0 0;font-size:15.5px;color:var(--mute)}
+.tool{display:inline-block;font-size:13.5px;font-weight:600;background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:0 6px;margin:4px 4px 0 0;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.alt{background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 4px}
+th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:7px 10px 7px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:8px 10px 8px 0;vertical-align:top}
+td code,p code{font:13.5px Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+.note{border-left:4px solid var(--or);padding:8px 14px;background:var(--panel);margin:12px 0;max-width:76ch}
+.hard{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:18px}
+.hard div{border-top:3px solid var(--ink);padding-top:10px}
+.hard p{font-size:15.5px}
+.shots{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;align-items:start}
+.matrix{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:6px;font-size:14.5px;max-width:560px}
+.matrix div{padding:8px;border-radius:4px;text-align:center}
+.matrix .h{font-weight:600;background:none;text-align:left}
+.matrix .c{background:color-mix(in srgb,var(--or) calc(var(--k)*1%),var(--panel));color:var(--ink)}
+.status{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.status h3{display:flex;align-items:center;gap:8px}
+.status h3::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--c)}
+.status ul{margin:6px 0 0;padding-left:18px;font-size:15.5px}
+.status li{margin-bottom:6px}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;margin:0}
+dt{font-weight:600}
+dd{margin:0;color:var(--mute)}
+footer{font-size:14px;color:var(--mute)}
+@media screen and (max-width:860px){.hero,.grid2,.shots{grid-template-columns:minmax(0,1fr)}.grid3,.status{grid-template-columns:minmax(0,1fr)}.hero figure img{max-height:70vh;width:auto;margin:0 auto}}
+@media screen and (max-width:600px){table{font-size:13.5px}dl{grid-template-columns:minmax(0,1fr)}dd{margin-bottom:8px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:2px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute)}}
+@media print{@page{size:Letter;margin:11mm 12mm}
+nav{display:none}
+body{font-size:9.6pt;line-height:1.42;background:#fff;color:#151515}
+h1{font-size:25pt}h2{font-size:16pt;margin-bottom:7px;break-after:avoid}h3{font-size:11pt}
+p{margin-bottom:6px}.lead{font-size:11pt}.facts b{font-size:14pt}.facts span{font-size:8.6pt}
+.band{padding:5mm 0}.top{padding:7mm 6mm;margin-bottom:2mm}.alt{background:none;border-top:1px solid #ddd}
+table{font-size:8.6pt}td,th{padding:4px 8px 4px 0}td code,p code{font-size:8pt}
+figcaption,.route p,.hard p,.status ul,dd,footer{font-size:8.6pt}.tool{font-size:7.8pt}
+.route li{padding-bottom:5px}.route h3{font-size:10pt;margin-bottom:1px}.hero figure img{max-height:192mm;width:auto}
+.facts{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:10px;padding-top:8px}.lead{margin-top:8px}h1{max-width:none}
+#see,#status{break-before:page}
+#measure .wrap,#coord .wrap,#deliver .wrap{break-inside:avoid}
+.route p{font-size:8.2pt;margin-top:0}.route li::before{top:-3px}.grid2 figure img{max-height:100mm}
+.shots img,.grid2 figure img{max-height:85mm;width:auto}
+figure,tr,.hard div,.status>div,.note,.matrix,dl>*{break-inside:avoid}
+.grid3,.status{gap:12px}.hard{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+}
+</style>
+</head>
+<body>
+
+<header class="band top">
+<div class="wrap">
+<h1>Three scout drones and one coordinator search a flood zone for people</h1>
+<p class="lead">A CSCI 513 (USC, Autonomous Cyber-Physical Systems) final project, Fall 2026. This page explains, for someone with no context, what the team is building, how each part works, how we check it with formal methods, and where the work stands.</p>
+<div class="facts">
+<div><b>4 drones</b><span>3 scouts with cameras, 1 coordinator flying higher</span></div>
+<div><b>Real ground</b><span>aerial photo taken after Cyclone Gabrielle, New Zealand, 2023</span></div>
+<div><b>Real people</b><span>detector trained on real drone photos of people (HERIDAL)</span></div>
+<div><b>Rules in logic</b><span>safety rules written in Signal Temporal Logic and checked on every run</span></div>
+<div><b>Simulation only</b><span>open-source tools, runs on a Mac</span></div>
+</div>
+</div>
+</header>
+
+<nav aria-label="Sections"><div class="wrap">
+<a href="#mission">The mission</a><a href="#hard">Why it is hard</a><a href="#problem">The problem</a><a href="#see">What a scout sees</a><a href="#coord">Coordination</a><a href="#formal">Formal methods</a><a href="#measure">How we measure</a><a href="#new">What is new</a><a href="#status">Status</a><a href="#deliver">Deliverables</a><a href="#words">Glossary</a>
+</div></nav>
+
+<section class="band" id="mission">
+<div class="wrap hero">
+<figure>
+<img src="img/overview.jpg" alt="Aerial photo of a flooded valley with three coloured sweep trails, red crosses for victims and red no-fly zones">
+<figcaption>A real run of our simulator on the large map (960 x 1440 m). Orange, cyan and green lines are the three scouts' search sweeps; the magenta line is the coordinator. Red crosses are hidden victims, red shapes are no-fly zones. Ground: LINZ aerial photo, 10 cm per pixel (CC BY 4.0). Simulation.</figcaption>
+</figure>
+<div>
+<h2>One mission, step by step</h2>
+<ol class="route">
+<li><h3>A scenario is generated</h3><p>Map size, where 20 victims and some look-alike objects are hidden, obstacles, no-fly zones, and which faults will happen (radio loss, a radio blackout, a scout dying). A seed makes every run exactly repeatable.</p><span class="tool">Python</span><span class="tool">numpy</span><span class="tool">shapely</span></li>
+<li><h3>Scouts sweep the area</h3><p>The area is split between the three scouts, and each flies back-and-forth lanes at 40 m, keeping clear of each other and of no-fly zones.</p><span class="tool">SciPy</span></li>
+<li><h3>Cameras film the ground</h3><p>Each scout gets a 1280 x 960 picture of the photo below it, warped exactly as a real downward camera would see it from its position and tilt.</p><span class="tool">OpenCV</span></li>
+<li><h3>A detector looks for people</h3><p>A neural network trained by us on real drone photos of people looks only at the camera picture. It never sees where the victims really are.</p><span class="tool">YOLO11n</span><span class="tool">ONNX Runtime</span></li>
+<li><h3>Each finding becomes a tag</h3><p>The pixel, the drone's position and the camera model give a map position with an uncertainty ellipse and a confidence score.</p></li>
+<li><h3>The coordinator merges and reacts</h3><p>It merges duplicate tags from different scouts, tracks what ground has been searched, and if a scout goes silent it gives that scout's area to the others. All messages pass through a lossy, delayed radio model.</p><span class="tool">SciPy (Hungarian)</span></li>
+<li><h3>Every run is checked against the rules</h3><p>The recorded run is checked against safety rules in Signal Temporal Logic, and a search algorithm tries on purpose to find scenarios that break them.</p><span class="tool">RTAMT</span><span class="tool">PSY-TaLiRo</span><span class="tool">Optuna</span></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="hard">
+<div class="wrap">
+<h2>Why this is hard</h2>
+<div class="hard">
+<div><h3>People are tiny</h3><p>From 40 m the boxed person in the frame below is about 57 x 41 pixels of a 1280 x 960 picture. Rocks, debris and clothing look similar.</p></div>
+<div><h3>Positions are uncertain</h3><p>GPS error, wind and camera tilt move each tag. The same person seen by two scouts produces two tags metres apart that must be merged, not double-counted.</p></div>
+<div><h3>The radio fails</h3><p>Messages are dropped (up to 30%), delayed, or lost entirely during a blackout. The coordinator must tell "scout is dead" from "scout is quiet".</p></div>
+<div><h3>Many parts must agree</h3><p>Simulator, detector, geotagging, tag fusion, planning, fault handling and logic monitors are separate programs that share one data format and one clock.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="problem">
+<div class="wrap grid2">
+<div>
+<h2>The problem, stated precisely</h2>
+<p>Given a disaster area that has not been searched, find as many people as possible, report each with a map position and a confidence, and do it safely within a time limit, even if radio links fail and a drone is lost.</p>
+<div class="note">The project scope registered with the course: a heterogeneous swarm of 3 scouts and 1 coordinator, for search and rescue, in simulation, with open-source tools only.</div>
+</div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Part</th><th>What it is</th></tr></thead>
+<tbody>
+<tr><td data-l="Part">Inputs</td><td data-l="What it is">Map boundary, no-fly zones and obstacles; camera frames from 3 scouts; drone positions with GPS noise; radio messages that may be lost or late.</td></tr>
+<tr><td data-l="Part">Outputs</td><td data-l="What it is">A list of victim tags: map position, uncertainty, confidence. Plus a coverage map of searched ground.</td></tr>
+<tr><td data-l="Part">Objectives</td><td data-l="What it is">Find as many victims as possible (recall), report few false ones (precision), cover the area within a time limit T_max.</td></tr>
+<tr><td data-l="Part">Safety rules</td><td data-l="What it is">Drones keep at least 2 m apart; never enter a no-fly zone; a dead scout's area is handed over within 10 s of detection.</td></tr>
+<tr><td data-l="Part">Assumptions</td><td data-l="What it is">Flat-ish ground from a single aerial photo; drones are points with speed and acceleration limits plus wind; victims are still; the coordinator itself does not fail.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="see">
+<div class="wrap">
+<h2>What a scout sees, and why the detector is real</h2>
+<div class="shots">
+<figure style="margin:0"><img src="img/integration.jpg" alt="Simulated downward camera frame over sandy flood ground with a small person boxed in red"><figcaption>One simulated camera frame (1280 x 960) from a scout at 40 m during a mission. The red box marks a hidden victim, drawn here only for this picture; the detector never gets it. Simulation.</figcaption></figure>
+<div>
+<figure style="margin:0"><img src="img/zoom.jpg" alt="Enlarged view of the boxed person"><figcaption>The same victim enlarged. This is about the size of a person the detector must find.</figcaption></figure>
+<p style="margin-top:14px">The people pasted into the photo are real: cut out of real drone photos from the <b>HERIDAL</b> search-and-rescue dataset, matched in colour, blur and shadow. Look-alike objects (debris, clothes) are pasted the same way, so the detector cannot learn "pasted thing = person".</p>
+</div>
+</div>
+<div class="grid2" style="margin-top:22px">
+<figure style="margin:0"><img src="img/crops.jpg" alt="Grid of real people cut out from drone photos, each shown alone and pasted onto ground"><figcaption>Real people from HERIDAL photos, each shown cut out and then blended into the ground. Taken only from photos set aside for this, never from the photos used to train or test the detector.</figcaption></figure>
+<figure style="margin:0"><img src="img/distractors.jpg" alt="Grid of look-alike objects"><figcaption>Look-alike objects pasted the same way, to tempt false detections.</figcaption></figure>
+</div>
+<p style="margin-top:18px">The detector is <b>YOLO11n</b>, trained by us on HERIDAL photos (786 training, 95 validation) cut into 640 px tiles, on the Mac's GPU. Its decision threshold is picked on validation photos, then it is scored once on the 101 HERIDAL test photos, which no part of the project has touched. That score is a real-world number; scores inside the simulator are always labelled as simulation.</p>
+</div>
+</section>
+
+<section class="band" id="coord">
+<div class="wrap grid2">
+<figure style="margin:0"><img src="img/mission_map.jpg" alt="Plot of a mission with sweep trails, a kill marker, victims as stars and fused tracks as circles"><figcaption>Coordination test bench (seed 100). Scout s1 (orange) is killed at the red cross; the others' lanes absorb its area. Stars are true victims, circles are merged tags. This bench uses stand-in detections, not the camera detector, so its scores are not results. Simulation.</figcaption></figure>
+<div>
+<h2>How the coordinator works</h2>
+<p><b>Splitting the area.</b> The searchable ground is divided into 10 m cells and split into three balanced regions, one per scout, each swept in back-and-forth lanes.</p>
+<p><b>Merging tags.</b> A new tag is matched to existing ones only if it is statistically close given both uncertainties (Mahalanobis gate), pairs are assigned with the Hungarian algorithm, positions are combined with a Kalman update, and confidence grows with each independent sighting.</p>
+<p><b>Noticing a dead scout.</b> Each scout sends a heartbeat 5 times a second. Three seconds of silence marks it failed, and its unsearched cells are handed to the survivors.</p>
+<p><b>Staying safe.</b> Planned paths stay 17 m outside no-fly zones, and a separation filter (a control barrier function) adjusts velocities so drones never get closer than 2 m.</p>
+<p><b>The radio.</b> Every message passes through a model with packet loss, delay and range, plus scheduled blackouts.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="formal">
+<div class="wrap">
+<h2>Formal methods: where, how and why we use them</h2>
+<p>We write the mission's rules in <b>Signal Temporal Logic (STL)</b>, a logic for statements about signals over time such as "always", "eventually within 10 s" and "after every blackout". STL gives each run a <b>robustness</b> number: positive means the rule held with that much margin, negative means it was broken and by how much.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Rule in plain words</th><th>STL (shortened)</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td data-l="Rule">Drones always stay at least 2 m apart</td><td data-l="STL"><code>always( sep_ij &gt;= 2.0 )</code> for every pair</td><td data-l="Why">Collision safety</td></tr>
+<tr><td data-l="Rule">No drone ever enters a no-fly zone</td><td data-l="STL"><code>always( nfz_dist &gt;= 0 )</code></td><td data-l="Why">Airspace rules near hospitals, power lines</td></tr>
+<tr><td data-l="Rule">95% of the area is searched before the deadline</td><td data-l="STL"><code>eventually[0:T]( cov &gt;= 0.95 )</code></td><td data-l="Why">Mission success</td></tr>
+<tr><td data-l="Rule">A dead scout's area is never left unowned for more than 10 s</td><td data-l="STL"><code>always( orphan_age &lt;= 10 )</code></td><td data-l="Why">Fault recovery</td></tr>
+<tr><td data-l="Rule">A failed scout is detected within a time bound, and a live one is never declared dead</td><td data-l="STL"><code>always( detect_age &lt;= b )</code>, no false failure</td><td data-l="Why">Correct failure detection</td></tr>
+<tr><td data-l="Rule">After a blackout ends, every live scout is heard again within 5 s</td><td data-l="STL"><code>always( fall(blackout) -&gt; eventually[0:5] ... )</code></td><td data-l="Why">Radio recovery</td></tr>
+</tbody>
+</table>
+</div>
+<div class="grid2" style="margin-top:18px">
+<div><h3>Monitoring every run</h3><p>Each recorded run is checked against every rule with RTAMT, an open-source STL monitor, and the result is cross-checked against our own independent implementation. For a recorded run the verdict is exact.</p></div>
+<div><h3>Falsification: trying to break the rules</h3><p>A search algorithm (Optuna's TPE) changes fault parameters (when a scout dies, when a blackout starts, packet loss and delay) to drive robustness negative. We compare it with random search: 200 simulations per campaign, 3 campaigns per rule, on the real simulator. Any broken rule is diagnosed.</p></div>
+</div>
+<div class="note"><b>Formal guarantee vs evidence.</b> A monitor's verdict is a proof about one recorded run. Falsification that finds nothing is evidence, not proof, that the rule holds: it only shows a search of that size could not break it. The report keeps these two apart, as the course requires.</div>
+</div>
+</section>
+
+<section class="band" id="measure">
+<div class="wrap grid2">
+<div>
+<h2>How we measure it</h2>
+<p>Settings are tuned only on <b>tuning seeds</b>. The reported numbers come from <b>held-out seeds</b> that were never used for tuning, produced by scripts, never typed by hand.</p>
+<p>The evaluation runs every combination of map size and failure level on 5 held-out seeds: <b>45 runs</b>.</p>
+<ul>
+<li><b>Recall</b>: share of victims found.</li>
+<li><b>Precision</b> and <b>false-victim rate</b>: how many reported victims are real.</li>
+<li><b>Geotag error</b>: metres between a tag and the true person.</li>
+<li><b>Coverage time</b> and <b>reassignment time</b> after a scout dies.</li>
+<li><b>STL robustness</b> of every rule on every run.</li>
+<li><b>Detector</b>: AP50, precision and recall on the 101 real HERIDAL test photos.</li>
+</ul>
+</div>
+<div>
+<h3>The evaluation matrix (5 seeds per cell)</h3>
+<div class="matrix" role="table" aria-label="Map size by failure level">
+<div class="h"></div><div class="h">No faults</div><div class="h">Low faults</div><div class="h">High faults</div>
+<div class="h">Small<br>240 x 360 m</div><div class="c" style="--k:8">5 runs</div><div class="c" style="--k:22">5 runs</div><div class="c" style="--k:40">5 runs</div>
+<div class="h">Medium<br>480 x 720 m</div><div class="c" style="--k:14">5 runs</div><div class="c" style="--k:30">5 runs</div><div class="c" style="--k:52">5 runs</div>
+<div class="h">Large<br>960 x 1440 m</div><div class="c" style="--k:20">5 runs</div><div class="c" style="--k:38">5 runs</div><div class="c" style="--k:66">5 runs</div>
+</div>
+<table style="margin-top:16px">
+<thead><tr><th>Failure level</th><th>Packet loss</th><th>Blackout</th><th>Scout killed</th></tr></thead>
+<tbody>
+<tr><td>None</td><td>0%</td><td>none</td><td>no</td></tr>
+<tr><td>Low</td><td>10%</td><td>10 s</td><td>no</td></tr>
+<tr><td>High</td><td>30%</td><td>30 s</td><td>yes, one</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="new">
+<div class="wrap">
+<h2>What is new here</h2>
+<div class="grid3">
+<div><h3>A real detector inside the loop</h3><p>Instead of a sensor model that detects with a fixed probability, our scouts find people with a network trained on real search-and-rescue photos, looking at camera frames of a real disaster photo.</p></div>
+<div><h3>Logic checks on the whole system</h3><p>STL rules cover not just flight safety but mission outcomes and fault recovery, monitored on every run of the full stack, perception included.</p></div>
+<div><h3>Falsification over faults</h3><p>The search for broken rules varies fault timing and radio conditions, the situations where swarm logic is most likely to fail, and compares a smart search with random search.</p></div>
+</div>
+<p style="margin-top:12px">Each ingredient exists on its own. The contribution is the combination, applied to heterogeneous swarm search and rescue.</p>
+</div>
+</section>
+
+<section class="band" id="status">
+<div class="wrap">
+<h2>Where it stands: Saturday Dec 5, 2026, evening</h2>
+<div class="status">
+<div style="--c:var(--ok)"><h3>Built and checked</h3><ul>
+<li>Simulator: 4 drones, real photo ground on 3 map sizes, camera frames; the same seed gives an identical run.</li>
+<li>Real people and look-alikes pasted into the ground from held-aside HERIDAL photos.</li>
+<li>Geotagging with uncertainty ellipses.</li>
+<li>Coordinator: area split, tag merging, heartbeat failure detection, reassignment, separation filter, radio model. Tested in the simulator with a scout killed under 30% loss.</li>
+<li>STL monitors for every rule, matching an independent implementation.</li>
+<li>Automated test suite (159 tests passing at last full run).</li>
+</ul></div>
+<div style="--c:var(--run)"><h3>Running now</h3><ul>
+<li>Detector training: epoch 29 of up to 80; validation mAP50 0.79 on 640 px tiles (not the test score). Expected to finish early Dec 6.</li>
+<li>Connecting the real detector into missions.</li>
+<li>Falsification on the real simulator.</li>
+<li>Demo video, figures, slides and report drafts.</li>
+</ul></div>
+<div style="--c:var(--todo)"><h3>Still to do</h3><ul>
+<li>Score the detector once on the 101 test photos.</li>
+<li>Freeze settings on tuning seeds, then run the 45 held-out evaluation runs.</li>
+<li>Fill results into figures, slides and report.</li>
+<li>Record the 10-minute talk (team voices).</li>
+</ul></div>
+</div>
+<p style="margin-top:14px;color:var(--mute);font-size:15px">No mission results are shown on this page yet, on purpose: they come from the held-out runs, which have not been run.</p>
+</div>
+</section>
+
+<section class="band alt" id="deliver">
+<div class="wrap grid2">
+<div>
+<h2>What gets handed in</h2>
+<table>
+<thead><tr><th>Deliverable</th><th>Due</th></tr></thead>
+<tbody>
+<tr><td>Final report on the course template</td><td style="white-space:nowrap">Dec 10, 2026</td></tr>
+<tr><td>Recorded 10-minute team talk, narrated by students</td><td>before Dec 10 (date to be confirmed)</td></tr>
+<tr><td>Declaration of every AI tool used</td><td>with the report</td></tr>
+<tr><td>Team aim: everything finished</td><td style="white-space:nowrap">Dec 7, 2026</td></tr>
+</tbody>
+</table>
+</div>
+<div>
+<h2>Run it yourself</h2>
+<p>Everything comes out of scripts in the repository:</p>
+<table>
+<tbody>
+<tr><td><code>make demo</code></td><td>one mission with a scout failure and the real detector, as a video</td></tr>
+<tr><td><code>make eval</code></td><td>the 45 held-out runs and their plots</td></tr>
+<tr><td><code>make falsify</code></td><td>falsification on the real simulator</td></tr>
+<tr><td><code>make figures</code></td><td>every report figure</td></tr>
+<tr><td><code>make check</code></td><td>tests, monitors, and report numbers checked against the data files</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="words">
+<div class="wrap">
+<h2>Words used on this page</h2>
+<dl>
+<dt>Scout / coordinator</dt><dd>Scouts fly low and film the ground. The coordinator flies higher, merges reports and hands out work.</dd>
+<dt>Tag</dt><dd>One reported victim: map position, uncertainty and confidence.</dd>
+<dt>HERIDAL</dt><dd>A public dataset of real drone photos of people in search-and-rescue terrain, with labelled positions.</dd>
+<dt>YOLO11n</dt><dd>A small, fast object-detection neural network from Ultralytics.</dd>
+<dt>Recall / precision</dt><dd>Share of real victims found / share of reported victims that are real.</dd>
+<dt>AP50</dt><dd>Average precision of a detector, counting a detection as correct if it overlaps the true box by at least half.</dd>
+<dt>STL</dt><dd>Signal Temporal Logic: rules about how signals behave over time.</dd>
+<dt>Robustness</dt><dd>How far a run is from breaking a rule. Below zero means broken.</dd>
+<dt>Falsification</dt><dd>Searching for inputs that break a rule, instead of hoping tests find them.</dd>
+<dt>Seed / held-out seed</dt><dd>A number that fixes a random scenario. Held-out seeds are kept back for the final numbers only.</dd>
+<dt>No-fly zone</dt><dd>An area drones must never enter.</dd>
+</dl>
+</div>
+</section>
+
+<footer class="band alt">
+<div class="wrap">
+<p>Sources: ground imagery, LINZ Hawke's Bay 0.1 m post-Cyclone Gabrielle aerial photos (CC BY 4.0); people and look-alikes, HERIDAL dataset; tools, Ultralytics YOLO11, ONNX Runtime, OpenCV, SciPy, RTAMT, PSY-TaLiRo, Optuna. Every picture on this page is real output from the project's code, Dec 5, 2026. Simulation outputs are labelled.</p>
+<p>CSCI 513, University of Southern California, Fall 2026. Built with AI assistance (Claude), declared in the project's AI log.</p>
+</div>
+</footer>
+</body>
+</html>
