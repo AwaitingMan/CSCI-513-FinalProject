@@ -187,9 +187,10 @@ def s7_figures(c: Check):
         if d.get("static"):
             c.ok(True, f"{f.name}: static diagram (declared)")
             continue
-        srcs = d.get("sources", {})
-        c.ok(srcs and all((ROOT / k).exists() and sha(ROOT / k) == v for k, v in srcs.items()),
-             f"{f.name}: source CSV hashes match")
+        # same sidecar format as swarm.experiments.plots / stats_check: source_csv + csv_sha256
+        src = d.get("source_csv")
+        c.ok(bool(src) and (ROOT / src).exists() and sha(ROOT / src) == d.get("csv_sha256"),
+             f"{f.name}: source CSV hash matches ({src})")
 
 
 def s8_slides(c: Check):
