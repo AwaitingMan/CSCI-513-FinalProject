@@ -1,0 +1,91 @@
+{
+ "profile": "consumer_ahrs",
+ "eval_seeds": "20-49",
+ "cov_inflate": 1.0,
+ "summary": {
+  "A_no_merge": {
+   "recall_mean": 1.0,
+   "recall_min": 1.0,
+   "fvr_mean": 0.908,
+   "fvr_max": 0.93,
+   "frac_runs_pass": 0.0
+  },
+  "B_radius2m": {
+   "recall_mean": 1.0,
+   "recall_min": 1.0,
+   "fvr_mean": 0.744,
+   "fvr_max": 0.8,
+   "frac_runs_pass": 0.0
+  },
+  "C_dbscan3m": {
+   "recall_mean": 0.967,
+   "recall_min": 0.7,
+   "fvr_mean": 0.369,
+   "fvr_max": 0.533,
+   "frac_runs_pass": 0.0
+  },
+  "C2_dbscan3m_score0.6": {
+   "recall_mean": 0.963,
+   "recall_min": 0.7,
+   "fvr_mean": 0.205,
+   "fvr_max": 0.444,
+   "frac_runs_pass": 0.233
+  },
+  "D_proposed_no_confirm": {
+   "recall_mean": 0.933,
+   "recall_min": 0.4,
+   "fvr_mean": 0.082,
+   "fvr_max": 0.5,
+   "frac_runs_pass": 0.767
+  },
+  "E_proposed_with_confirm": {
+   "recall_mean": 0.963,
+   "recall_min": 0.8,
+   "fvr_mean": 0.051,
+   "fvr_max": 0.231,
+   "frac_runs_pass": 0.833
+  }
+ },
+ "calib": {
+  "pi": 0.4364851957975167,
+  "pd_look": 0.9966666666666667,
+  "q_look": 0.9452054794520548,
+  "neg_llr": -2.799617394627711,
+  "n_tags": 1047,
+  "coef": [
+   [
+    3.238143755189869,
+    2.9890299801601308,
+    1.4783517030538826
+   ]
+  ],
+  "intercept": [
+   -4.937284663678547
+  ]
+ },
+ "median_err_frame": 2.683,
+ "median_err_tag": 2.629,
+ "median_err_track": 1.908,
+ "p90_err_frame": 4.866,
+ "p90_err_tag": 4.809,
+ "p90_err_track": 3.399,
+ "median_err_by_nscouts": {
+  "1": [
+   2.127,
+   81
+  ],
+  "2": [
+   1.989,
+   156
+  ],
+  "3": [
+   1.52,
+   67
+  ]
+ },
+ "track_mean_NEES": 3.673,
+ "track_frac_NEES_in_gate": 0.918,
+ "mean_confirm_tasks": 9.67,
+ "brier_track_conf": 0.0109,
+ "mean_reported_E": 10.2
+}

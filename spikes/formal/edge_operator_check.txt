@@ -1,0 +1,12 @@
+nominal_nearmiss always(fall(1000 * blackout >= 500) -> eventually[0:5](alway -> -0.4
+nominal_nearmiss always(((prev(1000 * blackout >= 500)) and (1000 * blackout  -> -0.4
+nominal_nearmiss fall(1000 * blackout >= 500) -> 500.0
+nominal_nearmiss (prev(1000 * blackout >= 500)) and (1000 * blackout < 500) -> 500.0
+comms always(fall(1000 * blackout >= 500) -> eventually[0:5](alway -> -0.4
+comms always(((prev(1000 * blackout >= 500)) and (1000 * blackout  -> -0.4
+comms fall(1000 * blackout >= 500) -> 500.0
+comms (prev(1000 * blackout >= 500)) and (1000 * blackout < 500) -> 500.0
+nominal_nearmiss always[0.1:500](fa s[0:10](link_age_max <= 0.5))) -> 500.0 0.2s
+nominal_nearmiss always[0.1:500](fa s[0:10](link_age_max <= 2.0))) -> 500.0 0.1s
+comms always[0.1:500](fa s[0:10](link_age_max <= 0.5))) -> -0.4 0.2s
+comms always[0.1:500](fa s[0:10](link_age_max <= 2.0))) -> 1.1 0.1s

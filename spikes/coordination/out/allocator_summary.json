@@ -1,0 +1,85 @@
+{
+ "instances": 500,
+ "frac_greedy_suboptimal": 0.186,
+ "greedy_over_hungarian_mean": 1.0257,
+ "greedy_over_hungarian_max": 1.75,
+ "hungarian_ms_max": 0.032,
+ "greedy_ms_max": 0.364,
+ "example_where_greedy_worse": {
+  "scouts": [
+   [
+    "16",
+    "20"
+   ],
+   [
+    "11",
+    "3"
+   ],
+   [
+    "28",
+    "10"
+   ]
+  ],
+  "tasks": [
+   [
+    "21",
+    "46"
+   ],
+   [
+    "42",
+    "34"
+   ],
+   [
+    "7",
+    "27"
+   ]
+  ],
+  "cost": [
+   [
+    67.0,
+    85.0,
+    37.0
+   ],
+   [
+    127.0,
+    129.0,
+    73.0
+   ],
+   [
+    91.0,
+    81.0,
+    81.0
+   ]
+  ],
+  "hungarian": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "greedy": [
+   [
+    0,
+    2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  "hungarian_cost": 221.0,
+  "greedy_cost": 245.0
+ }
+}

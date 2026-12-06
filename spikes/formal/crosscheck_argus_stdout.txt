@@ -1,0 +1,12 @@
+nominal_nearmiss   sep           argus rho = 0.6046999999999998
+nominal_nearmiss   nfz           argus rho = 2.0
+nominal_nearmiss   cov by T_max  argus rho = 0.050000000000000044
+nominal_violation  sep           argus rho = -0.5913999999999999
+nominal_violation  nfz           argus rho = -0.5
+nominal_violation  cov by T_max  argus rho = 0.050000000000000044
+fault              sep           argus rho = 2.2760999999999996
+fault              nfz           argus rho = 2.0
+fault              cov by T_max  argus rho = 0.046800000000000064
+comms              sep           argus rho = 2.2760999999999996
+comms              nfz           argus rho = 2.0
+comms              cov by T_max  argus rho = 0.050000000000000044

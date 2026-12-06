@@ -1,0 +1,46 @@
+{
+ "random": {
+  "falsified_runs": "0/1",
+  "median_sims_to_first_cex": null,
+  "mean_sims_to_first_cex": null,
+  "median_best_rob": 0.9592671851418213,
+  "min_best_rob": 0.9592671851418213,
+  "n_evals_each": [
+   12
+  ],
+  "mean_run_seconds": 0.7146001329997489
+ },
+ "annealing": {
+  "falsified_runs": "0/1",
+  "median_sims_to_first_cex": null,
+  "mean_sims_to_first_cex": null,
+  "median_best_rob": 2.793339042379331,
+  "min_best_rob": 2.793339042379331,
+  "n_evals_each": [
+   12
+  ],
+  "mean_run_seconds": 0.9172559019998516
+ },
+ "cmaes": {
+  "falsified_runs": "1/1",
+  "median_sims_to_first_cex": 3.0,
+  "mean_sims_to_first_cex": 3.0,
+  "median_best_rob": -0.8631817718570676,
+  "min_best_rob": -0.8631817718570676,
+  "n_evals_each": [
+   12
+  ],
+  "mean_run_seconds": 2.252121428999999
+ },
+ "tpe": {
+  "falsified_runs": "0/1",
+  "median_sims_to_first_cex": null,
+  "mean_sims_to_first_cex": null,
+  "median_best_rob": 3.118736623319834,
+  "min_best_rob": 3.118736623319834,
+  "n_evals_each": [
+   12
+  ],
+  "mean_run_seconds": 1.258912421000332
+ }
+}

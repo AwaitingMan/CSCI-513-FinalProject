@@ -1,0 +1,46 @@
+{
+ "random": {
+  "falsified_runs": "4/20",
+  "median_sims_to_first_cex": 67.0,
+  "mean_sims_to_first_cex": 86.75,
+  "median_best_rob": 0.13902421881117882,
+  "min_best_rob": -0.1300560949021002,
+  "n_evals_each": [
+   200
+  ],
+  "mean_run_seconds": 17.477669568099987
+ },
+ "annealing": {
+  "falsified_runs": "7/20",
+  "median_sims_to_first_cex": 120.0,
+  "mean_sims_to_first_cex": 131.85714285714286,
+  "median_best_rob": 0.033356198907549844,
+  "min_best_rob": -0.1315734527703561,
+  "n_evals_each": [
+   200
+  ],
+  "mean_run_seconds": 12.800324593300024
+ },
+ "cmaes": {
+  "falsified_runs": "18/20",
+  "median_sims_to_first_cex": 72.5,
+  "mean_sims_to_first_cex": 89.83333333333333,
+  "median_best_rob": -0.09451105820647199,
+  "min_best_rob": -0.13979543465186378,
+  "n_evals_each": [
+   200
+  ],
+  "mean_run_seconds": 13.725456472399992
+ },
+ "tpe": {
+  "falsified_runs": "19/20",
+  "median_sims_to_first_cex": 50.0,
+  "mean_sims_to_first_cex": 49.21052631578947,
+  "median_best_rob": -0.1146947622115734,
+  "min_best_rob": -0.14456207726095074,
+  "n_evals_each": [
+   200
+  ],
+  "mean_run_seconds": 13.483703381999998
+ }
+}

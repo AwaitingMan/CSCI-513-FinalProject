@@ -1,0 +1,7 @@
+1
+00:00:00,300 --> 00:00:04,745
+Three scouts sweep their sectors. At one hundred seconds, scout two fails.
+
+2
+00:00:05,200 --> 00:00:10,000
+The coordinator detects the lost heartbeat and splits the sector between the survivors.

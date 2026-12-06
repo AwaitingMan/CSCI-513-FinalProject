@@ -1,0 +1,132 @@
+Loading data/weights/sightline-detector-v2.onnx for ONNX Runtime inference...
+Using ONNX Runtime 1.31.1 with CPUExecutionProvider
+Loading data/weights/sightline-detector-v2.onnx for ONNX Runtime inference...
+Using ONNX Runtime 1.31.1 with CPUExecutionProvider
+Loading data/weights/sightline-detector-v2.onnx for ONNX Runtime inference...
+Using ONNX Runtime 1.31.1 with CPUExecutionProvider
+Loading data/weights/sightline-detector-v2.onnx for ONNX Runtime inference...
+Using ONNX Runtime 1.31.1 with CPUExecutionProvider
+[1/101] test_BLI_0001.jpg gt=5 dets=7 t=6.30s
+[2/101] test_BLI_0002.jpg gt=7 dets=9 t=3.99s
+[3/101] test_BLI_0003.jpg gt=6 dets=6 t=3.84s
+[4/101] test_BLI_0004.jpg gt=18 dets=24 t=3.76s
+[5/101] test_BLI_0005.jpg gt=2 dets=5 t=4.03s
+[6/101] test_BLI_0006.jpg gt=2 dets=4 t=3.98s
+[7/101] test_BLI_0007.jpg gt=2 dets=4 t=4.42s
+[8/101] test_BLI_0008.jpg gt=2 dets=6 t=3.89s
+[9/101] test_BLI_0009.jpg gt=2 dets=4 t=3.77s
+[10/101] test_BRA_0001.jpg gt=1 dets=4 t=3.84s
+[11/101] test_BRA_0002.jpg gt=1 dets=5 t=4.15s
+[12/101] test_BRA_0003.jpg gt=1 dets=4 t=3.75s
+[13/101] test_BRA_0004.jpg gt=1 dets=3 t=3.89s
+[14/101] test_BRA_0005.jpg gt=1 dets=8 t=4.02s
+[15/101] test_BRA_0006.jpg gt=1 dets=8 t=3.66s
+[16/101] test_BRA_0007.jpg gt=1 dets=5 t=3.63s
+[17/101] test_BRA_0008.jpg gt=2 dets=7 t=3.70s
+[18/101] test_BRA_0009.jpg gt=2 dets=14 t=4.06s
+[19/101] test_BRA_0010.jpg gt=7 dets=18 t=3.96s
+[20/101] test_BRA_0011.jpg gt=1 dets=4 t=4.00s
+[21/101] test_BRA_0012.jpg gt=3 dets=12 t=3.88s
+[22/101] test_BRK_0001.jpg gt=2 dets=5 t=3.82s
+[23/101] test_BRK_0002.jpg gt=2 dets=2 t=3.86s
+[24/101] test_BRK_0003.jpg gt=2 dets=4 t=3.73s
+[25/101] test_BRK_0004.jpg gt=2 dets=5 t=3.73s
+[26/101] test_BRK_0005.jpg gt=2 dets=3 t=3.75s
+[27/101] test_BRK_0006.jpg gt=2 dets=5 t=4.05s
+[28/101] test_BRK_0007.jpg gt=1 dets=4 t=4.00s
+[29/101] test_BRK_0008.jpg gt=2 dets=3 t=3.76s
+[30/101] test_BRK_0009.jpg gt=1 dets=1 t=3.68s
+[31/101] test_BRK_0010.jpg gt=1 dets=1 t=3.94s
+[32/101] test_BRK_0011.jpg gt=2 dets=4 t=3.82s
+[33/101] test_BRK_0012.jpg gt=2 dets=14 t=3.77s
+[34/101] test_BRS_0001.jpg gt=3 dets=11 t=3.70s
+[35/101] test_BRS_0002.jpg gt=2 dets=11 t=3.65s
+[36/101] test_BRS_0003.jpg gt=1 dets=7 t=3.75s
+[37/101] test_BRS_0004.jpg gt=1 dets=5 t=3.85s
+[38/101] test_BRS_0005.jpg gt=1 dets=6 t=4.07s
+[39/101] test_BRS_0006.jpg gt=2 dets=11 t=3.73s
+[40/101] test_BRS_0007.jpg gt=2 dets=10 t=3.85s
+[41/101] test_BRS_0008.jpg gt=2 dets=6 t=3.78s
+[42/101] test_BRS_0009.jpg gt=2 dets=6 t=3.76s
+[43/101] test_BRS_0010.jpg gt=2 dets=9 t=3.60s
+[44/101] test_BRS_0011.jpg gt=2 dets=10 t=3.77s
+[45/101] test_CAB_0001.jpg gt=3 dets=3 t=3.69s
+[46/101] test_CAB_0002.jpg gt=3 dets=3 t=3.90s
+[47/101] test_CAB_0003.jpg gt=2 dets=3 t=3.87s
+[48/101] test_CAB_0004.jpg gt=7 dets=7 t=3.78s
+[49/101] test_CAB_0005.jpg gt=1 dets=3 t=3.75s
+[50/101] test_CAB_0006.jpg gt=8 dets=7 t=3.57s
+[51/101] test_CAB_0007.jpg gt=4 dets=4 t=3.82s
+[52/101] test_CAB_0008.jpg gt=6 dets=6 t=3.67s
+[53/101] test_CAP_0001.jpg gt=2 dets=5 t=3.67s
+[54/101] test_CAP_0002.jpg gt=1 dets=1 t=3.77s
+[55/101] test_CAP_0003.jpg gt=2 dets=2 t=3.69s
+[56/101] test_CAP_0004.jpg gt=2 dets=3 t=3.76s
+[57/101] test_CAP_0005.jpg gt=7 dets=9 t=3.60s
+[58/101] test_CAP_0006.jpg gt=5 dets=8 t=3.81s
+[59/101] test_GRO_0001.jpg gt=2 dets=4 t=4.00s
+[60/101] test_GRO_0002.jpg gt=2 dets=4 t=3.84s
+[61/101] test_GRO_0003.jpg gt=1 dets=6 t=3.86s
+[62/101] test_GRO_0004.jpg gt=2 dets=4 t=3.73s
+[63/101] test_GRO_0007.jpg gt=2 dets=3 t=3.81s
+[64/101] test_GRO_0008.jpg gt=4 dets=4 t=3.93s
+[65/101] test_GRO_0009.jpg gt=2 dets=7 t=3.88s
+[66/101] test_GRO_0010.jpg gt=2 dets=2 t=3.78s
+[67/101] test_GRO_0011.jpg gt=2 dets=2 t=4.12s
+[68/101] test_GRO_0012.jpg gt=2 dets=2 t=3.94s
+[69/101] test_MED_0001.jpg gt=18 dets=20 t=3.12s
+[70/101] test_MED_0002.jpg gt=16 dets=26 t=2.87s
+[71/101] test_MED_0003.jpg gt=4 dets=5 t=3.83s
+[72/101] test_MED_0004.jpg gt=2 dets=2 t=2.97s
+[73/101] test_MED_0005.jpg gt=6 dets=6 t=3.70s
+[74/101] test_MED_0006.jpg gt=6 dets=10 t=2.86s
+[75/101] test_MOB_0001.jpg gt=3 dets=7 t=4.06s
+[76/101] test_MOB_0002.jpg gt=3 dets=10 t=4.01s
+[77/101] test_MOB_0003.jpg gt=3 dets=8 t=3.88s
+[78/101] test_MOB_0004.jpg gt=3 dets=9 t=3.96s
+[79/101] test_MOB_0005.jpg gt=1 dets=7 t=3.74s
+[80/101] test_SB_0001.jpg gt=2 dets=6 t=3.82s
+[81/101] test_SB_0002.jpg gt=2 dets=9 t=3.70s
+[82/101] test_SB_0003.jpg gt=2 dets=8 t=3.65s
+[83/101] test_SB_0005.jpg gt=2 dets=6 t=3.62s
+[84/101] test_SB_0006.jpg gt=2 dets=5 t=3.72s
+[85/101] test_SB_0007.jpg gt=2 dets=4 t=3.69s
+[86/101] test_SB_0008.jpg gt=3 dets=7 t=3.92s
+[87/101] test_SB_0009.jpg gt=3 dets=7 t=3.72s
+[88/101] test_SB_0010.jpg gt=3 dets=5 t=3.75s
+[89/101] test_SB_0011.jpg gt=3 dets=5 t=3.49s
+[90/101] test_TRS_0001.jpg gt=3 dets=7 t=3.80s
+[91/101] test_TRS_0002.jpg gt=3 dets=5 t=3.68s
+[92/101] test_TRS_0003.jpg gt=3 dets=5 t=3.77s
+[93/101] test_TRS_0004.jpg gt=2 dets=3 t=3.61s
+[94/101] test_TRS_0005.jpg gt=4 dets=7 t=3.86s
+[95/101] test_TRS_0006.jpg gt=3 dets=3 t=3.61s
+[96/101] test_ZRI_0001.jpg gt=11 dets=15 t=3.77s
+[97/101] test_ZRI_0002.jpg gt=8 dets=9 t=3.80s
+[98/101] test_ZRI_0003.jpg gt=5 dets=13 t=3.67s
+[99/101] test_ZRI_0004.jpg gt=8 dets=18 t=3.93s
+[100/101] test_ZRI_0005.jpg gt=12 dets=22 t=4.08s
+[101/101] test_ZRI_0006.jpg gt=3 dets=13 t=3.65s
+{
+  "weights": "data/weights/sightline-detector-v2.onnx",
+  "mode": "sahi",
+  "imgsz": 1024,
+  "slice": 1024,
+  "overlap": 0.2,
+  "images": 101,
+  "gt_boxes": 337,
+  "detections": 698,
+  "ap50_voc_allpoint": 0.8649,
+  "ap50_pycocotools": 0.8606,
+  "precision@0.29": 0.8512,
+  "recall@0.29": 0.8487,
+  "best_f1": 0.855,
+  "best_f1_conf": 0.3683,
+  "best_f1_precision": 0.8708,
+  "best_f1_recall": 0.8398,
+  "max_recall": 0.905,
+  "sec_per_image_mean": 3.807,
+  "sec_per_image_median": 3.779,
+  "threads": 4
+}
+ALLDONE

@@ -1,0 +1,56 @@
+
+=== nominal_nearmiss  (5001 samples @10 Hz)
+  sep (derived sep_ij)               rho =     0.6047  ( 6 vars, 0.04s)  numpy=0.6047 MATCH
+  sep (raw x,y,z)                    rho =     0.6047  (12 vars, 0.07s)  numpy=0.6047 MATCH(<1e-3, CSV rounding)
+  nfz (derived nfz_sd, Euclidean)    rho =     2.0000  ( 4 vars, 0.03s)  numpy=2.0000 MATCH
+  nfz (raw x,y half-planes)          rho =     1.7338  ( 8 vars, 0.24s)
+  cov by T_max                       rho =     0.0500  ( 1 vars, 0.13s)  numpy=0.0500 MATCH
+  cov by 1.5 T_max                   rho =     0.0500  ( 1 vars, 0.17s)  numpy=0.0500 MATCH
+  reassign <=10s (event form)        rho =   500.0000  ( 2 vars, 0.13s)
+  reassign <=10s (clock form)        rho =    11.0000  ( 2 vars, 0.02s)  numpy=11.0000 MATCH
+  reassign <=10s (age form)          rho =    10.0000  ( 1 vars, 0.01s)  numpy=10.0000 MATCH
+  comms recovery (event form)        rho =   500.0000  ( 2 vars, 0.13s)
+  comms recovery (event, unscaled)   rho =     1.1000  ( 2 vars, 0.02s)
+  comms recovery (clock form)        rho =     6.0000  ( 2 vars, 0.02s)  numpy=6.0000 MATCH
+
+=== nominal_violation  (5001 samples @10 Hz)
+  sep (derived sep_ij)               rho =    -0.5914  ( 6 vars, 0.04s)  numpy=-0.5914 MATCH
+  sep (raw x,y,z)                    rho =    -0.5914  (12 vars, 0.07s)  numpy=-0.5914 MATCH(<1e-3, CSV rounding)
+  nfz (derived nfz_sd, Euclidean)    rho =    -0.5000  ( 4 vars, 0.03s)  numpy=-0.5000 MATCH
+  nfz (raw x,y half-planes)          rho =    -0.5000  ( 8 vars, 0.24s)
+  cov by T_max                       rho =     0.0500  ( 1 vars, 0.12s)  numpy=0.0500 MATCH
+  cov by 1.5 T_max                   rho =     0.0500  ( 1 vars, 0.14s)  numpy=0.0500 MATCH
+  reassign <=10s (event form)        rho =   500.0000  ( 2 vars, 0.13s)
+  reassign <=10s (clock form)        rho =    11.0000  ( 2 vars, 0.01s)  numpy=11.0000 MATCH
+  reassign <=10s (age form)          rho =    10.0000  ( 1 vars, 0.01s)  numpy=10.0000 MATCH
+  comms recovery (event form)        rho =   500.0000  ( 2 vars, 0.13s)
+  comms recovery (event, unscaled)   rho =     1.1000  ( 2 vars, 0.02s)
+  comms recovery (clock form)        rho =     6.0000  ( 2 vars, 0.01s)  numpy=6.0000 MATCH
+
+=== fault  (5001 samples @10 Hz)
+  sep (derived sep_ij)               rho =     2.2761  ( 6 vars, 0.04s)  numpy=2.2761 MATCH
+  sep (raw x,y,z)                    rho =     2.2761  (12 vars, 0.10s)  numpy=2.2761 MATCH(<1e-3, CSV rounding)
+  nfz (derived nfz_sd, Euclidean)    rho =     2.0000  ( 4 vars, 0.05s)  numpy=2.0000 MATCH
+  nfz (raw x,y half-planes)          rho =     1.7338  ( 8 vars, 0.24s)
+  cov by T_max                       rho =    -0.0764  ( 1 vars, 0.12s)  numpy=-0.0764 MATCH
+  cov by 1.5 T_max                   rho =     0.0468  ( 1 vars, 0.14s)  numpy=0.0468 MATCH
+  reassign <=10s (event form)        rho =     0.5000  ( 2 vars, 0.14s)
+  reassign <=10s (clock form)        rho =     0.5000  ( 2 vars, 0.01s)  numpy=0.5000 MATCH
+  reassign <=10s (age form)          rho =     5.1000  ( 1 vars, 0.01s)  numpy=5.1000 MATCH
+  comms recovery (event form)        rho =   500.0000  ( 2 vars, 0.14s)
+  comms recovery (event, unscaled)   rho =     1.1000  ( 2 vars, 0.02s)
+  comms recovery (clock form)        rho =     6.0000  ( 2 vars, 0.01s)  numpy=6.0000 MATCH
+
+=== comms  (5001 samples @10 Hz)
+  sep (derived sep_ij)               rho =     2.2761  ( 6 vars, 0.04s)  numpy=2.2761 MATCH
+  sep (raw x,y,z)                    rho =     2.2761  (12 vars, 0.06s)  numpy=2.2761 MATCH(<1e-3, CSV rounding)
+  nfz (derived nfz_sd, Euclidean)    rho =     2.0000  ( 4 vars, 0.03s)  numpy=2.0000 MATCH
+  nfz (raw x,y half-planes)          rho =     1.7338  ( 8 vars, 0.26s)
+  cov by T_max                       rho =     0.0500  ( 1 vars, 0.12s)  numpy=0.0500 MATCH
+  cov by 1.5 T_max                   rho =     0.0500  ( 1 vars, 0.14s)  numpy=0.0500 MATCH
+  reassign <=10s (event form)        rho =   500.0000  ( 2 vars, 0.14s)
+  reassign <=10s (clock form)        rho =    11.0000  ( 2 vars, 0.01s)  numpy=11.0000 MATCH
+  reassign <=10s (age form)          rho =    10.0000  ( 1 vars, 0.00s)  numpy=10.0000 MATCH
+  comms recovery (event form)        rho =     1.1000  ( 2 vars, 0.13s)
+  comms recovery (event, unscaled)   rho =     0.5000  ( 2 vars, 0.02s)
+  comms recovery (clock form)        rho =     1.1000  ( 2 vars, 0.01s)  numpy=1.1000 MATCH

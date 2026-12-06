@@ -1,0 +1,9 @@
+total wall 274.8s for 80 runs x 200 sims; spec: always((sep_01 >= 1.0) and (sep_02 >= 1.0) and (sep_03 >= 1.0) and (sep_12 >= 1.0) and (sep_13 >= 1.0) and (sep_23 >= 1.0))
+random {'falsified_runs': '19/20', 'median_sims_to_first_cex': 30.0, 'mean_sims_to_first_cex': 40.78947368421053, 'median_best_rob': -0.7109757811888212, 'min_best_rob': -0.9800560949021002, 'n_evals_each': [200], 'mean_run_seconds': 15.560243917650018}
+annealing {'falsified_runs': '19/20', 'median_sims_to_first_cex': 25.0, 'mean_sims_to_first_cex': 43.78947368421053, 'median_best_rob': -0.8166438010924502, 'min_best_rob': -0.9815734527703561, 'n_evals_each': [200], 'mean_run_seconds': 12.31732865920003}
+cmaes {'falsified_runs': '20/20', 'median_sims_to_first_cex': 23.5, 'mean_sims_to_first_cex': 30.6, 'median_best_rob': -0.944511058206472, 'min_best_rob': -0.9897954346518638, 'n_evals_each': [200], 'mean_run_seconds': 10.687951231349984}
+tpe {'falsified_runs': '19/20', 'median_sims_to_first_cex': 16.0, 'mean_sims_to_first_cex': 19.57894736842105, 'median_best_rob': -0.9646947622115734, 'min_best_rob': -0.9945620772609507, 'n_evals_each': [200], 'mean_run_seconds': 15.911824948349977}
+
+real	4m35.904s
+user	10m36.150s
+sys	0m3.283s

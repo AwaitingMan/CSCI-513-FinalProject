@@ -1,0 +1,11 @@
+f_px=1057.4  HFOV=62.37 deg  VFOV=48.83 deg
+h= 20 m  GSD=1.89 cm/px  footprint=24.2 x 18.2 m
+h= 40 m  GSD=3.78 cm/px  footprint=48.4 x 36.3 m
+h= 60 m  GSD=5.67 cm/px  footprint=72.6 x 54.5 m
+h= 80 m  GSD=7.57 cm/px  footprint=96.8 x 72.6 m
+roundtrip max pixel err: 6.821210263296962e-13  all in view: True
+OpenCV projectPoints max pixel diff: 2.5693225325085223e-11
+cameratransform spaceFromImage max ground diff (m): 4.263256414560601e-14
+pyproj ENU of (+0.001 lat, +0.002 lon): E=184.721 N=110.926 U=-0.0036; roundtrip dlat=0.00e+00 dlon=1.42e-14
+pyproj 3.8.0, cameratransform 1.2.1, cv2 4.14.0
+PX4-SITL GPS bias: stationary std per axis = [0.971 0.969] m; corr at 10 s lag = 0.398 (=> e-folding ~10.8 s; theory 60 steps*dt = 12 s)

@@ -1,0 +1,298 @@
+{
+ "nominal_nearmiss": {
+  "sep (derived sep_ij)": {
+   "robustness": 0.6046999999999998,
+   "numpy_ref": 0.6046999999999998,
+   "eval_seconds": 0.04122918200027925,
+   "formula": "always((sep_01 >= 2.0) and (sep_02 >= 2.0) and (sep_03 >= 2.0) and (sep_12 >= 2.0) and (sep_13 >= 2.0) and (sep_23 >= 2.0))"
+  },
+  "sep (raw x,y,z)": {
+   "robustness": 0.6046578450921283,
+   "numpy_ref": 0.6046999999999998,
+   "eval_seconds": 0.06788082499997472,
+   "formula": "always((pow(((x_s0 - x_s1) * (x_s0 - x_s1)) + ((y_s0 - y_s1) * (y_s0 - y_s1)) + ((z_s0 - z_s1) * (z_s0 - z_s1)), 0.5) >= 2.0) and (pow(((x_s0 - x_s2) * (x_s0 - x_s2)) + ((y_s0 - y_s2) * (y_s0 - y_s2)) + ((z_s0 - z_s2) * (z_s0 - z_s2)), 0.5) >= 2.0) and (pow(((x_s0 - x_c) * (x_s0 - x_c)) + ((y_s0 - y_c) * (y_s0 - y_c)) + ((z_s0 - z_c) * (z_s0 - z_c)), 0.5) >= 2.0) and (pow(((x_s1 - x_s2) * (x_s1 - x_s2)) + ((y_s1 - y_s2) * (y_s1 - y_s2)) + ((z_s1 - z_s2) * (z_s1 - z_s2)), 0.5) >= 2.0) and (pow(((x_s1 - x_c) * (x_s1 - x_c)) + ((y_s1 - y_c) * (y_s1 - y_c)) + ((z_s1 - z_c) * (z_s1 - z_c)), 0.5) >= 2.0) and (pow(((x_s2 - x_c) * (x_s2 - x_c)) + ((y_s2 - y_c) * (y_s2 - y_c)) + ((z_s2 - z_c) * (z_s2 - z_c)), 0.5) >= 2.0))"
+  },
+  "nfz (derived nfz_sd, Euclidean)": {
+   "robustness": 2.0,
+   "numpy_ref": 2.0,
+   "eval_seconds": 0.026717209999787883,
+   "formula": "always((nfz_sd_s0 >= 0.0) and (nfz_sd_s1 >= 0.0) and (nfz_sd_s2 >= 0.0) and (nfz_sd_c >= 0.0))"
+  },
+  "nfz (raw x,y half-planes)": {
+   "robustness": 1.7337752019999755,
+   "numpy_ref": null,
+   "eval_seconds": 0.23891528500007553,
+   "formula": "always(((0.000000 * x_s0 + -1.000000 * y_s0 - -80.000000 >= 0.0) or (1.000000 * x_s0 + -0.000000 * y_s0 - 53.000000 >= 0.0) or (0.000000 * x_s0 + 1.000000 * y_s0 - 120.000000 >= 0.0) or (-1.000000 * x_s0 + -0.000000 * y_s0 - -47.000000 >= 0.0)) and ((0.000000 * x_s0 + -1.000000 * y_s0 - -150.000000 >= 0.0) or (0.988936 * x_s0 + 0.148340 * y_s0 - 173.558330 >= 0.0) or (-0.988936 * x_s0 + 0.148340 * y_s0 - -123.122576 >= 0.0)) and ((0.000000 * x_s1 + -1.000000 * y_s1 - -80.000000 >= 0.0) or (1.000000 * x_s1 + -0.000000 * y_s1 - 53.000000 >= 0.0) or (0.000000 * x_s1 + 1.000000 * y_s1 - 120.000000 >= 0.0) or (-1.000000 * x_s1 + -0.000000 * y_s1 - -47.000000 >= 0.0)) and ((0.000000 * x_s1 + -1.000000 * y_s1 - -150.000000 >= 0.0) or (0.988936 * x_s1 + 0.148340 * y_s1 - 173.558330 >= 0.0) or (-0.988936 * x_s1 + 0.148340 * y_s1 - -123.122576 >= 0.0)) and ((0.000000 * x_s2 + -1.000000 * y_s2 - -80.000000 >= 0.0) or (1.000000 * x_s2 + -0.000000 * y_s2 - 53.000000 >= 0.0) or (0.000000 * x_s2 + 1.000000 * y_s2 - 120.000000 >= 0.0) or (-1.000000 * x_s2 + -0.000000 * y_s2 - -47.000000 >= 0.0)) and ((0.000000 * x_s2 + -1.000000 * y_s2 - -150.000000 >= 0.0) or (0.988936 * x_s2 + 0.148340 * y_s2 - 173.558330 >= 0.0) or (-0.988936 * x_s2 + 0.148340 * y_s2 - -123.122576 >= 0.0)) and ((0.000000 * x_c + -1.000000 * y_c - -80.000000 >= 0.0) or (1.000000 * x_c + -0.000000 * y_c - 53.000000 >= 0.0) or (0.000000 * x_c + 1.000000 * y_c - 120.000000 >= 0.0) or (-1.000000 * x_c + -0.000000 * y_c - -47.000000 >= 0.0)) and ((0.000000 * x_c + -1.000000 * y_c - -150.000000 >= 0.0) or (0.988936 * x_c + 0.148340 * y_c - 173.558330 >= 0.0) or (-0.988936 * x_c + 0.148340 * y_c - -123.122576 >= 0.0)))"
+  },
+  "cov by T_max": {
+   "robustness": 0.050000000000000044,
+   "numpy_ref": 0.050000000000000044,
+   "eval_seconds": 0.13415571399991677,
+   "formula": "eventually[0:300](cov >= 0.95)"
+  },
+  "cov by 1.5 T_max": {
+   "robustness": 0.050000000000000044,
+   "numpy_ref": 0.050000000000000044,
+   "eval_seconds": 0.1734286589999101,
+   "formula": "eventually[0:450](cov >= 0.95)"
+  },
+  "reassign <=10s (event form)": {
+   "robustness": 500.0,
+   "numpy_ref": null,
+   "eval_seconds": 0.12711723299980804,
+   "formula": "always[0.1:500](rise(1000 * fault_det >= 500) -> eventually[0:10](orphans <= 0.5))"
+  },
+  "reassign <=10s (clock form)": {
+   "robustness": 11.0,
+   "numpy_ref": 11.0,
+   "eval_seconds": 0.021354003999931592,
+   "formula": "always((orphans >= 0.5) -> (since_det <= 10.0))"
+  },
+  "reassign <=10s (age form)": {
+   "robustness": 10.0,
+   "numpy_ref": 10.0,
+   "eval_seconds": 0.005065796000053524,
+   "formula": "always(orphan_age <= 10.0)"
+  },
+  "comms recovery (event form)": {
+   "robustness": 500.0,
+   "numpy_ref": null,
+   "eval_seconds": 0.1301944989995718,
+   "formula": "always[0.1:500](fall(1000 * blackout >= 500) -> eventually[0:5](always[0:10](link_age_max <= 2.0)))"
+  },
+  "comms recovery (event, unscaled)": {
+   "robustness": 1.1,
+   "numpy_ref": null,
+   "eval_seconds": 0.02323673000000781,
+   "formula": "always(fall(blackout >= 0.5) -> eventually[0:5](always[0:10](link_age_max <= 2.0)))"
+  },
+  "comms recovery (clock form)": {
+   "robustness": 6.0,
+   "numpy_ref": 6.0,
+   "eval_seconds": 0.015009006000127556,
+   "formula": "always((since_blk_end >= 5.0) -> (link_age_max <= 2.0))"
+  }
+ },
+ "nominal_violation": {
+  "sep (derived sep_ij)": {
+   "robustness": -0.5913999999999999,
+   "numpy_ref": -0.5913999999999999,
+   "eval_seconds": 0.0430904379995809,
+   "formula": "always((sep_01 >= 2.0) and (sep_02 >= 2.0) and (sep_03 >= 2.0) and (sep_12 >= 2.0) and (sep_13 >= 2.0) and (sep_23 >= 2.0))"
+  },
+  "sep (raw x,y,z)": {
+   "robustness": -0.5913685755315496,
+   "numpy_ref": -0.5913999999999999,
+   "eval_seconds": 0.06796272299970951,
+   "formula": "always((pow(((x_s0 - x_s1) * (x_s0 - x_s1)) + ((y_s0 - y_s1) * (y_s0 - y_s1)) + ((z_s0 - z_s1) * (z_s0 - z_s1)), 0.5) >= 2.0) and (pow(((x_s0 - x_s2) * (x_s0 - x_s2)) + ((y_s0 - y_s2) * (y_s0 - y_s2)) + ((z_s0 - z_s2) * (z_s0 - z_s2)), 0.5) >= 2.0) and (pow(((x_s0 - x_c) * (x_s0 - x_c)) + ((y_s0 - y_c) * (y_s0 - y_c)) + ((z_s0 - z_c) * (z_s0 - z_c)), 0.5) >= 2.0) and (pow(((x_s1 - x_s2) * (x_s1 - x_s2)) + ((y_s1 - y_s2) * (y_s1 - y_s2)) + ((z_s1 - z_s2) * (z_s1 - z_s2)), 0.5) >= 2.0) and (pow(((x_s1 - x_c) * (x_s1 - x_c)) + ((y_s1 - y_c) * (y_s1 - y_c)) + ((z_s1 - z_c) * (z_s1 - z_c)), 0.5) >= 2.0) and (pow(((x_s2 - x_c) * (x_s2 - x_c)) + ((y_s2 - y_c) * (y_s2 - y_c)) + ((z_s2 - z_c) * (z_s2 - z_c)), 0.5) >= 2.0))"
+  },
+  "nfz (derived nfz_sd, Euclidean)": {
+   "robustness": -0.5,
+   "numpy_ref": -0.5,
+   "eval_seconds": 0.029667783999684616,
+   "formula": "always((nfz_sd_s0 >= 0.0) and (nfz_sd_s1 >= 0.0) and (nfz_sd_s2 >= 0.0) and (nfz_sd_c >= 0.0))"
+  },
+  "nfz (raw x,y half-planes)": {
+   "robustness": -0.5,
+   "numpy_ref": null,
+   "eval_seconds": 0.24445171799970922,
+   "formula": "always(((0.000000 * x_s0 + -1.000000 * y_s0 - -80.000000 >= 0.0) or (1.000000 * x_s0 + -0.000000 * y_s0 - 53.000000 >= 0.0) or (0.000000 * x_s0 + 1.000000 * y_s0 - 120.000000 >= 0.0) or (-1.000000 * x_s0 + -0.000000 * y_s0 - -47.000000 >= 0.0)) and ((0.000000 * x_s0 + -1.000000 * y_s0 - -150.000000 >= 0.0) or (0.988936 * x_s0 + 0.148340 * y_s0 - 173.558330 >= 0.0) or (-0.988936 * x_s0 + 0.148340 * y_s0 - -123.122576 >= 0.0)) and ((0.000000 * x_s1 + -1.000000 * y_s1 - -80.000000 >= 0.0) or (1.000000 * x_s1 + -0.000000 * y_s1 - 53.000000 >= 0.0) or (0.000000 * x_s1 + 1.000000 * y_s1 - 120.000000 >= 0.0) or (-1.000000 * x_s1 + -0.000000 * y_s1 - -47.000000 >= 0.0)) and ((0.000000 * x_s1 + -1.000000 * y_s1 - -150.000000 >= 0.0) or (0.988936 * x_s1 + 0.148340 * y_s1 - 173.558330 >= 0.0) or (-0.988936 * x_s1 + 0.148340 * y_s1 - -123.122576 >= 0.0)) and ((0.000000 * x_s2 + -1.000000 * y_s2 - -80.000000 >= 0.0) or (1.000000 * x_s2 + -0.000000 * y_s2 - 53.000000 >= 0.0) or (0.000000 * x_s2 + 1.000000 * y_s2 - 120.000000 >= 0.0) or (-1.000000 * x_s2 + -0.000000 * y_s2 - -47.000000 >= 0.0)) and ((0.000000 * x_s2 + -1.000000 * y_s2 - -150.000000 >= 0.0) or (0.988936 * x_s2 + 0.148340 * y_s2 - 173.558330 >= 0.0) or (-0.988936 * x_s2 + 0.148340 * y_s2 - -123.122576 >= 0.0)) and ((0.000000 * x_c + -1.000000 * y_c - -80.000000 >= 0.0) or (1.000000 * x_c + -0.000000 * y_c - 53.000000 >= 0.0) or (0.000000 * x_c + 1.000000 * y_c - 120.000000 >= 0.0) or (-1.000000 * x_c + -0.000000 * y_c - -47.000000 >= 0.0)) and ((0.000000 * x_c + -1.000000 * y_c - -150.000000 >= 0.0) or (0.988936 * x_c + 0.148340 * y_c - 173.558330 >= 0.0) or (-0.988936 * x_c + 0.148340 * y_c - -123.122576 >= 0.0)))"
+  },
+  "cov by T_max": {
+   "robustness": 0.050000000000000044,
+   "numpy_ref": 0.050000000000000044,
+   "eval_seconds": 0.12258051099979639,
+   "formula": "eventually[0:300](cov >= 0.95)"
+  },
+  "cov by 1.5 T_max": {
+   "robustness": 0.050000000000000044,
+   "numpy_ref": 0.050000000000000044,
+   "eval_seconds": 0.1404525409998314,
+   "formula": "eventually[0:450](cov >= 0.95)"
+  },
+  "reassign <=10s (event form)": {
+   "robustness": 500.0,
+   "numpy_ref": null,
+   "eval_seconds": 0.12548720900031185,
+   "formula": "always[0.1:500](rise(1000 * fault_det >= 500) -> eventually[0:10](orphans <= 0.5))"
+  },
+  "reassign <=10s (clock form)": {
+   "robustness": 11.0,
+   "numpy_ref": 11.0,
+   "eval_seconds": 0.011948807999942801,
+   "formula": "always((orphans >= 0.5) -> (since_det <= 10.0))"
+  },
+  "reassign <=10s (age form)": {
+   "robustness": 10.0,
+   "numpy_ref": 10.0,
+   "eval_seconds": 0.005065950000243902,
+   "formula": "always(orphan_age <= 10.0)"
+  },
+  "comms recovery (event form)": {
+   "robustness": 500.0,
+   "numpy_ref": null,
+   "eval_seconds": 0.12891406199969424,
+   "formula": "always[0.1:500](fall(1000 * blackout >= 500) -> eventually[0:5](always[0:10](link_age_max <= 2.0)))"
+  },
+  "comms recovery (event, unscaled)": {
+   "robustness": 1.1,
+   "numpy_ref": null,
+   "eval_seconds": 0.020897327000056976,
+   "formula": "always(fall(blackout >= 0.5) -> eventually[0:5](always[0:10](link_age_max <= 2.0)))"
+  },
+  "comms recovery (clock form)": {
+   "robustness": 6.0,
+   "numpy_ref": 6.0,
+   "eval_seconds": 0.011922696000056021,
+   "formula": "always((since_blk_end >= 5.0) -> (link_age_max <= 2.0))"
+  }
+ },
+ "fault": {
+  "sep (derived sep_ij)": {
+   "robustness": 2.2760999999999996,
+   "numpy_ref": 2.2760999999999996,
+   "eval_seconds": 0.03854307499977949,
+   "formula": "always((sep_01 >= 2.0) and (sep_02 >= 2.0) and (sep_03 >= 2.0) and (sep_12 >= 2.0) and (sep_13 >= 2.0) and (sep_23 >= 2.0))"
+  },
+  "sep (raw x,y,z)": {
+   "robustness": 2.276124738592177,
+   "numpy_ref": 2.2760999999999996,
+   "eval_seconds": 0.10091808900006072,
+   "formula": "always((pow(((x_s0 - x_s1) * (x_s0 - x_s1)) + ((y_s0 - y_s1) * (y_s0 - y_s1)) + ((z_s0 - z_s1) * (z_s0 - z_s1)), 0.5) >= 2.0) and (pow(((x_s0 - x_s2) * (x_s0 - x_s2)) + ((y_s0 - y_s2) * (y_s0 - y_s2)) + ((z_s0 - z_s2) * (z_s0 - z_s2)), 0.5) >= 2.0) and (pow(((x_s0 - x_c) * (x_s0 - x_c)) + ((y_s0 - y_c) * (y_s0 - y_c)) + ((z_s0 - z_c) * (z_s0 - z_c)), 0.5) >= 2.0) and (pow(((x_s1 - x_s2) * (x_s1 - x_s2)) + ((y_s1 - y_s2) * (y_s1 - y_s2)) + ((z_s1 - z_s2) * (z_s1 - z_s2)), 0.5) >= 2.0) and (pow(((x_s1 - x_c) * (x_s1 - x_c)) + ((y_s1 - y_c) * (y_s1 - y_c)) + ((z_s1 - z_c) * (z_s1 - z_c)), 0.5) >= 2.0) and (pow(((x_s2 - x_c) * (x_s2 - x_c)) + ((y_s2 - y_c) * (y_s2 - y_c)) + ((z_s2 - z_c) * (z_s2 - z_c)), 0.5) >= 2.0))"
+  },
+  "nfz (derived nfz_sd, Euclidean)": {
+   "robustness": 2.0,
+   "numpy_ref": 2.0,
+   "eval_seconds": 0.045968057999743905,
+   "formula": "always((nfz_sd_s0 >= 0.0) and (nfz_sd_s1 >= 0.0) and (nfz_sd_s2 >= 0.0) and (nfz_sd_c >= 0.0))"
+  },
+  "nfz (raw x,y half-planes)": {
+   "robustness": 1.7337752019999755,
+   "numpy_ref": null,
+   "eval_seconds": 0.24169536899989907,
+   "formula": "always(((0.000000 * x_s0 + -1.000000 * y_s0 - -80.000000 >= 0.0) or (1.000000 * x_s0 + -0.000000 * y_s0 - 53.000000 >= 0.0) or (0.000000 * x_s0 + 1.000000 * y_s0 - 120.000000 >= 0.0) or (-1.000000 * x_s0 + -0.000000 * y_s0 - -47.000000 >= 0.0)) and ((0.000000 * x_s0 + -1.000000 * y_s0 - -150.000000 >= 0.0) or (0.988936 * x_s0 + 0.148340 * y_s0 - 173.558330 >= 0.0) or (-0.988936 * x_s0 + 0.148340 * y_s0 - -123.122576 >= 0.0)) and ((0.000000 * x_s1 + -1.000000 * y_s1 - -80.000000 >= 0.0) or (1.000000 * x_s1 + -0.000000 * y_s1 - 53.000000 >= 0.0) or (0.000000 * x_s1 + 1.000000 * y_s1 - 120.000000 >= 0.0) or (-1.000000 * x_s1 + -0.000000 * y_s1 - -47.000000 >= 0.0)) and ((0.000000 * x_s1 + -1.000000 * y_s1 - -150.000000 >= 0.0) or (0.988936 * x_s1 + 0.148340 * y_s1 - 173.558330 >= 0.0) or (-0.988936 * x_s1 + 0.148340 * y_s1 - -123.122576 >= 0.0)) and ((0.000000 * x_s2 + -1.000000 * y_s2 - -80.000000 >= 0.0) or (1.000000 * x_s2 + -0.000000 * y_s2 - 53.000000 >= 0.0) or (0.000000 * x_s2 + 1.000000 * y_s2 - 120.000000 >= 0.0) or (-1.000000 * x_s2 + -0.000000 * y_s2 - -47.000000 >= 0.0)) and ((0.000000 * x_s2 + -1.000000 * y_s2 - -150.000000 >= 0.0) or (0.988936 * x_s2 + 0.148340 * y_s2 - 173.558330 >= 0.0) or (-0.988936 * x_s2 + 0.148340 * y_s2 - -123.122576 >= 0.0)) and ((0.000000 * x_c + -1.000000 * y_c - -80.000000 >= 0.0) or (1.000000 * x_c + -0.000000 * y_c - 53.000000 >= 0.0) or (0.000000 * x_c + 1.000000 * y_c - 120.000000 >= 0.0) or (-1.000000 * x_c + -0.000000 * y_c - -47.000000 >= 0.0)) and ((0.000000 * x_c + -1.000000 * y_c - -150.000000 >= 0.0) or (0.988936 * x_c + 0.148340 * y_c - 173.558330 >= 0.0) or (-0.988936 * x_c + 0.148340 * y_c - -123.122576 >= 0.0)))"
+  },
+  "cov by T_max": {
+   "robustness": -0.07639999999999991,
+   "numpy_ref": -0.07639999999999991,
+   "eval_seconds": 0.12164220399972692,
+   "formula": "eventually[0:300](cov >= 0.95)"
+  },
+  "cov by 1.5 T_max": {
+   "robustness": 0.046800000000000064,
+   "numpy_ref": 0.046800000000000064,
+   "eval_seconds": 0.14296564000005674,
+   "formula": "eventually[0:450](cov >= 0.95)"
+  },
+  "reassign <=10s (event form)": {
+   "robustness": 0.5,
+   "numpy_ref": null,
+   "eval_seconds": 0.1351688899999317,
+   "formula": "always[0.1:500](rise(1000 * fault_det >= 500) -> eventually[0:10](orphans <= 0.5))"
+  },
+  "reassign <=10s (clock form)": {
+   "robustness": 0.5,
+   "numpy_ref": 0.5,
+   "eval_seconds": 0.01225805300009597,
+   "formula": "always((orphans >= 0.5) -> (since_det <= 10.0))"
+  },
+  "reassign <=10s (age form)": {
+   "robustness": 5.1,
+   "numpy_ref": 5.1,
+   "eval_seconds": 0.005290098999921611,
+   "formula": "always(orphan_age <= 10.0)"
+  },
+  "comms recovery (event form)": {
+   "robustness": 500.0,
+   "numpy_ref": null,
+   "eval_seconds": 0.14361990399993374,
+   "formula": "always[0.1:500](fall(1000 * blackout >= 500) -> eventually[0:5](always[0:10](link_age_max <= 2.0)))"
+  },
+  "comms recovery (event, unscaled)": {
+   "robustness": 1.1,
+   "numpy_ref": null,
+   "eval_seconds": 0.022709089999807475,
+   "formula": "always(fall(blackout >= 0.5) -> eventually[0:5](always[0:10](link_age_max <= 2.0)))"
+  },
+  "comms recovery (clock form)": {
+   "robustness": 6.0,
+   "numpy_ref": 6.0,
+   "eval_seconds": 0.01343837700005679,
+   "formula": "always((since_blk_end >= 5.0) -> (link_age_max <= 2.0))"
+  }
+ },
+ "comms": {
+  "sep (derived sep_ij)": {
+   "robustness": 2.2760999999999996,
+   "numpy_ref": 2.2760999999999996,
+   "eval_seconds": 0.041232973000205675,
+   "formula": "always((sep_01 >= 2.0) and (sep_02 >= 2.0) and (sep_03 >= 2.0) and (sep_12 >= 2.0) and (sep_13 >= 2.0) and (sep_23 >= 2.0))"
+  },
+  "sep (raw x,y,z)": {
+   "robustness": 2.276124738592177,
+   "numpy_ref": 2.2760999999999996,
+   "eval_seconds": 0.06478365700013455,
+   "formula": "always((pow(((x_s0 - x_s1) * (x_s0 - x_s1)) + ((y_s0 - y_s1) * (y_s0 - y_s1)) + ((z_s0 - z_s1) * (z_s0 - z_s1)), 0.5) >= 2.0) and (pow(((x_s0 - x_s2) * (x_s0 - x_s2)) + ((y_s0 - y_s2) * (y_s0 - y_s2)) + ((z_s0 - z_s2) * (z_s0 - z_s2)), 0.5) >= 2.0) and (pow(((x_s0 - x_c) * (x_s0 - x_c)) + ((y_s0 - y_c) * (y_s0 - y_c)) + ((z_s0 - z_c) * (z_s0 - z_c)), 0.5) >= 2.0) and (pow(((x_s1 - x_s2) * (x_s1 - x_s2)) + ((y_s1 - y_s2) * (y_s1 - y_s2)) + ((z_s1 - z_s2) * (z_s1 - z_s2)), 0.5) >= 2.0) and (pow(((x_s1 - x_c) * (x_s1 - x_c)) + ((y_s1 - y_c) * (y_s1 - y_c)) + ((z_s1 - z_c) * (z_s1 - z_c)), 0.5) >= 2.0) and (pow(((x_s2 - x_c) * (x_s2 - x_c)) + ((y_s2 - y_c) * (y_s2 - y_c)) + ((z_s2 - z_c) * (z_s2 - z_c)), 0.5) >= 2.0))"
+  },
+  "nfz (derived nfz_sd, Euclidean)": {
+   "robustness": 2.0,
+   "numpy_ref": 2.0,
+   "eval_seconds": 0.027339036999819655,
+   "formula": "always((nfz_sd_s0 >= 0.0) and (nfz_sd_s1 >= 0.0) and (nfz_sd_s2 >= 0.0) and (nfz_sd_c >= 0.0))"
+  },
+  "nfz (raw x,y half-planes)": {
+   "robustness": 1.7337752019999755,
+   "numpy_ref": null,
+   "eval_seconds": 0.2568238429998928,
+   "formula": "always(((0.000000 * x_s0 + -1.000000 * y_s0 - -80.000000 >= 0.0) or (1.000000 * x_s0 + -0.000000 * y_s0 - 53.000000 >= 0.0) or (0.000000 * x_s0 + 1.000000 * y_s0 - 120.000000 >= 0.0) or (-1.000000 * x_s0 + -0.000000 * y_s0 - -47.000000 >= 0.0)) and ((0.000000 * x_s0 + -1.000000 * y_s0 - -150.000000 >= 0.0) or (0.988936 * x_s0 + 0.148340 * y_s0 - 173.558330 >= 0.0) or (-0.988936 * x_s0 + 0.148340 * y_s0 - -123.122576 >= 0.0)) and ((0.000000 * x_s1 + -1.000000 * y_s1 - -80.000000 >= 0.0) or (1.000000 * x_s1 + -0.000000 * y_s1 - 53.000000 >= 0.0) or (0.000000 * x_s1 + 1.000000 * y_s1 - 120.000000 >= 0.0) or (-1.000000 * x_s1 + -0.000000 * y_s1 - -47.000000 >= 0.0)) and ((0.000000 * x_s1 + -1.000000 * y_s1 - -150.000000 >= 0.0) or (0.988936 * x_s1 + 0.148340 * y_s1 - 173.558330 >= 0.0) or (-0.988936 * x_s1 + 0.148340 * y_s1 - -123.122576 >= 0.0)) and ((0.000000 * x_s2 + -1.000000 * y_s2 - -80.000000 >= 0.0) or (1.000000 * x_s2 + -0.000000 * y_s2 - 53.000000 >= 0.0) or (0.000000 * x_s2 + 1.000000 * y_s2 - 120.000000 >= 0.0) or (-1.000000 * x_s2 + -0.000000 * y_s2 - -47.000000 >= 0.0)) and ((0.000000 * x_s2 + -1.000000 * y_s2 - -150.000000 >= 0.0) or (0.988936 * x_s2 + 0.148340 * y_s2 - 173.558330 >= 0.0) or (-0.988936 * x_s2 + 0.148340 * y_s2 - -123.122576 >= 0.0)) and ((0.000000 * x_c + -1.000000 * y_c - -80.000000 >= 0.0) or (1.000000 * x_c + -0.000000 * y_c - 53.000000 >= 0.0) or (0.000000 * x_c + 1.000000 * y_c - 120.000000 >= 0.0) or (-1.000000 * x_c + -0.000000 * y_c - -47.000000 >= 0.0)) and ((0.000000 * x_c + -1.000000 * y_c - -150.000000 >= 0.0) or (0.988936 * x_c + 0.148340 * y_c - 173.558330 >= 0.0) or (-0.988936 * x_c + 0.148340 * y_c - -123.122576 >= 0.0)))"
+  },
+  "cov by T_max": {
+   "robustness": 0.050000000000000044,
+   "numpy_ref": 0.050000000000000044,
+   "eval_seconds": 0.1237559749997672,
+   "formula": "eventually[0:300](cov >= 0.95)"
+  },
+  "cov by 1.5 T_max": {
+   "robustness": 0.050000000000000044,
+   "numpy_ref": 0.050000000000000044,
+   "eval_seconds": 0.14081979899992803,
+   "formula": "eventually[0:450](cov >= 0.95)"
+  },
+  "reassign <=10s (event form)": {
+   "robustness": 500.0,
+   "numpy_ref": null,
+   "eval_seconds": 0.13606554399984816,
+   "formula": "always[0.1:500](rise(1000 * fault_det >= 500) -> eventually[0:10](orphans <= 0.5))"
+  },
+  "reassign <=10s (clock form)": {
+   "robustness": 11.0,
+   "numpy_ref": 11.0,
+   "eval_seconds": 0.011881259999881877,
+   "formula": "always((orphans >= 0.5) -> (since_det <= 10.0))"
+  },
+  "reassign <=10s (age form)": {
+   "robustness": 10.0,
+   "numpy_ref": 10.0,
+   "eval_seconds": 0.004688644999987446,
+   "formula": "always(orphan_age <= 10.0)"
+  },
+  "comms recovery (event form)": {
+   "robustness": 1.1,
+   "numpy_ref": null,
+   "eval_seconds": 0.1282581420000497,
+   "formula": "always[0.1:500](fall(1000 * blackout >= 500) -> eventually[0:5](always[0:10](link_age_max <= 2.0)))"
+  },
+  "comms recovery (event, unscaled)": {
+   "robustness": 0.5,
+   "numpy_ref": null,
+   "eval_seconds": 0.020522934999917197,
+   "formula": "always(fall(blackout >= 0.5) -> eventually[0:5](always[0:10](link_age_max <= 2.0)))"
+  },
+  "comms recovery (clock form)": {
+   "robustness": 1.1,
+   "numpy_ref": 1.1,
+   "eval_seconds": 0.01166672599993035,
+   "formula": "always((since_blk_end >= 5.0) -> (link_age_max <= 2.0))"
+  }
+ }
+}

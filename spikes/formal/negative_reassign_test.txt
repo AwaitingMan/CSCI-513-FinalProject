@@ -1,0 +1,2 @@
+late reassignment (14 s) event form: rho = -2.5000
+late reassignment (14 s) age form  : rho = -3.9000

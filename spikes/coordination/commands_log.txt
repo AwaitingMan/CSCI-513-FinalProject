@@ -1,0 +1,38 @@
+# Coordination spike log (2026-10-31)
+python: Python 3.13.18
+ir-sim          2.12.0
+matplotlib      3.11.2
+networkx        3.7
+numpy           2.5.4
+pyrvo           0.4.3
+scipy           1.18.1
+shapely         2.2.0
+
+## Setup
+python3 -m venv $S/venvs/coordination
+$S/venvs/coordination/bin/pip install numpy scipy shapely networkx matplotlib
+$S/venvs/coordination/bin/pip install pyrvo        # OK: pyrvo 0.4.3, cp313 manylinux wheel; pulls ir-sim 2.12.0 (+loguru, imageio, pyyaml)
+$S/venvs/coordination/bin/pip install rvo2         # ERROR: No matching distribution found for rvo2
+pip download --only-binary=:all: pybullet          # ERROR: no cp313 wheel (only sdist of 3.2.7)
+pip download --only-binary=:all: cvxopt            # OK: cvxopt-1.3.3-cp313 wheel exists (not used)
+docker ps                                          # ERROR: daemon not running (no /var/run/docker.sock)
+
+## Runs (cwd = $S/spikes/coordination)
+$S/venvs/coordination/bin/python src/demo_coverage.py      # ~5 s  -> out/coverage_before_failure.png, coverage_after_failure.png, coverage_curves.png, coverage_demo_summary.json
+$S/venvs/coordination/bin/python src/sweep_coverage.py     # 196 s on 4 cores, 420 runs -> out/coverage_sweep.csv, coverage_sweep_summary.json
+(inline analysis)                                          # -> out/tmax_slack_analysis.txt
+$S/venvs/coordination/bin/python src/separation_spike.py   # 44 s -> out/separation_antipodal.png, separation_summary.json
+$S/venvs/coordination/bin/python src/comms_spike.py        # 15 s -> out/heartbeat_timeout_tradeoff_hb1.0s.png, _hb0.2s.png, comms_summary.json
+$S/venvs/coordination/bin/python src/allocator_spike.py    # 9 s  -> out/allocator_summary.json
+(inline NFZ margin check)                                  # -> out/nfz_margin_check.txt
+
+## Cloned for reading only (NOT executed), repos/:
+18alantom_CoveragePathPlanning  3230b3c 2022-09-20 08:01:47 -0700
+alice-st_DARP  2ab9ba8 2024-08-26 16:45:13 +0300
+athakapo_DARP  62bcfd9 2024-09-29 19:29:18 +0300
+hanruihua_pyrvo  97b3bb7 2025-10-18 10:33:11 +0800
+kasperg3_trajallocpy  d3932cf 2026-05-16 16:50:32 +0200
+reso1_MSTC-Star  78869a4 2025-04-24 09:47:34 -0700
+robotarium_robotarium_python_simulator  2b1b613 2026-10-16 14:37:03 -0400
+winwinashwin_Multi-Robot-Coverage-Planning  2b27e6f 2023-01-04 17:26:35 +0530
+zehuilu_CBBA-Python  269b14a 2021-04-22 00:21:04 -0400

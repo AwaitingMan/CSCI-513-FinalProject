@@ -1,0 +1,5 @@
+n=30 seed=100: min distance flown-trail -> NFZ polygons = 0.529 cells
+n=50 seed=7: min distance flown-trail -> NFZ polygons = 0.629 cells
+n=50 seed=103: min distance flown-trail -> NFZ polygons = 0.655 cells
+n=80 seed=105: min distance flown-trail -> NFZ polygons = 0.611 cells
+overall min (cells): 0.529

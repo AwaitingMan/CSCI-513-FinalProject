@@ -1,0 +1,3 @@
+{"weights": "data/weights/yolo11n.pt", "imgsz": 640, "batch": 8, "epochs": 1, "train_images": 96, "iterations": 12, "wall_s": 39.6, "s_per_iter": 3.3, "s_per_image": 0.412}
+{"weights": "data/weights/yolo11s.pt", "imgsz": 640, "batch": 8, "epochs": 1, "train_images": 96, "iterations": 12, "wall_s": 65.2, "s_per_iter": 5.43, "s_per_image": 0.679}
+{"weights": "data/weights/yolo11s.pt", "imgsz": 1024, "batch": 4, "epochs": 1, "train_images": 96, "iterations": 24, "wall_s": 173.7, "s_per_iter": 7.24, "s_per_image": 1.809}

@@ -1,0 +1,396 @@
+{
+"bernoulli_p0.1": {
+"2.0": {
+"false_alarms_per_scout_hour": 178.2933,
+"P(any false alarm in 30-min, 3 scouts)": 1.0,
+"detect_latency_mean_s": 1.39,
+"detect_latency_p99_s": 1.99
+},
+"3.0": {
+"false_alarms_per_scout_hour": 18.1267,
+"P(any false alarm in 30-min, 3 scouts)": 1.0,
+"detect_latency_mean_s": 2.37,
+"detect_latency_p99_s": 2.99
+},
+"4.0": {
+"false_alarms_per_scout_hour": 1.64,
+"P(any false alarm in 30-min, 3 scouts)": 0.9146,
+"detect_latency_mean_s": 3.33,
+"detect_latency_p99_s": 3.99
+},
+"5.0": {
+"false_alarms_per_scout_hour": 0.1933,
+"P(any false alarm in 30-min, 3 scouts)": 0.2517,
+"detect_latency_mean_s": 4.35,
+"detect_latency_p99_s": 4.99
+},
+"6.0": {
+"false_alarms_per_scout_hour": 0.02,
+"P(any false alarm in 30-min, 3 scouts)": 0.0296,
+"detect_latency_mean_s": 5.34,
+"detect_latency_p99_s": 5.98
+},
+"8.0": {
+"false_alarms_per_scout_hour": 0.0,
+"P(any false alarm in 30-min, 3 scouts)": 0.0,
+"detect_latency_mean_s": 7.37,
+"detect_latency_p99_s": 7.99
+},
+"10.0": {
+"false_alarms_per_scout_hour": 0.0,
+"P(any false alarm in 30-min, 3 scouts)": 0.0,
+"detect_latency_mean_s": 9.42,
+"detect_latency_p99_s": 10.0
+}
+},
+"bernoulli_p0.3": {
+"2.0": {
+"false_alarms_per_scout_hour": 492.0667,
+"P(any false alarm in 30-min, 3 scouts)": 1.0,
+"detect_latency_mean_s": 1.13,
+"detect_latency_p99_s": 1.98
+},
+"3.0": {
+"false_alarms_per_scout_hour": 147.46,
+"P(any false alarm in 30-min, 3 scouts)": 1.0,
+"detect_latency_mean_s": 2.1,
+"detect_latency_p99_s": 2.98
+},
+"4.0": {
+"false_alarms_per_scout_hour": 44.0533,
+"P(any false alarm in 30-min, 3 scouts)": 1.0,
+"detect_latency_mean_s": 3.04,
+"detect_latency_p99_s": 3.97
+},
+"5.0": {
+"false_alarms_per_scout_hour": 13.4733,
+"P(any false alarm in 30-min, 3 scouts)": 1.0,
+"detect_latency_mean_s": 4.1,
+"detect_latency_p99_s": 4.99
+},
+"6.0": {
+"false_alarms_per_scout_hour": 4.16,
+"P(any false alarm in 30-min, 3 scouts)": 0.9981,
+"detect_latency_mean_s": 5.05,
+"detect_latency_p99_s": 5.98
+},
+"8.0": {
+"false_alarms_per_scout_hour": 0.2533,
+"P(any false alarm in 30-min, 3 scouts)": 0.3161,
+"detect_latency_mean_s": 7.05,
+"detect_latency_p99_s": 7.99
+},
+"10.0": {
+"false_alarms_per_scout_hour": 0.02,
+"P(any false alarm in 30-min, 3 scouts)": 0.0296,
+"detect_latency_mean_s": 9.05,
+"detect_latency_p99_s": 9.98
+}
+},
+"gilbert_elliott_p0.1": {
+"2.0": {
+"false_alarms_per_scout_hour": 110.6667,
+"P(any false alarm in 30-min, 3 scouts)": 1.0,
+"detect_latency_mean_s": 1.3,
+"detect_latency_p99_s": 1.99
+},
+"3.0": {
+"false_alarms_per_scout_hour": 56.2,
+"P(any false alarm in 30-min, 3 scouts)": 1.0,
+"detect_latency_mean_s": 2.27,
+"detect_latency_p99_s": 2.98
+},
+"4.0": {
+"false_alarms_per_scout_hour": 37.04,
+"P(any false alarm in 30-min, 3 scouts)": 1.0,
+"detect_latency_mean_s": 3.28,
+"detect_latency_p99_s": 3.98
+},
+"5.0": {
+"false_alarms_per_scout_hour": 25.5867,
+"P(any false alarm in 30-min, 3 scouts)": 1.0,
+"detect_latency_mean_s": 4.27,
+"detect_latency_p99_s": 4.98
+},
+"6.0": {
+"false_alarms_per_scout_hour": 17.2067,
+"P(any false alarm in 30-min, 3 scouts)": 1.0,
+"detect_latency_mean_s": 5.25,
+"detect_latency_p99_s": 5.98
+},
+"8.0": {
+"false_alarms_per_scout_hour": 7.74,
+"P(any false alarm in 30-min, 3 scouts)": 1.0,
+"detect_latency_mean_s": 7.3,
+"detect_latency_p99_s": 7.99
+},
+"10.0": {
+"false_alarms_per_scout_hour": 3.3467,
+"P(any false alarm in 30-min, 3 scouts)": 0.9934,
+"detect_latency_mean_s": 9.2,
+"detect_latency_p99_s": 9.99
+}
+},
+"gilbert_elliott_p0.3": {
+"2.0": {
+"false_alarms_per_scout_hour": 302.3667,
+"P(any false alarm in 30-min, 3 scouts)": 1.0,
+"detect_latency_mean_s": 1.1,
+"detect_latency_p99_s": 1.99
+},
+"3.0": {
+"false_alarms_per_scout_hour": 191.8133,
+"P(any false alarm in 30-min, 3 scouts)": 1.0,
+"detect_latency_mean_s": 2.0,
+"detect_latency_p99_s": 2.98
+},
+"4.0": {
+"false_alarms_per_scout_hour": 129.3333,
+"P(any false alarm in 30-min, 3 scouts)": 1.0,
+"detect_latency_mean_s": 2.9,
+"detect_latency_p99_s": 3.99
+},
+"5.0": {
+"false_alarms_per_scout_hour": 88.3,
+"P(any false alarm in 30-min, 3 scouts)": 1.0,
+"detect_latency_mean_s": 3.78,
+"detect_latency_p99_s": 4.98
+},
+"6.0": {
+"false_alarms_per_scout_hour": 59.9933,
+"P(any false alarm in 30-min, 3 scouts)": 1.0,
+"detect_latency_mean_s": 4.62,
+"detect_latency_p99_s": 5.99
+},
+"8.0": {
+"false_alarms_per_scout_hour": 26.44,
+"P(any false alarm in 30-min, 3 scouts)": 1.0,
+"detect_latency_mean_s": 6.48,
+"detect_latency_p99_s": 7.98
+},
+"10.0": {
+"false_alarms_per_scout_hour": 12.12,
+"P(any false alarm in 30-min, 3 scouts)": 1.0,
+"detect_latency_mean_s": 8.57,
+"detect_latency_p99_s": 9.97
+}
+},
+"closed_form_expected_FA_per_mission_bernoulli": {
+"p0.1": {
+"2.0": 486.0,
+"3.0": 48.6,
+"4.0": 4.86,
+"5.0": 0.486,
+"6.0": 0.0486,
+"8.0": 0.000486,
+"10.0": 4.86e-06
+},
+"p0.3": {
+"2.0": 1130.0,
+"3.0": 340.0,
+"4.0": 102.0,
+"5.0": 30.6,
+"6.0": 9.19,
+"8.0": 0.827,
+"10.0": 0.0744
+}
+}
+}
+{
+"bernoulli_p0.1": {
+"2.0": {
+"false_alarms_per_scout_hour": 0.0,
+"P(any false alarm in 30-min, 3 scouts)": 0.0,
+"detect_latency_mean_s": 1.84,
+"detect_latency_p99_s": 2.0
+},
+"3.0": {
+"false_alarms_per_scout_hour": 0.0,
+"P(any false alarm in 30-min, 3 scouts)": 0.0,
+"detect_latency_mean_s": 2.85,
+"detect_latency_p99_s": 3.0
+},
+"4.0": {
+"false_alarms_per_scout_hour": 0.0,
+"P(any false alarm in 30-min, 3 scouts)": 0.0,
+"detect_latency_mean_s": 3.84,
+"detect_latency_p99_s": 4.0
+},
+"5.0": {
+"false_alarms_per_scout_hour": 0.0,
+"P(any false alarm in 30-min, 3 scouts)": 0.0,
+"detect_latency_mean_s": 4.84,
+"detect_latency_p99_s": 5.0
+},
+"6.0": {
+"false_alarms_per_scout_hour": 0.0,
+"P(any false alarm in 30-min, 3 scouts)": 0.0,
+"detect_latency_mean_s": 5.85,
+"detect_latency_p99_s": 6.0
+},
+"8.0": {
+"false_alarms_per_scout_hour": 0.0,
+"P(any false alarm in 30-min, 3 scouts)": 0.0,
+"detect_latency_mean_s": 7.84,
+"detect_latency_p99_s": 8.0
+},
+"10.0": {
+"false_alarms_per_scout_hour": 0.0,
+"P(any false alarm in 30-min, 3 scouts)": 0.0,
+"detect_latency_mean_s": 9.84,
+"detect_latency_p99_s": 10.0
+}
+},
+"bernoulli_p0.3": {
+"2.0": {
+"false_alarms_per_scout_hour": 0.14,
+"P(any false alarm in 30-min, 3 scouts)": 0.1894,
+"detect_latency_mean_s": 1.78,
+"detect_latency_p99_s": 2.0
+},
+"3.0": {
+"false_alarms_per_scout_hour": 0.0,
+"P(any false alarm in 30-min, 3 scouts)": 0.0,
+"detect_latency_mean_s": 2.78,
+"detect_latency_p99_s": 3.0
+},
+"4.0": {
+"false_alarms_per_scout_hour": 0.0,
+"P(any false alarm in 30-min, 3 scouts)": 0.0,
+"detect_latency_mean_s": 3.77,
+"detect_latency_p99_s": 4.0
+},
+"5.0": {
+"false_alarms_per_scout_hour": 0.0,
+"P(any false alarm in 30-min, 3 scouts)": 0.0,
+"detect_latency_mean_s": 4.8,
+"detect_latency_p99_s": 5.0
+},
+"6.0": {
+"false_alarms_per_scout_hour": 0.0,
+"P(any false alarm in 30-min, 3 scouts)": 0.0,
+"detect_latency_mean_s": 5.79,
+"detect_latency_p99_s": 5.99
+},
+"8.0": {
+"false_alarms_per_scout_hour": 0.0,
+"P(any false alarm in 30-min, 3 scouts)": 0.0,
+"detect_latency_mean_s": 7.8,
+"detect_latency_p99_s": 8.0
+},
+"10.0": {
+"false_alarms_per_scout_hour": 0.0,
+"P(any false alarm in 30-min, 3 scouts)": 0.0,
+"detect_latency_mean_s": 9.79,
+"detect_latency_p99_s": 10.0
+}
+},
+"gilbert_elliott_p0.1": {
+"2.0": {
+"false_alarms_per_scout_hour": 55.5533,
+"P(any false alarm in 30-min, 3 scouts)": 1.0,
+"detect_latency_mean_s": 1.81,
+"detect_latency_p99_s": 2.0
+},
+"3.0": {
+"false_alarms_per_scout_hour": 26.1,
+"P(any false alarm in 30-min, 3 scouts)": 1.0,
+"detect_latency_mean_s": 2.81,
+"detect_latency_p99_s": 3.0
+},
+"4.0": {
+"false_alarms_per_scout_hour": 11.8667,
+"P(any false alarm in 30-min, 3 scouts)": 1.0,
+"detect_latency_mean_s": 3.73,
+"detect_latency_p99_s": 4.0
+},
+"5.0": {
+"false_alarms_per_scout_hour": 5.3,
+"P(any false alarm in 30-min, 3 scouts)": 0.9996,
+"detect_latency_mean_s": 4.68,
+"detect_latency_p99_s": 5.0
+},
+"6.0": {
+"false_alarms_per_scout_hour": 2.5533,
+"P(any false alarm in 30-min, 3 scouts)": 0.9783,
+"detect_latency_mean_s": 5.81,
+"detect_latency_p99_s": 6.0
+},
+"8.0": {
+"false_alarms_per_scout_hour": 0.4867,
+"P(any false alarm in 30-min, 3 scouts)": 0.5181,
+"detect_latency_mean_s": 7.7,
+"detect_latency_p99_s": 8.0
+},
+"10.0": {
+"false_alarms_per_scout_hour": 0.1267,
+"P(any false alarm in 30-min, 3 scouts)": 0.173,
+"detect_latency_mean_s": 9.77,
+"detect_latency_p99_s": 10.0
+}
+},
+"gilbert_elliott_p0.3": {
+"2.0": {
+"false_alarms_per_scout_hour": 198.0733,
+"P(any false alarm in 30-min, 3 scouts)": 1.0,
+"detect_latency_mean_s": 1.53,
+"detect_latency_p99_s": 2.0
+},
+"3.0": {
+"false_alarms_per_scout_hour": 90.1533,
+"P(any false alarm in 30-min, 3 scouts)": 1.0,
+"detect_latency_mean_s": 2.55,
+"detect_latency_p99_s": 3.0
+},
+"4.0": {
+"false_alarms_per_scout_hour": 41.0933,
+"P(any false alarm in 30-min, 3 scouts)": 1.0,
+"detect_latency_mean_s": 3.47,
+"detect_latency_p99_s": 4.0
+},
+"5.0": {
+"false_alarms_per_scout_hour": 18.78,
+"P(any false alarm in 30-min, 3 scouts)": 1.0,
+"detect_latency_mean_s": 4.5,
+"detect_latency_p99_s": 5.0
+},
+"6.0": {
+"false_alarms_per_scout_hour": 8.6,
+"P(any false alarm in 30-min, 3 scouts)": 1.0,
+"detect_latency_mean_s": 5.51,
+"detect_latency_p99_s": 5.99
+},
+"8.0": {
+"false_alarms_per_scout_hour": 1.82,
+"P(any false alarm in 30-min, 3 scouts)": 0.9348,
+"detect_latency_mean_s": 7.49,
+"detect_latency_p99_s": 7.99
+},
+"10.0": {
+"false_alarms_per_scout_hour": 0.3533,
+"P(any false alarm in 30-min, 3 scouts)": 0.4114,
+"detect_latency_mean_s": 9.56,
+"detect_latency_p99_s": 10.0
+}
+},
+"closed_form_expected_FA_per_mission_bernoulli": {
+"p0.1": {
+"2.0": 0.000243,
+"3.0": 2.43e-09,
+"4.0": 2.43e-14,
+"5.0": 2.43e-19,
+"6.0": 2.43e-24,
+"8.0": 2.43e-34,
+"10.0": 2.43e-44
+},
+"p0.3": {
+"2.0": 1.24,
+"3.0": 0.00301,
+"4.0": 7.32e-06,
+"5.0": 1.78e-08,
+"6.0": 4.32e-11,
+"8.0": 2.55e-16,
+"10.0": 1.51e-21
+}
+}
+}

@@ -1,0 +1,22 @@
+{
+  "weights": "data/weights/yolo11n.pt",
+  "mode": "sahi",
+  "imgsz": 640,
+  "slice": 640,
+  "overlap": 0.2,
+  "images": 101,
+  "gt_boxes": 337,
+  "detections": 1946,
+  "ap50_voc_allpoint": 0.2007,
+  "ap50_pycocotools": 0.2033,
+  "precision@0.25": 0.482,
+  "recall@0.25": 0.1988,
+  "best_f1": 0.2923,
+  "best_f1_conf": 0.1324,
+  "best_f1_precision": 0.3272,
+  "best_f1_recall": 0.2641,
+  "max_recall": 0.3976,
+  "sec_per_image_mean": 2.16,
+  "sec_per_image_median": 2.159,
+  "threads": 4
+}

@@ -1,0 +1,84 @@
+{
+ "grid": 50,
+ "seed": 7,
+ "scouts": 3,
+ "reachable_cells": 2087,
+ "obstacle_cells": 261,
+ "nfz_cells": 152,
+ "initial_plan_wall_s": 1.275,
+ "partition": {
+  "imbalance": 0.017496635262449527,
+  "iters": 3,
+  "loads": [
+   756.0,
+   742.0,
+   731.0
+  ],
+  "n_components": [
+   1,
+   1,
+   1
+  ]
+ },
+ "path_checks_(adjacent,all_reachable)": [
+  [
+   true,
+   true
+  ],
+  [
+   true,
+   true
+  ],
+  [
+   true,
+   true
+  ]
+ ],
+ "nominal_makespan": 798,
+ "nominal_final_cov": 1.0,
+ "t_kill": 279,
+ "detect_delay": 3,
+ "global_makespan": 1087,
+ "orphan_makespan": 1047,
+ "global_final_cov": 1.0,
+ "orphan_final_cov": 1.0,
+ "global_ratio": 1.362,
+ "orphan_ratio": 1.312,
+ "global_replan_info": {
+  "t": 282,
+  "survivors": [
+   0,
+   2
+  ],
+  "imbalance": 0.017815646785437646,
+  "iters": 3,
+  "loads": [
+   657.0,
+   634.0
+  ],
+  "n_components": [
+   4,
+   3
+  ]
+ },
+ "orphan_replan_info": {
+  "t": 282,
+  "survivors": [
+   0,
+   2
+  ],
+  "imbalance": 0.007072135785007072,
+  "iters": 7,
+  "loads": [
+   702.0,
+   712.0
+  ],
+  "n_components": [
+   1,
+   1
+  ]
+ },
+ "global_sim_wall_s": 0.614,
+ "orphan_sim_wall_s": 0.451,
+ "nfz_violations_in_trails": 0
+}

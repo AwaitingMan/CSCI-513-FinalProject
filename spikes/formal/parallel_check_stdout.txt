@@ -1,0 +1,2 @@
+processes=None: 72 sims in 3.5s, best rho=-0.3315
+processes=4: 72 sims in 27.6s, best rho=-0.3315

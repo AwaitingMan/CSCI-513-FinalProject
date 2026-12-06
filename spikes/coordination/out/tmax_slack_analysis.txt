@@ -1,0 +1,13 @@
+T_max = s * max_seed(nominal t95) per (size,k); pass = fault t95 <= 1.5*T_max
+k=2 s=1.0: global=0.533  orphan=0.489  best=0.544 (n=90)
+k=2 s=1.05: global=0.578  orphan=0.544  best=0.600 (n=90)
+k=2 s=1.1: global=0.656  orphan=0.611  best=0.656 (n=90)
+k=2 s=1.2: global=0.922  orphan=0.789  best=0.922 (n=90)
+k=2 s=1.35: global=1.000  orphan=1.000  best=1.000 (n=90)
+k=2 per-size max nominal t95: {'small': 425, 'medium': 1171, 'large': 2876}
+k=3 s=1.0: global=0.967  orphan=0.933  best=0.967 (n=90)
+k=3 s=1.05: global=0.978  orphan=0.967  best=0.989 (n=90)
+k=3 s=1.1: global=0.989  orphan=0.989  best=1.000 (n=90)
+k=3 s=1.2: global=0.989  orphan=1.000  best=1.000 (n=90)
+k=3 s=1.35: global=0.989  orphan=1.000  best=1.000 (n=90)
+k=3 per-size max nominal t95: {'small': 290, 'medium': 774, 'large': 1929}

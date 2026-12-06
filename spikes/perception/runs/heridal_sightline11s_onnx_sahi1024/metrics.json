@@ -1,0 +1,22 @@
+{
+  "weights": "data/weights/sightline-detector-v2.onnx",
+  "mode": "sahi",
+  "imgsz": 1024,
+  "slice": 1024,
+  "overlap": 0.2,
+  "images": 101,
+  "gt_boxes": 337,
+  "detections": 698,
+  "ap50_voc_allpoint": 0.8649,
+  "ap50_pycocotools": 0.8606,
+  "precision@0.29": 0.8512,
+  "recall@0.29": 0.8487,
+  "best_f1": 0.855,
+  "best_f1_conf": 0.3683,
+  "best_f1_precision": 0.8708,
+  "best_f1_recall": 0.8398,
+  "max_recall": 0.905,
+  "sec_per_image_mean": 3.807,
+  "sec_per_image_median": 3.779,
+  "threads": 4
+}
