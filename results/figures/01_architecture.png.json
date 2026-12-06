@@ -1,0 +1,17 @@
+{
+ "figure": "results/figures/01_architecture.png",
+ "static": true,
+ "generator": "swarm.figures.diagrams",
+ "facts_from": [
+  "swarm/sim/imagery.py (LINZ tiles, CC BY 4.0)",
+  "runs/*/meta.json config.camera (1280x960, 1 Hz, 40 m)",
+  "swarm/interfaces.py (TRACE_DT_S = 0.1 s)",
+  "swarm/coordination/README.md (modules, 5 Hz telemetry, 3 s timeout)",
+  "swarm/coordination/cbf.py",
+  "swarm/coordination/tagstore.py",
+  "swarm/formal/specs.py",
+  "swarm/formal/falsify.py, swarm/formal/sim_adapter.py (BOUNDS)",
+  "runs/heridal_y11n_t640 (detector training)"
+ ],
+ "created_utc": "2026-12-06T05:11:34+00:00"
+}

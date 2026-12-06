@@ -1,0 +1,15 @@
+spec,method,budget,n_campaigns,n_falsified,median_sims_to_first_cex,sims_to_first_cex,median_best_robustness,min_best_robustness,cex_evals_total,units,simulator
+separation,tpe,200,3,1,58.0,58;-;-,0.4367000000000001,-1.3166,1,m,swarm.formal.sim_adapter
+separation,random,200,3,0,,-;-;-,1.8549000000000002,0.14970000000000017,0,m,swarm.formal.sim_adapter
+nfz,tpe,200,3,3,5.0,3;16;5,-10.4879,-10.4962,413,m,swarm.formal.sim_adapter
+nfz,random,200,3,3,10.0,1;10;20,-10.2262,-10.4048,48,m,swarm.formal.sim_adapter
+coverage_fault,tpe,200,3,0,,-;-;-,0.0464,0.04270000000000007,0,coverage fraction,swarm.formal.sim_adapter
+coverage_fault,random,200,3,0,,-;-;-,0.050000000000000044,0.04520000000000002,0,coverage fraction,swarm.formal.sim_adapter
+reassign,tpe,200,3,0,,-;-;-,10.0,10.0,0,s,swarm.formal.sim_adapter
+reassign,random,200,3,0,,-;-;-,10.0,10.0,0,s,swarm.formal.sim_adapter
+detection,tpe,200,3,2,3.0,3;-;3,-25.970000000000002,-29.400000000000002,174,s,swarm.formal.sim_adapter
+detection,random,200,3,3,21.0,11;21;40,-22.239000000000004,-25.301000000000002,39,s,swarm.formal.sim_adapter
+comms_recovery,tpe,200,3,0,,-;-;-,0.6045,0.5698000000000001,0,s,swarm.formal.sim_adapter
+comms_recovery,random,200,3,0,,-;-;-,0.8157000000000001,0.8099000000000001,0,s,swarm.formal.sim_adapter
+no_false_failure,tpe,200,3,0,,-;-;-,0.5,0.5,0,boolean margin,swarm.formal.sim_adapter
+no_false_failure,random,200,3,1,160.0,-;-;160,0.5,-0.5,1,boolean margin,swarm.formal.sim_adapter

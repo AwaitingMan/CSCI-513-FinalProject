@@ -1,0 +1,73 @@
+{
+ "kind": "counterexample",
+ "spec": "nfz",
+ "robustness": -10.4962,
+ "formula": "always((nfz_sd_s0 >= 0.0) and (nfz_sd_s1 >= 0.0) and (nfz_sd_s2 >= 0.0) and (nfz_sd_c >= 0.0))",
+ "units": "m",
+ "found_while_falsifying": "nfz",
+ "method": "tpe",
+ "repeat": 2,
+ "eval_index": 62,
+ "opt_seed": 1002,
+ "simulator": "swarm.formal.sim_adapter",
+ "sim_seed": 0,
+ "params": {
+  "scenario_u": 2.0526955496238513,
+  "kill_scout_u": 2.5121733850990395,
+  "t_fail_frac": 0.6281460935028266,
+  "silent_drift_u": 0.7620961806585276,
+  "blackout_start_frac": 0.8709999799438011,
+  "blackout_len": 26.194912459037045,
+  "pkt_loss": 0.046224427480066395,
+  "delay_s": 0.1524152710735099
+ },
+ "monitor_params": {
+  "d_min_m": 2.0,
+  "t_max_s": 240.0,
+  "fault_level": "high",
+  "detect_bound_s": 3.41241527107351
+ },
+ "all_robustness": {
+  "separation": 4.2228,
+  "nfz": -10.4962,
+  "coverage_tmax": -0.04399999999999993,
+  "coverage_fault": 0.050000000000000044,
+  "reassign": 10.0,
+  "reassign_event": 0.5,
+  "detection": 0.4119999999999999,
+  "comms_recovery": 1.6508,
+  "no_false_failure": 0.5
+ },
+ "git_head": "b2a75eaeb15d6c2f208f26096a09c80373cdeeef",
+ "simulator_settings": {
+  "controller": "swarm.coordination.sim_adapter:make_controller",
+  "map_size": "small",
+  "t_max_s": 240.0,
+  "entry": "swarm.sim.engine:run_scenario",
+  "frames": false,
+  "perception": null,
+  "tuning_seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "code_sha256": {
+   "sim": "ae2b7e693e9aafae",
+   "coordination": "81aa4b27f65a9db4",
+   "perception": "bcbbceb1ac265ec4",
+   "interfaces.py": "fad586a6711f31ea",
+   "formal/sim_adapter.py": "503ae340ec5a26d4",
+   "experiments/config.toml": "81f98002d7f2fe7b",
+   "all": "1ab177450ab01935"
+  }
+ },
+ "replay": ".venv/bin/python -m swarm.formal.replay runs/falsify_real_postfix/nfz/tpe_r2/cex/nfz_i0062.json",
+ "trace": "runs/falsify_real_postfix/nfz/tpe_r2/cex/nfz_i0062.trace.csv",
+ "resim_robustness": -10.4962,
+ "resim_identical": true,
+ "saved_as": [
+  "best"
+ ]
+}

@@ -1,0 +1,3 @@
+split,images,gt_boxes,detections,mode,slice,overlap,score_threshold,ap50_voc,ap50_coco,precision,recall,f1,max_recall,sec_per_image_mean,weights,weights_sha256
+val,95,333,1076,sahi,640,0.2,0.4085,0.7362,0.7329,0.75,0.7568,0.7534,0.8078,1.084,runs/heridal_y11n_t640/weights/best.pt,dd8baf7abc2c65e18eefafd76823283dfd4e924968683aab6fc1fc2fbf1229c2
+test,101,337,834,sahi,640,0.2,0.4085,0.7787,0.777,0.7919,0.7567,0.7739,0.8427,1.096,runs/heridal_y11n_t640/weights/best.pt,dd8baf7abc2c65e18eefafd76823283dfd4e924968683aab6fc1fc2fbf1229c2

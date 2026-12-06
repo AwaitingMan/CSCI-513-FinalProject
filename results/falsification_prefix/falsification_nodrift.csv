@@ -1,0 +1,5 @@
+spec,method,budget,n_campaigns,n_falsified,median_sims_to_first_cex,sims_to_first_cex,median_best_robustness,min_best_robustness,cex_evals_total,units,simulator
+separation,tpe,200,3,0,,-;-;-,2.7590000000000003,2.5610999999999997,0,m,swarm.formal.sim_adapter_nodrift
+separation,random,200,3,0,,-;-;-,2.825,2.8030999999999997,0,m,swarm.formal.sim_adapter_nodrift
+nfz,tpe,200,3,0,,-;-;-,11.1526,8.8126,0,m,swarm.formal.sim_adapter_nodrift
+nfz,random,200,3,0,,-;-;-,10.1762,9.6567,0,m,swarm.formal.sim_adapter_nodrift

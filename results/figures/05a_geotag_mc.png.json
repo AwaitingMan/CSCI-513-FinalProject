@@ -1,0 +1,13 @@
+{
+ "figure": "results/figures/05a_geotag_mc.png",
+ "source_csv": "results/figures/csv/05a_geotag_mc.csv",
+ "csv_sha256": "152eddd2f0d44c80af48105598e5f75888a804b9a1744e43f18f390167b598ff",
+ "generator": "swarm.figures.geotag",
+ "created_utc": "2026-12-06T05:11:47+00:00",
+ "inputs": [
+  {
+   "path": "swarm/perception/results/geotag_mc.json",
+   "sha256": "5f5c0a3aea384bc85e62c3ffcd79c198cefcc2e4fadbe152fd803e348be22bfc"
+  }
+ ]
+}

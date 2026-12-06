@@ -1,0 +1,73 @@
+{
+ "kind": "counterexample",
+ "spec": "detection",
+ "robustness": -30.981,
+ "formula": "always((detect_age_s0 <= 4.019) and (detect_age_s1 <= 4.019) and (detect_age_s2 <= 4.019))",
+ "units": "s",
+ "found_while_falsifying": "separation",
+ "method": "tpe",
+ "repeat": 1,
+ "eval_index": 92,
+ "opt_seed": 1001,
+ "simulator": "swarm.formal.sim_adapter",
+ "sim_seed": 0,
+ "params": {
+  "scenario_u": 4.612310363428809,
+  "kill_scout_u": 0.5740306986721541,
+  "t_fail_frac": 0.11400624741163688,
+  "silent_drift_u": 0.9418463765784403,
+  "blackout_start_frac": 0.12158153406364665,
+  "blackout_len": 29.51741285199073,
+  "pkt_loss": 0.14064122260327974,
+  "delay_s": 0.7594561701065502
+ },
+ "monitor_params": {
+  "d_min_m": 2.0,
+  "t_max_s": 240.0,
+  "fault_level": "high",
+  "detect_bound_s": 4.01945617010655
+ },
+ "all_robustness": {
+  "separation": 7.088100000000001,
+  "nfz": 12.2476,
+  "coverage_tmax": -0.1461,
+  "coverage_fault": 0.050000000000000044,
+  "reassign": 10.0,
+  "reassign_event": 0.5,
+  "detection": -30.981,
+  "comms_recovery": 1.6423,
+  "no_false_failure": 0.5
+ },
+ "git_head": "b2a75eaeb15d6c2f208f26096a09c80373cdeeef",
+ "simulator_settings": {
+  "controller": "swarm.coordination.sim_adapter:make_controller",
+  "map_size": "small",
+  "t_max_s": 240.0,
+  "entry": "swarm.sim.engine:run_scenario",
+  "frames": false,
+  "perception": null,
+  "tuning_seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "code_sha256": {
+   "sim": "ae2b7e693e9aafae",
+   "coordination": "81aa4b27f65a9db4",
+   "perception": "bcbbceb1ac265ec4",
+   "interfaces.py": "fad586a6711f31ea",
+   "formal/sim_adapter.py": "503ae340ec5a26d4",
+   "experiments/config.toml": "81f98002d7f2fe7b",
+   "all": "1ab177450ab01935"
+  }
+ },
+ "replay": ".venv/bin/python -m swarm.formal.replay runs/falsify_real_postfix/separation/tpe_r1/cex/detection_i0092.json",
+ "trace": "runs/falsify_real_postfix/separation/tpe_r1/cex/detection_i0092.trace.csv",
+ "resim_robustness": -30.981,
+ "resim_identical": true,
+ "saved_as": [
+  "best"
+ ]
+}
