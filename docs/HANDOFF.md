@@ -4,6 +4,23 @@ Written 2026-10-31 by the coordinating agent of the cloud session, at the end of
 This file is self-contained: a new Claude session (or a teammate) should be able to continue from it
 plus the files it points to.
 
+## 0. Update 2026-12-06 (read first)
+
+- Nothing was built between Oct 31 and Dec 6. The team has **not presented yet**; its slot is before
+  Dec 10 (exact date to be confirmed). The report is due Dec 10.
+- All decisions in section 4 are **decided** (every recommendation accepted, confirmed by Hirak
+  Desai); see `docs/PLAN.md` section 9.
+- Scope: the full plan, aiming to finish by Dec 7, built in a **local Claude Code session on the
+  Mac**. The cloud session can't reach the Mac, and only the Mac can train the detector. The build
+  order is in `docs/BUILD_PLAN.md` and supersedes the week table in section 5.2.
+- Available people: Hirak Desai (lead), Abhinav Vadhera.
+
+First message to Claude in the local session:
+
+> Read CLAUDE.md, docs/BUILD_PLAN.md, docs/HANDOFF.md, docs/TARGETS.md and docs/PLAN.md. You are the
+> coordinating agent. All team decisions are made. Start at step 0 of docs/BUILD_PLAN.md: set up the
+> environment and start detector training first, then run the build agents in parallel.
+
 ## 1. Start here
 
 ```bash
@@ -32,7 +49,7 @@ Jyotirmoy Deshmukh.
 
 | Date | Event |
 |---|---|
-| Dec 1, 2026 | Project presentations (course schedule). Demo, deck and video must be ready. |
+| Dec 1, 2026 | Project presentations (course schedule). This team has not presented yet; slot before Dec 10, date TBC (see section 0). |
 | Dec 10, 2026 | Hard deadline, final report (aim to submit Dec 9). |
 
 The course report template (from the course's public Google Doc): Intro, Background/Related Work,
@@ -60,9 +77,9 @@ limit comes from the team's handoff brief; no public source for it was found.
 
 Nothing in `swarm/` has been built yet. No dataset or model weight is in the repo.
 
-## 4. Team decisions still pending
+## 4. Team decisions (decided 2026-12-06: all recommendations accepted)
 
-From `docs/PLAN.md` section 9. Each has a recommendation; confirm or change before Phase 2.
+From `docs/PLAN.md` section 9, which records the outcomes.
 
 | # | Decision | Recommendation |
 |---|---|---|

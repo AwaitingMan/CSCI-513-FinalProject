@@ -1,6 +1,6 @@
 # Project state (for resuming in another session)
 
-Last updated: 2026-10-31 (research done, plan written), by the coordinating agent in the cloud session.
+Last updated: 2026-12-06 (team decisions made, build plan agreed; no code yet), by the coordinating agent in the cloud session.
 
 ## How to resume on a local machine
 
@@ -23,8 +23,8 @@ Then follow `docs/HANDOFF.md` (complete handoff, written at the end of the resea
 
 ## Key dates
 
-- Dec 1, 2026: project presentations (course schedule, Fall 2026). Demo, deck and video must be ready.
-- Dec 10, 2026: hard deadline for the final report.
+- Team presentation: before Dec 10, 2026 (exact date to be confirmed; the team did not present on Dec 1).
+- Dec 10, 2026: hard deadline for the final report. Team aim: finish everything by Dec 7.
 
 ## Phase 1: research (done; plan in docs/PLAN.md)
 
@@ -40,14 +40,18 @@ Then follow `docs/HANDOFF.md` (complete handoff, written at the end of the resea
 
 Prototype code, result files and key plots from the research agents are in `spikes/` (see `spikes/README.md`).
 
+## Phase 2: build (not started as of 2026-12-06)
+
+All team decisions are made (`docs/PLAN.md` section 9). The build runs in a local Claude Code session
+on the Mac, in `~/Developer/USC/drone-project`, following `docs/BUILD_PLAN.md`.
+
 ## Next steps
 
-1. Get the team's answers to the decisions in `docs/HANDOFF.md` section 4.
-2. Set up the local environment (`docs/HANDOFF.md` section 5.1) and start Phase 2 with the agent briefs in section 6.
+1. Clone into `~/Developer/USC` on the Mac and start Claude Code there (`docs/HANDOFF.md` section 0).
+2. Step 0-1 of `docs/BUILD_PLAN.md`: set up the environment, download HERIDAL, start YOLO11n training.
+3. Steps 2-11 with the build agents (`docs/HANDOFF.md` section 6).
 
 ## Open questions for the team
 
-- Fleet: the pitch says 3 scouts + 1 coordinator; a teammate described "1 head + 2 sub-drones". Which one?
-- Which network domains to allow if datasets live on blocked hosts (e.g. huggingface.co, zenodo.org, Google Drive).
-- Where heavy compute runs: the cloud container (4 CPU, no GPU) or the local MacBook Pro (M4 Pro, 48 GB).
+- Exact presentation date.
 - Source of the 15-page report limit (not found on the public course site).

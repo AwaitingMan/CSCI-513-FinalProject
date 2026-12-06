@@ -1,9 +1,13 @@
 # Project instructions for Claude
 
 CSCI 513 (USC, Autonomous Cyber-Physical Systems) final project: heterogeneous UAV swarm for
-simulated search and rescue. Presentations Dec 1, 2026; report hard deadline Dec 10, 2026.
+simulated search and rescue. Team presentation before Dec 10, 2026 (exact date to be confirmed;
+not Dec 1 as first scheduled); report hard deadline Dec 10, 2026, team aim: finish everything by Dec 7.
+As of Dec 6 the build runs in a local Claude Code session on the Mac; see `docs/HANDOFF.md` section 0
+and the build order in `docs/BUILD_PLAN.md`.
 
-Start every session by reading, in order: `docs/HANDOFF.md`, `docs/TARGETS.md`, `docs/PLAN.md`.
+Start every session by reading, in order: `docs/BUILD_PLAN.md`, `docs/HANDOFF.md`, `docs/TARGETS.md`,
+`docs/PLAN.md`.
 Research behind every decision is in `docs/research/01` to `07`. Prototype code from the research
 phase is in `spikes/` (reference only, not production code).
 

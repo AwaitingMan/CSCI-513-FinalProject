@@ -10,10 +10,11 @@ Status labels: **Decided** (backed by research evidence, no team input needed), 
 
 | Date | What | Source |
 |---|---|---|
-| Dec 1, 2026 | Project presentations (demo, deck, video must be ready) | Course schedule, Fall 2026 (`07-related-work.md` §2) |
+| Dec 1, 2026 | Project presentations per course schedule; this team has not presented yet, its slot is before Dec 10 (exact date to be confirmed) | Course schedule, Fall 2026 (`07-related-work.md` §2); team, 2026-12-06 |
 | Dec 10, 2026 | Hard deadline: final report | Course schedule and Piazza |
 
-Internal schedule:
+Internal schedule (original, superseded on 2026-12-06 by section 1.1 and `docs/BUILD_PLAN.md`;
+nothing was built in November):
 
 | Week | Goal | Exit check |
 |---|---|---|
@@ -22,6 +23,13 @@ Internal schedule:
 | Nov 17 to Nov 23 | Fault injection, T_max fixed on tuning seeds, evaluation matrix | Results CSV + plots from held-out seeds (M5) |
 | Nov 24 to Nov 30 | Deck, video, presentation dry run | Video passes T-DEL-5 checks; deck screenshots reviewed |
 | Dec 1 to Dec 9 | Report, reference link check, final `make check` | Submit Dec 9, one day early |
+
+### 1.1 Revised plan (confirmed by Hirak Desai, 2026-12-06)
+
+Nothing was built in November. The team chose the full plan, aiming to finish everything by Dec 7,
+built in a local Claude Code session on the Mac. The step-by-step build order, tools and environment
+are in `docs/BUILD_PLAN.md`. Targets in `TARGETS.md` are unchanged. The presentation slot is before
+Dec 10 (exact date to be confirmed).
 
 ## 2. Simulator (Decided)
 
@@ -216,7 +224,25 @@ trace exists; UI and Video in the last two weeks.
   numbers.
 - Each verified step is committed with an `AI_LOG.md` entry.
 
-## 9. Decisions needed from the team
+## 9. Team decisions
+
+Decided 2026-12-06 (confirmed by Hirak Desai). Every recommendation below was accepted. Scenario
+config defaults must use decisions 1 to 6.
+
+| # | Decision | Outcome |
+|---|---|---|
+| 1 | Fleet size | **3 scouts + 1 coordinator** |
+| 2 | Killed scout | **Lands and leaves the airspace**; silent drifting scout kept as a falsification scenario |
+| 3 | Geotag noise | **Consumer GNSS** (2.12 m/axis, time-correlated) + 1 deg roll/pitch, 2 deg yaw, 0.5 m baro |
+| 4 | T-PER-3 measured on | **Single-observation tags**; fused error also reported |
+| 5 | Victim match radius (T-COORD-1) | **5 m** |
+| 6 | Falsification sensor model | **Yes**, measured detector sensor model, documented; all perception numbers from the real detector |
+| 7 | Where to train | **The Mac (MPS)**; YOLO11n given the time left |
+| 8 | Licence | **Accept Ultralytics AGPL-3.0; repo licensed AGPL-3.0** |
+| 9 | zenodo.org in the cloud environment | Moot: the build moved to the Mac, where nothing is blocked |
+| 10 | Formal tool | **RTAMT + PSY-TaLiRo** |
+
+Original recommendations as written on 2026-10-31:
 
 | # | Decision | Recommendation |
 |---|---|---|
