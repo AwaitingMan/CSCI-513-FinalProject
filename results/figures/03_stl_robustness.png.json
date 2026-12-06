@@ -1,0 +1,21 @@
+{
+ "figure": "results/figures/03_stl_robustness.png",
+ "source_csv": "results/figures/csv/03_stl_robustness.csv",
+ "csv_sha256": "21936c23710956af5dc537ad270f583d7362f5a9aef7b26d6ceb64afbc0d8f65",
+ "generator": "swarm.figures.traces",
+ "created_utc": "2026-12-06T05:11:35+00:00",
+ "inputs": [
+  {
+   "path": "runs/verify_coord_high/trace.csv",
+   "sha256": "0bdcdb8fce52aa1015e18616fa5a590235e5abcfd9e42f9989e9d0460ebdef80"
+  },
+  {
+   "path": "runs/verify_coord_high/robustness_signals.csv",
+   "sha256": "e3db3840abc88640bbeb27ea2a31e456155afd802ca0315ca8ed5c34bab626ab"
+  },
+  {
+   "path": "runs/verify_coord_high/meta.json",
+   "sha256": "b9a71432f73cdfe33d7a2a21895775ff866140ff477e3e00e006617a8d6189b0"
+  }
+ ]
+}

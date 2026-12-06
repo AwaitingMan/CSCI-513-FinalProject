@@ -1,0 +1,68 @@
+# Evaluation configuration. One file, frozen before the first held-out run (so nothing is tuned after seeing
+# held-out results). Size of the matrix is our choice; there is no required minimum (docs/TARGETS.md v2).
+# Failure levels and d_min below are the adopted defaults (2026-12-05). Set `frozen = true` and the date before
+# held-out runs; the runner refuses them while frozen = false unless --allow-unfrozen is given.
+version = 1
+frozen = true
+frozen_on = "2026-12-06"
+pending = []
+
+[perception]
+# Chosen on TUNING seeds only, before any held-out run (2026-12-06):
+#   score_thr: best-F1 confidence on HERIDAL val (runs/val_eval/threshold_choice.json), fixed before the test eval.
+#   det_mode, sprite_mode: highest frame F1 on tuning seeds (swarm/experiments/fitted/mode_choice.json).
+#   camera_hz: the rate the fitted models were measured at (runs/fit/tiled_camera/*/fit_run.json).
+# Fitted files: swarm/experiments/fitted/ (confidence_model.json, sensor_model.json, centre_pixel_error.json).
+# Coordination thresholds (confirm_min_conf 0.35, confirm_drain_s 240) are not re-tuned for the trained model.
+det_mode = "tiled"
+sprite_mode = "camera"
+model = "data/weights/heridal_y11n_640.onnx"
+model_sha256 = "e3ca0717da5411ee69a67c4b75e9693371e898671aa93cf76121009f0d39f955"
+score_thr = 0.4085
+camera_hz = 1.0
+
+[matrix]
+map_sizes = ["small", "medium", "large"]
+failure_levels = ["none", "low", "high"]
+
+[seeds]
+# Tuning seeds: T_max calibration, falsification, any parameter tuning. Held-out seeds: reported numbers only.
+# The two lists must never overlap (asserted by swarm.experiments.config.load and by a test).
+tuning = [0, 1, 2, 3, 4]
+held_out = [1001, 1002, 1003, 1004, 1005]
+
+# Failure-level presets (adopted defaults). Must equal swarm.interfaces.FaultConfig.preset() (asserted at load).
+# Fault times and the killed scout are drawn per seed by swarm.sim.faults (uniform in [0.2, 0.6] x T_max).
+[failure_levels.none]
+loss = 0.0
+blackout_len_s = 0.0
+kill = false
+
+[failure_levels.low]
+loss = 0.10
+blackout_len_s = 10.0
+kill = false
+
+[failure_levels.high]
+loss = 0.30
+blackout_len_s = 30.0
+kill = true
+
+[scenario]
+# ScenarioConfig values shared by every matrix run. d_min_m: 2.0 m (adopted default).
+d_min_m = 2.0
+frames = true          # evaluation runs use camera frames + the real detector
+
+[calibration]
+# T_max per map size = factor x the slowest tuning run's time to 95 % coverage (no faults), rounded up.
+# Source: docs/plan/BUILD_PLAN_EXPLAINER (T-COORD-2 row: "T_max = 1.1 x slowest tuning run").
+factor = 1.1
+round_up_to_s = 10.0
+coverage_goal = 0.95
+t_max_file = "swarm/experiments/t_max.json"
+
+[output]
+results_csv = "results/matrix.csv"
+runs_root = "runs/matrix"
+plots_dir = "results/plots"
+dashboard = "results/dashboard.html"

@@ -1,5 +1,10 @@
 # Handoff: continue this project in a local session
 
+> **2026-12-05:** the acceptance targets referenced below (T-SIM, T-PER, T-COORD, T-FAULT, T-FORM, T-EVAL,
+> T-DEL) were removed. `docs/TARGETS.md` v2 now holds only course requirements and the pitch scope; its change log
+> maps each old target. Agent briefs that build a dashboard, explainer video or Linux check are no longer needed.
+
+
 Written 2026-10-31 by the coordinating agent of the cloud session, at the end of the research phase.
 This file is self-contained: a new Claude session (or a teammate) should be able to continue from it
 plus the files it points to.

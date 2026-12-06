@@ -1,0 +1,494 @@
+{
+ "deck": "docs/slides/deck.pptx",
+ "numbers": [
+  {
+   "slide": 2,
+   "what": "still:search",
+   "value": "runs/demo/stills/01_search.png",
+   "source": "runs/demo/stills/01_search.png",
+   "shown": "image"
+  },
+  {
+   "slide": 3,
+   "what": "camera resolution",
+   "value": [
+    1280,
+    960
+   ],
+   "source": "swarm/interfaces.py",
+   "shown": "1280\u00d7960 px"
+  },
+  {
+   "slide": 3,
+   "what": "survey altitude m",
+   "value": 40.0,
+   "source": "swarm/interfaces.py",
+   "shown": "40 m"
+  },
+  {
+   "slide": 4,
+   "what": "victim match radius m",
+   "value": 5.0,
+   "source": "swarm/interfaces.py",
+   "shown": "5 m"
+  },
+  {
+   "slide": 4,
+   "what": "coverage goal",
+   "value": 0.95,
+   "source": "swarm/formal/specs.py",
+   "shown": "95%"
+  },
+  {
+   "slide": 4,
+   "what": "d_min m",
+   "value": 2.0,
+   "source": "swarm/formal/specs.py / swarm/experiments/config.toml",
+   "shown": "2 m"
+  },
+  {
+   "slide": 4,
+   "what": "reassign bound s",
+   "value": 10.0,
+   "source": "swarm/formal/specs.py",
+   "shown": "10 s"
+  },
+  {
+   "slide": 4,
+   "what": "fault deadline factor",
+   "value": 1.5,
+   "source": "swarm/formal/specs.py",
+   "shown": "1.5"
+  },
+  {
+   "slide": 5,
+   "what": "GNSS sigma per axis m",
+   "value": 2.123322575165619,
+   "source": "swarm/interfaces.py",
+   "shown": "2.1 m"
+  },
+  {
+   "slide": 5,
+   "what": "single-sighting geotag error median m (MC, simulation)",
+   "value": 2.746187349564701,
+   "source": "swarm/perception/results/geotag_mc.json",
+   "shown": "2.7 m"
+  },
+  {
+   "slide": 5,
+   "what": "person length px (derived: 1.7 m / GSD)",
+   "value": 44.9,
+   "source": "swarm/interfaces.py (CameraSpec)",
+   "shown": "about 45 px"
+  },
+  {
+   "slide": 5,
+   "what": "high-level packet loss",
+   "value": 0.3,
+   "source": "swarm/experiments/config.toml",
+   "shown": "30%"
+  },
+  {
+   "slide": 5,
+   "what": "high-level blackout s",
+   "value": 30.0,
+   "source": "swarm/experiments/config.toml",
+   "shown": "30 s"
+  },
+  {
+   "slide": 7,
+   "what": "chi-square 2 dof 99% gate",
+   "value": 9.210340371976184,
+   "source": "swarm/perception/geotag.py",
+   "shown": "9.21"
+  },
+  {
+   "slide": 7,
+   "what": "figure:geotag",
+   "value": "results/figures/05a_geotag_mc.png",
+   "source": "results/figures/05a_geotag_mc.png",
+   "shown": "image"
+  },
+  {
+   "slide": 7,
+   "what": "MC fraction inside 95% ellipse",
+   "value": 0.9508,
+   "source": "swarm/perception/results/geotag_mc.json",
+   "shown": "95.1%"
+  },
+  {
+   "slide": 7,
+   "what": "MC trials",
+   "value": 20000,
+   "source": "swarm/perception/results/geotag_mc.json",
+   "shown": "20,000"
+  },
+  {
+   "slide": 8,
+   "what": "telemetry/heartbeat Hz",
+   "value": 5.0,
+   "source": "swarm/interfaces.py",
+   "shown": "5 Hz"
+  },
+  {
+   "slide": 8,
+   "what": "heartbeat timeout s",
+   "value": 3.0,
+   "source": "swarm/interfaces.py",
+   "shown": "3 s"
+  },
+  {
+   "slide": 8,
+   "what": "lane spacing m (2 x cover_r_m)",
+   "value": 30.0,
+   "source": "swarm/coordination/params.py",
+   "shown": "30 m"
+  },
+  {
+   "slide": 8,
+   "what": "still:resplit",
+   "value": "runs/demo/stills/03_area_resplit.png",
+   "source": "runs/demo/stills/03_area_resplit.png",
+   "shown": "image"
+  },
+  {
+   "slide": 9,
+   "what": "spec formulas (display form of build_specs output)",
+   "value": {
+    "separation": "always((sep_s0s1 >= 2.0) and (sep_s0s2 >= 2.0) and (sep_s0c >= 2.0) and (sep_s1s2 >= 2.0) and (sep_s1c >= 2.0) and (sep_s2c >= 2.0))",
+    "nfz": "always((nfz_sd_s0 >= 0.0) and (nfz_sd_s1 >= 0.0) and (nfz_sd_s2 >= 0.0) and (nfz_sd_c >= 0.0))",
+    "coverage_tmax": "eventually[0:100.0](cov >= 0.95)",
+    "reassign": "always(orphan_age <= 10.0)"
+   },
+   "source": "swarm/formal/specs.py",
+   "shown": "formulas"
+  },
+  {
+   "slide": 13,
+   "what": "falsification budget",
+   "value": "200",
+   "source": "results/falsification.csv",
+   "shown": "200"
+  },
+  {
+   "slide": 13,
+   "what": "campaigns per method",
+   "value": "3",
+   "source": "results/falsification.csv",
+   "shown": "3"
+  },
+  {
+   "slide": 13,
+   "what": "separation tpe falsified (final code)",
+   "value": [
+    "0",
+    "3"
+   ],
+   "source": "results/falsification.csv",
+   "shown": "0/3"
+  },
+  {
+   "slide": 13,
+   "what": "separation random falsified (final code)",
+   "value": [
+    "0",
+    "3"
+   ],
+   "source": "results/falsification.csv",
+   "shown": "0/3"
+  },
+  {
+   "slide": 13,
+   "what": "nfz tpe falsified (final code)",
+   "value": [
+    "3",
+    "3"
+   ],
+   "source": "results/falsification.csv",
+   "shown": "3/3"
+  },
+  {
+   "slide": 13,
+   "what": "nfz random falsified (final code)",
+   "value": [
+    "3",
+    "3"
+   ],
+   "source": "results/falsification.csv",
+   "shown": "3/3"
+  },
+  {
+   "slide": 13,
+   "what": "nfz tpe falsified, drift off",
+   "value": [
+    "0",
+    "3"
+   ],
+   "source": "results/falsification_nodrift.csv",
+   "shown": "0/3"
+  },
+  {
+   "slide": 13,
+   "what": "nfz random falsified, drift off",
+   "value": [
+    "0",
+    "3"
+   ],
+   "source": "results/falsification_nodrift.csv",
+   "shown": "0/3"
+  },
+  {
+   "slide": 13,
+   "what": "coverage_fault tpe falsified (final code)",
+   "value": [
+    "0",
+    "3"
+   ],
+   "source": "results/falsification.csv",
+   "shown": "0/3"
+  },
+  {
+   "slide": 13,
+   "what": "coverage_fault random falsified (final code)",
+   "value": [
+    "0",
+    "3"
+   ],
+   "source": "results/falsification.csv",
+   "shown": "0/3"
+  },
+  {
+   "slide": 13,
+   "what": "reassign tpe falsified (final code)",
+   "value": [
+    "0",
+    "3"
+   ],
+   "source": "results/falsification.csv",
+   "shown": "0/3"
+  },
+  {
+   "slide": 13,
+   "what": "reassign random falsified (final code)",
+   "value": [
+    "0",
+    "3"
+   ],
+   "source": "results/falsification.csv",
+   "shown": "0/3"
+  },
+  {
+   "slide": 13,
+   "what": "detection tpe falsified (final code)",
+   "value": [
+    "2",
+    "3"
+   ],
+   "source": "results/falsification.csv",
+   "shown": "2/3"
+  },
+  {
+   "slide": 13,
+   "what": "detection random falsified (final code)",
+   "value": [
+    "3",
+    "3"
+   ],
+   "source": "results/falsification.csv",
+   "shown": "3/3"
+  },
+  {
+   "slide": 13,
+   "what": "comms_recovery tpe falsified (final code)",
+   "value": [
+    "0",
+    "3"
+   ],
+   "source": "results/falsification.csv",
+   "shown": "0/3"
+  },
+  {
+   "slide": 13,
+   "what": "comms_recovery random falsified (final code)",
+   "value": [
+    "0",
+    "3"
+   ],
+   "source": "results/falsification.csv",
+   "shown": "0/3"
+  },
+  {
+   "slide": 13,
+   "what": "no_false_failure tpe falsified (final code)",
+   "value": [
+    "0",
+    "3"
+   ],
+   "source": "results/falsification.csv",
+   "shown": "0/3"
+  },
+  {
+   "slide": 13,
+   "what": "no_false_failure random falsified (final code)",
+   "value": [
+    "0",
+    "3"
+   ],
+   "source": "results/falsification.csv",
+   "shown": "0/3"
+  },
+  {
+   "slide": 14,
+   "what": "sep tpe falsified before",
+   "value": [
+    "1",
+    "3"
+   ],
+   "source": "results/falsification_prefix/falsification.csv",
+   "shown": "1/3"
+  },
+  {
+   "slide": 14,
+   "what": "sep tpe falsified after",
+   "value": [
+    "0",
+    "3"
+   ],
+   "source": "results/falsification.csv",
+   "shown": "0/3"
+  },
+  {
+   "slide": 14,
+   "what": "sep min best rho before",
+   "value": -1.3166,
+   "source": "results/falsification_prefix/falsification.csv",
+   "shown": "\u22121.32 m"
+  },
+  {
+   "slide": 14,
+   "what": "sep min best rho after",
+   "value": 0.9283000000000001,
+   "source": "results/falsification.csv",
+   "shown": "+0.93 m"
+  },
+  {
+   "slide": 14,
+   "what": "sep violating evals before",
+   "value": 10,
+   "source": "results/falsification_before_after.md",
+   "shown": "10"
+  },
+  {
+   "slide": 14,
+   "what": "sep violating evals after",
+   "value": 0,
+   "source": "results/falsification_before_after.md",
+   "shown": "0"
+  },
+  {
+   "slide": 14,
+   "what": "no_false_failure random falsified before",
+   "value": [
+    "1",
+    "3"
+   ],
+   "source": "results/falsification_prefix/falsification.csv",
+   "shown": "1/3"
+  },
+  {
+   "slide": 14,
+   "what": "no_false_failure random falsified after",
+   "value": [
+    "0",
+    "3"
+   ],
+   "source": "results/falsification.csv",
+   "shown": "0/3"
+  },
+  {
+   "slide": 14,
+   "what": "nff violating evals before",
+   "value": 7,
+   "source": "results/falsification_before_after.md",
+   "shown": "7"
+  },
+  {
+   "slide": 14,
+   "what": "nff violating evals after",
+   "value": 0,
+   "source": "results/falsification_before_after.md",
+   "shown": "0"
+  },
+  {
+   "slide": 14,
+   "what": "evaluations per campaign set",
+   "value": 8400,
+   "source": "results/falsification_before_after.md",
+   "shown": "8,400"
+  },
+  {
+   "slide": 14,
+   "what": "closest approach before fix m (d_min + min best rho)",
+   "value": 0.68,
+   "source": "results/falsification_prefix/falsification.csv",
+   "shown": "0.68 m"
+  },
+  {
+   "slide": 14,
+   "what": "r_safe m (d_min + margin)",
+   "value": 5.0,
+   "source": "swarm/coordination/params.py",
+   "shown": "5 m"
+  },
+  {
+   "slide": 14,
+   "what": "figure:prefix separation replay",
+   "value": "docs/slides/figures/replay_separation_prefix.png",
+   "source": "docs/slides/figures/replay_separation_prefix.png",
+   "shown": "image"
+  },
+  {
+   "slide": 14,
+   "what": "replay min distance failed-to-working scout m",
+   "value": 0.6834,
+   "source": "docs/slides/figures/replay_separation_prefix.json",
+   "shown": "0.68 m"
+  },
+  {
+   "slide": 14,
+   "what": "replay min time after failure s",
+   "value": 7.3,
+   "source": "docs/slides/figures/replay_separation_prefix.json",
+   "shown": "7.3 s"
+  },
+  {
+   "slide": 15,
+   "what": "victim-view recall, first integration run (stock COCO model)",
+   "value": 0.0502,
+   "source": "runs/integration/small_s0_high_a/score.json",
+   "shown": "5%"
+  }
+ ],
+ "pending": [
+  {
+   "slide": 1,
+   "what": "team member names (not confirmed in the repo)"
+  },
+  {
+   "slide": 11,
+   "what": "AP50, precision and recall on the held-out HERIDAL test photos (runs/test_eval/metrics.json, runs/val_eval/metrics.json)"
+  },
+  {
+   "slide": 11,
+   "what": "detector PR curve or examples (from make figures)"
+  },
+  {
+   "slide": 12,
+   "what": "recall, precision, geotag error, coverage and STL pass counts per failure level (results/matrix.csv, from make eval)"
+  },
+  {
+   "slide": 12,
+   "what": "coverage-over-time figure (from make figures)"
+  }
+ ]
+}

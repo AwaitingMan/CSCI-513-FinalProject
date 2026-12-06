@@ -1,0 +1,73 @@
+{
+ "kind": "counterexample",
+ "spec": "detection",
+ "robustness": -30.653000000000002,
+ "formula": "always((detect_age_s0 <= 3.447) and (detect_age_s1 <= 3.447) and (detect_age_s2 <= 3.447))",
+ "units": "s",
+ "found_while_falsifying": "nfz",
+ "method": "tpe",
+ "repeat": 0,
+ "eval_index": 175,
+ "opt_seed": 1000,
+ "simulator": "swarm.formal.sim_adapter",
+ "sim_seed": 0,
+ "params": {
+  "scenario_u": 1.7609539071264937,
+  "kill_scout_u": 2.787561751584249,
+  "t_fail_frac": 0.4636972200800644,
+  "silent_drift_u": 0.9224291683494559,
+  "blackout_start_frac": 0.4705656041013421,
+  "blackout_len": 29.320962133329463,
+  "pkt_loss": 0.02106180967950221,
+  "delay_s": 0.18725402558917853
+ },
+ "monitor_params": {
+  "d_min_m": 2.0,
+  "t_max_s": 240.0,
+  "fault_level": "high",
+  "detect_bound_s": 3.447254025589179
+ },
+ "all_robustness": {
+  "separation": 4.4398,
+  "nfz": 2.0916,
+  "coverage_tmax": -0.018799999999999928,
+  "coverage_fault": 0.050000000000000044,
+  "reassign": 10.0,
+  "reassign_event": 0.5,
+  "detection": -30.653000000000002,
+  "comms_recovery": 1.7743,
+  "no_false_failure": 0.5
+ },
+ "git_head": "b2a75eaeb15d6c2f208f26096a09c80373cdeeef",
+ "simulator_settings": {
+  "controller": "swarm.coordination.sim_adapter:make_controller",
+  "map_size": "small",
+  "t_max_s": 240.0,
+  "entry": "swarm.sim.engine:run_scenario",
+  "frames": false,
+  "perception": null,
+  "tuning_seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "code_sha256": {
+   "sim": "ae2b7e693e9aafae",
+   "coordination": "504d7478ff8e517a",
+   "perception": "bcbbceb1ac265ec4",
+   "interfaces.py": "fad586a6711f31ea",
+   "formal/sim_adapter.py": "503ae340ec5a26d4",
+   "experiments/config.toml": "81f98002d7f2fe7b",
+   "all": "56f260ebdad9abb3"
+  }
+ },
+ "replay": ".venv/bin/python -m swarm.formal.replay runs/falsify_real/nfz/tpe_r0/cex/detection_i0175.json",
+ "trace": "runs/falsify_real/nfz/tpe_r0/cex/detection_i0175.trace.csv",
+ "resim_robustness": -30.653000000000002,
+ "resim_identical": true,
+ "saved_as": [
+  "best"
+ ]
+}

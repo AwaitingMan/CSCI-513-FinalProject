@@ -1,0 +1,74 @@
+{
+ "kind": "counterexample",
+ "spec": "no_false_failure",
+ "robustness": -0.5,
+ "formula": "always(((1000.0 * declared_failed_s0 >= 500.0) -> (truly_failed_s0 >= 0.5)) and ((1000.0 * declared_failed_s1 >= 500.0) -> (truly_failed_s1 >= 0.5)) and ((1000.0 * declared_failed_s2 >= 500.0) -> (truly_failed_s2 >= 0.5)))",
+ "units": "boolean margin (+-0.5)",
+ "found_while_falsifying": "comms_recovery",
+ "method": "random",
+ "repeat": 2,
+ "eval_index": 160,
+ "opt_seed": 1002,
+ "simulator": "swarm.formal.sim_adapter",
+ "sim_seed": 0,
+ "params": {
+  "scenario_u": 4.180705228898287,
+  "kill_scout_u": 0.5644126050470686,
+  "t_fail_frac": 0.4849989297245354,
+  "silent_drift_u": 0.7409387780477391,
+  "blackout_start_frac": 0.9849829336748003,
+  "blackout_len": 2.576428048109044,
+  "pkt_loss": 0.19204095561581896,
+  "delay_s": 0.34929893949997315
+ },
+ "monitor_params": {
+  "d_min_m": 2.0,
+  "t_max_s": 240.0,
+  "fault_level": "high",
+  "detect_bound_s": 3.6092989394999733
+ },
+ "all_robustness": {
+  "separation": 4.6935,
+  "nfz": 12.2476,
+  "coverage_tmax": -0.030399999999999983,
+  "coverage_fault": 0.050000000000000044,
+  "reassign": 10.0,
+  "reassign_event": 0.5,
+  "detection": 0.3089999999999997,
+  "comms_recovery": 1.4444,
+  "no_false_failure": -0.5
+ },
+ "git_head": "b2a75eaeb15d6c2f208f26096a09c80373cdeeef",
+ "simulator_settings": {
+  "controller": "swarm.coordination.sim_adapter:make_controller",
+  "map_size": "small",
+  "t_max_s": 240.0,
+  "entry": "swarm.sim.engine:run_scenario",
+  "frames": false,
+  "perception": null,
+  "tuning_seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "code_sha256": {
+   "sim": "ae2b7e693e9aafae",
+   "coordination": "504d7478ff8e517a",
+   "perception": "bcbbceb1ac265ec4",
+   "interfaces.py": "fad586a6711f31ea",
+   "formal/sim_adapter.py": "503ae340ec5a26d4",
+   "experiments/config.toml": "81f98002d7f2fe7b",
+   "all": "56f260ebdad9abb3"
+  }
+ },
+ "replay": ".venv/bin/python -m swarm.formal.replay runs/falsify_real/comms_recovery/random_r2/cex/no_false_failure_i0160.json",
+ "trace": "runs/falsify_real/comms_recovery/random_r2/cex/no_false_failure_i0160.trace.csv",
+ "resim_robustness": -0.5,
+ "resim_identical": true,
+ "saved_as": [
+  "best",
+  "first"
+ ]
+}

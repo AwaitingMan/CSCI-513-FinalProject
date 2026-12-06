@@ -1,0 +1,25 @@
+{
+ "figure": "results/figures/05b_geotag_measured.png",
+ "source_csv": "results/figures/csv/05b_geotag_measured.csv",
+ "csv_sha256": "65928857f9b4ad5ccd7a75516fd42f4b440025b43079a0f0194cbc1d346ca281",
+ "generator": "swarm.figures.geotag",
+ "created_utc": "2026-12-06T05:11:47+00:00",
+ "inputs": [
+  {
+   "path": "swarm/perception/results/geotag_mc.json",
+   "sha256": "5f5c0a3aea384bc85e62c3ffcd79c198cefcc2e4fadbe152fd803e348be22bfc"
+  },
+  {
+   "path": "runs/verify/integ_a/tags.jsonl",
+   "sha256": "995ce8bb33924a073e0edaec1033d6ffe52d5c387f675b6b05ec67b59f1137ad"
+  },
+  {
+   "path": "runs/verify/integ_a/truth/ground_truth.json",
+   "sha256": "e61fbbdab0e68ce7e529ecaab98ef3a95307d9c9ca9e9352a4a4d1fe47529d4a"
+  },
+  {
+   "path": "runs/verify/integ_a/score.json",
+   "sha256": "e19b60f59c2e7ed2d2d3ba19e15f36b14491ee4ff342f3c75b1f44b27e4272b1"
+  }
+ ]
+}

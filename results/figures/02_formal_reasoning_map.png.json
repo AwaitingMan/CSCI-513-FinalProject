@@ -1,0 +1,19 @@
+{
+ "figure": "results/figures/02_formal_reasoning_map.png",
+ "static": true,
+ "generator": "swarm.figures.diagrams",
+ "facts_from": [
+  "swarm/formal/specs.py",
+  "swarm/formal/monitor.py",
+  "swarm/formal/falsify.py",
+  "swarm/formal/sim_adapter.py (BOUNDS)",
+  "swarm/coordination/cbf.py",
+  "swarm/coordination/params.py",
+  "swarm/coordination/tagstore.py",
+  "swarm/coordination/allocator.py",
+  "swarm/coordination/README.md",
+  "swarm/perception/geotag.py",
+  "swarm/perception/results/geotag_mc.json"
+ ],
+ "created_utc": "2026-12-06T05:11:34+00:00"
+}

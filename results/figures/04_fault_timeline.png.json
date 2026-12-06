@@ -1,0 +1,21 @@
+{
+ "figure": "results/figures/04_fault_timeline.png",
+ "source_csv": "results/figures/csv/04_fault_timeline.csv",
+ "csv_sha256": "5d25b3c74f0adf9592a184f528402b8aebeeeb50dc867203dec47e0828541f43",
+ "generator": "swarm.figures.traces",
+ "created_utc": "2026-12-06T05:11:35+00:00",
+ "inputs": [
+  {
+   "path": "runs/verify_coord_high/trace.csv",
+   "sha256": "0bdcdb8fce52aa1015e18616fa5a590235e5abcfd9e42f9989e9d0460ebdef80"
+  },
+  {
+   "path": "runs/verify_coord_high/events.jsonl",
+   "sha256": "62823ab31ee01a02e186f69955523bded31eaf593410ec8f799b0daaa72ef327"
+  },
+  {
+   "path": "runs/verify_coord_high/meta.json",
+   "sha256": "b9a71432f73cdfe33d7a2a21895775ff866140ff477e3e00e006617a8d6189b0"
+  }
+ ]
+}

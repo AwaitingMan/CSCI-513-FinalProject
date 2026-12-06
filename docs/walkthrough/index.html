@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swarm build walkthrough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a briefing a teammate scans in two minutes
+   IDEA a mission board: one route of stations, each stamped with the open-source tool that runs it
+   PICTURE the route itself, large, plus the live camera feed sweeping the real disaster photo
+   COLOUR deep green ground up top, white below, lime highlight, coral for "we write this" and risks
+   TYPE Inter Tight 700 titles, Inter text
+   LAYOUT laptop: title then full-width route; camera demo beside the video note; phone: everything stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1714);--ink:light-dark(#14211d,#e8efe9);--mute:light-dark(#53645e,#9fb2aa);--rule:light-dark(#dbe3df,#24352f);--panel:light-dark(#f2f6f3,#13211c);--green:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--teal:light-dark(#00695a,#5fd3bd)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px);font-weight:700;text-wrap:balance;max-width:18ch}
+h2{font-size:clamp(24px,3vw,32px);font-weight:700;margin-bottom:16px;text-wrap:balance}
+h3{font-size:17px;font-weight:600}
+p{margin:0;max-width:62ch}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.top{background:var(--green);color:#fff}
+.lead{font-size:18px;color:var(--lime);margin-top:12px}
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:36px}
+.st{position:relative;padding:22px 14px 0 0;border-top:6px solid var(--lime)}
+.st::before{content:"";position:absolute;top:-13px;left:0;width:20px;height:20px;border-radius:50%;background:var(--green);border:5px solid var(--lime)}
+.st.ours{border-top-color:var(--coral)}
+.st.ours::before{border-color:var(--coral)}
+.st h3{color:#fff}
+.st .job{font-size:14px;color:#cfe3dc;margin-top:4px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tools span{font-size:13px;font-weight:500;background:var(--lime);color:var(--green);padding:3px 8px;border-radius:6px;white-space:nowrap}
+.st.ours .tools span{background:var(--coral);color:#2a0b05}
+.check{margin-top:30px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;border-top:1px solid #2d6a5e;padding-top:16px}
+.check p{color:#cfe3dc;font-size:15px}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:#cfe3dc}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.opt{border:1px solid var(--rule);border-radius:10px;padding:16px;background:var(--bg)}
+.opt.win{border:2px solid var(--teal)}
+.chip{display:inline-block;font-size:12px;font-weight:500;padding:2px 8px;border-radius:5px;margin-bottom:10px}
+.yes{background:color-mix(in srgb,var(--teal) 16%,transparent);color:var(--teal)}
+.no{background:color-mix(in srgb,var(--coral) 16%,transparent);color:light-dark(#b23a26,#ff8f7d)}
+.opt ul{margin:10px 0 0;padding:0;list-style:none;font-size:14px}
+.opt li{padding:4px 0 4px 20px;position:relative;color:var(--mute)}
+.opt li::before{position:absolute;left:0;font-weight:500}
+.opt li.p::before{content:"+";color:var(--teal)}
+.opt li.m::before{content:"−";color:var(--coral)}
+.vid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:28px;align-items:center}
+.cams{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px}
+.map,.cam{position:relative;border-radius:10px;overflow:hidden;background:#0a2d27}
+.map{aspect-ratio:2/3}
+.cam{aspect-ratio:4/3}
+.map canvas,.cam canvas{position:absolute;inset:0;width:100%;height:100%}
+.tag{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:2px 8px;border-radius:6px}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.strip canvas{width:100%;aspect-ratio:4/3;border-radius:5px;background:#0a2d27;display:block}
+.camcol{display:flex;flex-direction:column}
+.big{font:700 clamp(40px,6vw,64px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;color:var(--teal)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:18px}
+.facts div{font-size:13px;color:var(--mute);border-top:2px solid var(--rule);padding-top:8px}
+.facts b{display:block;font:700 20px "Inter Tight",sans-serif;color:var(--ink);white-space:nowrap}
+.dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 28px}
+.d{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.d span{color:var(--mute);font-size:14px}
+.d b{font-weight:500;display:block}
+.d em{font-style:normal;color:var(--mute);font-size:14px}
+.cuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cuts h3{padding-bottom:8px;border-bottom:3px solid var(--k)}
+.cuts ul{margin:6px 0 0;padding:0;list-style:none}
+.cuts li{padding:7px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.gantt{display:grid;gap:8px}
+.gr{display:grid;grid-template-columns:8em minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.gt{position:relative;height:30px;background:var(--panel);border-radius:6px}
+.gt i{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--teal);color:#fff;font-style:normal;font-size:12px;padding:0 8px;display:flex;align-items:center;white-space:nowrap;overflow:hidden}
+.gt i.hot{background:var(--coral);color:#2a0b05}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.seg button{font:500 14px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.seg button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media(max-width:900px){.route{grid-template-columns:minmax(0,1fr)}.st{border-top:0;border-left:6px solid var(--lime);padding:0 0 18px 20px}.st.ours{border-left-color:var(--coral)}.st::before{top:0;left:-13px}.vid{grid-template-columns:minmax(0,1fr)}.cuts{grid-template-columns:minmax(0,1fr)}.check{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.gr{grid-template-columns:6em minmax(0,1fr)}.d{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+</head>
+<body>
+
+<section class="band top">
+<div class="wrap">
+<h1>Search-and-rescue swarm, built from open source</h1>
+<p class="lead">3 scout drones film a disaster zone. A detector finds people in the video. A coordinator drone runs the search.</p>
+<div class="route">
+<div class="st"><h3>3D world</h3><div class="job">Drones, cameras, physics, wind</div><div class="tools"><span>Webots</span><span>DJI Mavic 2 Pro model</span></div></div>
+<div class="st"><h3>Ground + victims</h3><div class="job">Real post-cyclone photo, real photos of people</div><div class="tools"><span>LINZ imagery</span><span>HERIDAL</span></div></div>
+<div class="st"><h3>Find people</h3><div class="job">Detector on every video frame, then map position</div><div class="tools"><span>YOLO11</span><span>ONNX Runtime</span><span>OpenCV</span></div></div>
+<div class="st ours"><h3>Coordinator</h3><div class="job">Merge tags, split area, reassign if a scout dies</div><div class="tools"><span>Our code</span><span>scipy</span></div></div>
+<div class="st"><h3>Prove it's safe</h3><div class="job">Score safety rules, then try to break them</div><div class="tools"><span>RTAMT</span><span>Optuna</span></div></div>
+</div>
+<div class="check">
+<div class="key"><span><i style="background:var(--lime)"></i>Existing open source</span><span><i style="background:var(--coral)"></i>We write it (the actual project)</span></div>
+<p>Dashboard: Plotly. Slides: reveal.js. Video: ffmpeg.</p>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Which simulator</h2>
+<div class="opts">
+<div class="opt win"><span class="chip yes">Pick</span><h3>Webots</h3>
+<ul><li class="p">Real 3D world, drone with camera and GPS ready</li><li class="p">Native on Apple Silicon, Python, Docker for Linux</li><li class="m">Speed with 3 HD cameras unknown</li></ul></div>
+<div class="opt"><span class="chip no">Too slow</span><h3>Gazebo + PX4</h3>
+<ul><li class="p">The industry drone stack</li><li class="m">About 1× real time with HD cameras (measured)</li><li class="m">Runs differ each time</li></ul></div>
+<div class="opt"><span class="chip no">Wrong fit</span><h3>gym-pybullet-drones</h3>
+<ul><li class="p">Pure Python, multi-drone</li><li class="m">Palm-sized Crazyflie drones</li><li class="m">Cameras crawl on Mac (0.2× with 5 drones)</li></ul></div>
+<div class="opt"><span class="chip no">Ruled out</span><h3>AirSim, Unreal, Isaac</h3>
+<ul><li class="p">Prettiest</li><li class="m">Not open source, or needs NVIDIA</li><li class="m">AirSim is archived</li></ul></div>
+</div>
+<p class="note">First job: a 30 minute Webots test on this Mac. 3 drones over the real photo, HD cameras on. Pass = fast enough for 45 runs in 3 h, and the same seed gives the same flight. If it fails, the research prototype is the fallback.</p>
+</div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+<div class="wrap vid">
+<div>
+<h2>Every scout streams video</h2>
+<div class="big" id="fpsbig">2 frames/s</div>
+<p style="margin-top:10px;color:var(--mute)">per scout, all into the detector. Each spot is seen about 9 times, so confidence builds up frame by frame.</p>
+<div class="seg" role="group" aria-label="Frames per second shown in the demo">
+<button type="button" data-fps="2" aria-pressed="true">2 frames/s</button>
+<button type="button" data-fps="10" aria-pressed="false">10 frames/s (demo video)</button>
+</div>
+<div class="facts">
+<div>Altitude<b>40 m</b></div>
+<div>Camera<b>1280 × 960</b></div>
+<div>Ground in view<b>48 × 36 m</b></div>
+<div>Person size<b>≈45 px</b></div>
+</div>
+</div>
+<div class="cams">
+<div class="map"><canvas id="map" aria-label="Scout camera footprint sweeping the real disaster photo"></canvas></div>
+<div class="camcol">
+<div class="cam"><canvas id="cam" width="640" height="480"></canvas><span class="tag">Scout camera</span></div>
+<div class="strip" id="strip" aria-label="Last frames sent to the detector"></div>
+<p class="note" style="margin-top:8px">Preview cut from the research run on the real LINZ photo (CC BY 4.0).</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Decisions</h2>
+<div class="dec" id="dec"></div>
+</div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+<div class="wrap">
+<h2>What we cut</h2>
+<div class="cuts">
+<div style="--k:var(--coral)"><h3>Cut</h3><ul id="c1"></ul></div>
+<div style="--k:#d9a400"><h3>Simplify</h3><ul id="c2"></ul></div>
+<div style="--k:var(--teal)"><h3>Keep</h3><ul id="c3"></ul></div>
+</div>
+<p class="note">Every locked target still met.</p>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Build order</h2>
+<div class="gantt" id="gantt"></div>
+<p class="note">Detector training (1.5 to 5 h, estimated) runs underneath everything. Aim: done Dec 7. Report due Dec 10.</p>
+</div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DEC=[
+["Fleet","3 scouts + 1 coordinator","2 scouts fail the dead-scout test about half the time"],
+["Dead scout","Lands","A silently drifting scout becomes a break-it test"],
+["Detector","YOLO11n, trained by us","Must score AP50 ≥ 0.50 on real test photos"],
+["Train on","The Mac GPU","1-epoch timing run first"],
+["GPS noise","Consumer grade","2.7 m error vs 3.0 m target"],
+["Victim found","Within 5 m","Fixed before any test"],
+["Search","Equal regions, lawnmower","100% coverage in 420/420 research runs"],
+["Heartbeat","5/s, dead after 3 s","0 false alarms at 30% packet loss"],
+["Collisions","Coordinator higher + CBF filter","Safe by design with fresh data"],
+["Safety rules","STL, 4 rules","Score per rule on every run"],
+["Break-it","200+ runs per rule","Optimiser vs random search"],
+["Licence","AGPL-3.0","Because YOLO is AGPL"]];
+document.getElementById('dec').innerHTML=DEC.map(r=>`<div class="d"><span>${esc(r[0])}</span><div><b>${esc(r[1])}</b><em>${esc(r[2])}</em></div></div>`).join('');
+const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
+document.getElementById('c1').innerHTML=li(["Our own simulator (now Webots)","Design agent","Blender replay","Slide PDF export"]);
+document.getElementById('c2').innerHTML=li(["9 agents to 4","3 Python setups to 1","Simpler tag merging","PSY-TaLiRo to plain Optuna","Teammate narrates the video"]);
+document.getElementById('c3').innerHTML=li(["Real detector, real photos","Lawnmower planner","CBF collision filter","5/s heartbeat"]);
+const G=[["Training",[[8,60,"Download HERIDAL, train YOLO11n","hot"]]],["Simulator",[[0,10,"Webots test"],[10,26,"World, 3 drones, cameras, radio"]]],["Coordinator",[[14,30,"Merge, cover, assign, heartbeat"]]],["Safety rules",[[22,22,"STL scoring"]]],["Test runs",[[48,26,"Real detector in, 45 runs, break-it"]]],["Deliver",[[74,26,"Dashboard, slides, video, report"]]]];
+document.getElementById('gantt').innerHTML=G.map(g=>`<div class="gr"><span>${g[0]}</span><div class="gt">${g[1].map(b=>`<i class="${b[3]||''}" style="left:${b[0]}%;width:${b[1]}%" title="${esc(b[2])}">${esc(b[2])}</i>`).join('')}</div></div>`).join('');
+
+const img=new Image();img.src='overview.jpg';
+const map=document.getElementById('map'),mc=map.getContext('2d'),cam=document.getElementById('cam'),cc=cam.getContext('2d'),strip=document.getElementById('strip');
+for(let i=0;i<4;i++){const c=document.createElement('canvas');c.width=160;c.height=120;strip.appendChild(c)}
+const cells=[...strip.children];
+const FW=60.6,FH=45.5,X0=262,X1=398,Y0=70,Y1=830;
+let fps=2,t=0,last=null,next=0,shots=[];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const P=[];{let up=false;for(let x=X0;x<=X1;x+=FW*.8){P.push([x,up?Y1:Y0],[x,up?Y0:Y1]);up=!up}}
+const seg=[];let L=0;for(let i=1;i<P.length;i++){const d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);seg.push(d);L+=d}
+function pos(s){s%=L;for(let i=0;i<seg.length;i++){if(s<=seg[i]){const f=s/seg[i];return[P[i][0]+(P[i+1][0]-P[i][0])*f,P[i][1]+(P[i+1][1]-P[i][1])*f]}s-=seg[i]}return P[0]}
+function size(){const r=map.getBoundingClientRect(),d=devicePixelRatio||1;map.width=Math.round(r.width*d);map.height=Math.round(r.height*d)}
+const ro=new ResizeObserver(()=>{size();draw()});ro.observe(map);
+const crop=(g,w,h,x,y)=>g.drawImage(img,x-FW/2,y-FH/2,FW,FH,0,0,w,h);
+function draw(){if(!img.naturalWidth)return;const W=map.width,H=map.height,s=Math.max(W/600,H/900),ox=(W-600*s)/2,oy=(H-900*s)/2;
+mc.drawImage(img,ox,oy,600*s,900*s);const [x,y]=pos(t*10);
+mc.fillStyle='rgba(255,111,89,.28)';mc.strokeStyle='#ff6f59';mc.lineWidth=2.5*s;mc.fillRect(ox+(x-FW/2)*s,oy+(y-FH/2)*s,FW*s,FH*s);mc.strokeRect(ox+(x-FW/2)*s,oy+(y-FH/2)*s,FW*s,FH*s);
+crop(cc,640,480,x,y)}
+function capture(){shots.unshift(pos(t*10));shots=shots.slice(0,4);cells.forEach((c,i)=>{if(shots[i])crop(c.getContext('2d'),160,120,shots[i][0],shots[i][1])})}
+function loop(ts){if(last===null)last=ts;const dt=Math.min(.1,(ts-last)/1000);last=ts;if(!still){t+=dt*6;if(t>=next){capture();next=t+1/fps}}draw();requestAnimationFrame(loop)}
+img.onload=()=>{size();capture();draw();requestAnimationFrame(loop)};
+document.querySelectorAll('[data-fps]').forEach(b=>b.addEventListener('click',()=>{fps=+b.dataset.fps;next=t;document.getElementById('fpsbig').textContent=fps+' frames/s';document.querySelectorAll('[data-fps]').forEach(o=>o.setAttribute('aria-pressed',String(o===b)))}));
+}
+</script>
+</body>
+</html>

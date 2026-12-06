@@ -1,0 +1,59 @@
+{
+ "cex": "results/falsification_figures/replay_nfz__nfz_failed_drifting_scout.json",
+ "spec": "nfz",
+ "logged_robustness": -10.4962,
+ "replayed_robustness": -10.4962,
+ "identical": true,
+ "still_violated": true,
+ "all_replayed_robustness": {
+  "separation": 3.6879,
+  "nfz": -10.4962,
+  "coverage_tmax": -0.04399999999999993,
+  "coverage_fault": 0.050000000000000044,
+  "reassign": 10.0,
+  "reassign_event": 0.5,
+  "detection": 0.4119999999999999,
+  "comms_recovery": 1.6508,
+  "no_false_failure": 0.5
+ },
+ "simulator": "swarm.formal.sim_adapter",
+ "sim_seed": 0,
+ "params": {
+  "scenario_u": 2.0526955496238513,
+  "kill_scout_u": 2.5121733850990395,
+  "t_fail_frac": 0.6281460935028266,
+  "silent_drift_u": 0.7620961806585276,
+  "blackout_start_frac": 0.8709999799438011,
+  "blackout_len": 26.194912459037045,
+  "pkt_loss": 0.046224427480066395,
+  "delay_s": 0.1524152710735099
+ },
+ "settings_match": true,
+ "simulator_settings": {
+  "controller": "swarm.coordination.sim_adapter:make_controller",
+  "map_size": "small",
+  "t_max_s": 240.0,
+  "entry": "swarm.sim.engine:run_scenario",
+  "frames": false,
+  "perception": null,
+  "tuning_seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "code_sha256": {
+   "sim": "ae2b7e693e9aafae",
+   "coordination": "504d7478ff8e517a",
+   "perception": "bcbbceb1ac265ec4",
+   "interfaces.py": "fad586a6711f31ea",
+   "formal/sim_adapter.py": "503ae340ec5a26d4",
+   "experiments/config.toml": "81f98002d7f2fe7b",
+   "all": "56f260ebdad9abb3"
+  }
+ },
+ "run_dir": "runs/falsify_real/replay_runs/seed2_045e660d9c6d",
+ "trace": "results/falsification_figures/replay_nfz__nfz_failed_drifting_scout.replay.trace.csv",
+ "plot": "results/falsification_figures/replay_nfz__nfz_failed_drifting_scout.replay.png"
+}

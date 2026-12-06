@@ -1,0 +1,492 @@
+{"actor": "c", "details": {"epoch": 1, "kind": "search", "n_cells": 401, "n_waypoints": 89, "scout": "s0", "task_id": "S1-s0"}, "t": 0.0, "type": "task_assigned"}
+{"actor": "c", "details": {"epoch": 1, "kind": "search", "n_cells": 473, "n_waypoints": 59, "scout": "s1", "task_id": "S1-s1"}, "t": 0.0, "type": "task_assigned"}
+{"actor": "c", "details": {"epoch": 1, "kind": "search", "n_cells": 487, "n_waypoints": 41, "scout": "s2", "task_id": "S1-s2"}, "t": 0.0, "type": "task_assigned"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-0", "track_id": "T0000", "xy": [268.01, 16.55]}, "t": 10.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0000", "why": "first_look"}, "t": 10.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0000", "why": "first_look"}, "t": 10.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-0", "track_id": "T0001", "xy": [216.02, 17.04]}, "t": 11.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0001", "why": "first_look"}, "t": 11.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0001", "why": "first_look"}, "t": 11.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-1", "track_id": "T0002", "xy": [256.75, 1.79]}, "t": 15.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0002", "why": "first_look"}, "t": 15.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0002", "why": "first_look"}, "t": 15.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s1", "tag_id": "s1-0", "track_id": "T0003", "xy": [229.01, 9.83]}, "t": 19.8, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0003", "why": "first_look"}, "t": 19.8, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0003", "why": "first_look"}, "t": 19.8, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-2", "track_id": "T0004", "xy": [267.97, 57.44]}, "t": 27.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0004", "why": "first_look"}, "t": 27.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0004", "why": "first_look"}, "t": 27.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-1", "track_id": "T0005", "xy": [224.94, 128.98]}, "t": 36.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0005", "why": "first_look"}, "t": 36.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0005", "why": "first_look"}, "t": 36.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-3", "track_id": "T0006", "xy": [243.12, 126.14]}, "t": 45.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0006", "why": "first_look"}, "t": 45.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0006", "why": "first_look"}, "t": 45.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.949, "scout": "s1", "tag_id": "s1-1", "track_id": "T0007", "xy": [263.5, 180.62]}, "t": 45.8, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-4", "track_id": "T0008", "xy": [247.95, 167.19]}, "t": 51.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0008", "why": "first_look"}, "t": 51.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0008", "why": "first_look"}, "t": 51.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s1", "tag_id": "s1-2", "track_id": "T0009", "xy": [258.18, 262.86]}, "t": 51.8, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0009", "why": "first_look"}, "t": 51.8, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0009", "why": "first_look"}, "t": 51.8, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-2", "track_id": "T0010", "xy": [202.81, 267.42]}, "t": 55.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0010", "why": "first_look"}, "t": 55.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0010", "why": "first_look"}, "t": 55.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9975, "new": "CONFIRMED", "old": "TENTATIVE", "task_id": null, "track_id": "T0007", "why": "positive_look"}, "t": 55.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.9975, "new": "CONFIRMED", "old": "TENTATIVE", "task_id": null, "track_id": "T0007", "why": "positive_look"}, "t": 55.5, "type": "tag_confirmed"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-5", "track_id": "T0011", "xy": [271.3, 188.09]}, "t": 55.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0011", "why": "first_look"}, "t": 55.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0011", "why": "first_look"}, "t": 55.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s1", "tag_id": "s1-4", "track_id": "T0012", "xy": [264.86, 390.17]}, "t": 70.8, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0012", "why": "first_look"}, "t": 70.8, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0012", "why": "first_look"}, "t": 70.8, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s1", "tag_id": "s1-6", "track_id": "T0013", "xy": [224.44, 410.02]}, "t": 77.8, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0013", "why": "first_look"}, "t": 77.8, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0013", "why": "first_look"}, "t": 77.8, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-3", "track_id": "T0014", "xy": [184.14, 307.3]}, "t": 80.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0014", "why": "first_look"}, "t": 80.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0014", "why": "first_look"}, "t": 80.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-4", "track_id": "T0015", "xy": [145.68, 314.84]}, "t": 82.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0015", "why": "first_look"}, "t": 82.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0015", "why": "first_look"}, "t": 82.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-7", "track_id": "T0016", "xy": [235.42, 420.08]}, "t": 90.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0016", "why": "first_look"}, "t": 90.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0016", "why": "first_look"}, "t": 90.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s1", "tag_id": "s1-7", "track_id": "T0017", "xy": [205.42, 454.97]}, "t": 102.8, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0017", "why": "first_look"}, "t": 102.8, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0017", "why": "first_look"}, "t": 102.8, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-8", "track_id": "T0018", "xy": [208.25, 403.36]}, "t": 107.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0018", "why": "first_look"}, "t": 107.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0018", "why": "first_look"}, "t": 107.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s1", "tag_id": "s1-8", "track_id": "T0019", "xy": [298.43, 464.69]}, "t": 115.8, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0019", "why": "first_look"}, "t": 115.8, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0019", "why": "first_look"}, "t": 115.8, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-5", "track_id": "T0020", "xy": [104.73, 414.92]}, "t": 140.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0020", "why": "first_look"}, "t": 140.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0020", "why": "first_look"}, "t": 140.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"heard_others": ["s0", "s2"], "last_heard": 150.0, "scout": "s1", "silent_s": 3.1}, "t": 153.1, "type": "hb_timeout"}
+{"actor": "c", "details": {"declared_by": "hb_timeout", "scout": "s1"}, "t": 153.1, "type": "scout_declared_failed"}
+{"actor": "c", "details": {"epoch": 2, "kind": "search", "n_cells": 573, "n_waypoints": 78, "scout": "s0", "task_id": "S2-s0"}, "t": 153.1, "type": "task_assigned"}
+{"actor": "c", "details": {"epoch": 2, "kind": "search", "n_cells": 566, "n_waypoints": 82, "scout": "s2", "task_id": "S2-s2"}, "t": 153.1, "type": "task_assigned"}
+{"actor": "c", "details": {"confirms_returned_to_pool": [], "epoch": 2, "failed": ["s1"], "imbalance": 0.0068, "loads": [1410.0, 1391.0], "n_todo": 2801, "reason": "failure", "scouts": ["s0", "s2"]}, "t": 153.1, "type": "reassigned"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-6", "track_id": "T0021", "xy": [95.72, 360.59]}, "t": 160.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0021", "why": "first_look"}, "t": 160.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0021", "why": "first_look"}, "t": 160.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-7", "track_id": "T0022", "xy": [55.47, 380.34]}, "t": 162.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0022", "why": "first_look"}, "t": 162.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0022", "why": "first_look"}, "t": 162.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0039, "scout": "s2", "tag_id": "s2-9", "track_id": "T0023", "xy": [279.91, 327.71]}, "t": 170.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0039, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0023", "why": "first_look"}, "t": 170.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0039, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0023", "why": "first_look"}, "t": 170.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-8", "track_id": "T0024", "xy": [61.08, 579.03]}, "t": 208.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0024", "why": "first_look"}, "t": 208.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0024", "why": "first_look"}, "t": 208.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-10", "track_id": "T0025", "xy": [267.73, 2.5]}, "t": 217.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0025", "why": "first_look"}, "t": 217.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0025", "why": "first_look"}, "t": 217.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-9", "track_id": "T0026", "xy": [23.81, 696.16]}, "t": 236.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0026", "why": "first_look"}, "t": 236.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0026", "why": "first_look"}, "t": 236.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9972, "scout": "s0", "tag_id": "s0-10", "track_id": "T0027", "xy": [11.73, 698.51]}, "t": 237.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-11", "track_id": "T0028", "xy": [336.76, 115.1]}, "t": 237.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0028", "why": "first_look"}, "t": 237.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0028", "why": "first_look"}, "t": 237.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"silent": ["s0", "s2"]}, "t": 253.0, "type": "link_outage_start"}
+{"actor": "c", "details": {"heard": ["s2"]}, "t": 260.1, "type": "link_outage_end"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-11", "track_id": "T0029", "xy": [-2.84, 481.74]}, "t": 260.3, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0029", "why": "first_look"}, "t": 260.3, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0029", "why": "first_look"}, "t": 260.3, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-12", "track_id": "T0030", "xy": [292.33, 321.43]}, "t": 262.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0030", "why": "first_look"}, "t": 262.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0030", "why": "first_look"}, "t": 262.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-12", "track_id": "T0031", "xy": [14.72, 452.12]}, "t": 263.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0031", "why": "first_look"}, "t": 263.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0031", "why": "first_look"}, "t": 263.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-13", "track_id": "T0032", "xy": [14.59, 429.16]}, "t": 276.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0032", "why": "first_look"}, "t": 276.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0032", "why": "first_look"}, "t": 276.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9963, "scout": "s2", "tag_id": "s2-13", "track_id": "T0033", "xy": [355.41, 298.13]}, "t": 280.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-14", "track_id": "T0034", "xy": [-4.12, 528.99]}, "t": 288.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0034", "why": "first_look"}, "t": 288.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0034", "why": "first_look"}, "t": 288.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9972, "epoch": 2, "hover": [11.73, 698.51, 25.0], "kind": "confirm", "scout": "s0", "task_id": "C0001-s0", "track_id": "T0027", "track_state": "TENTATIVE"}, "t": 323.0, "type": "task_assigned"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-15", "track_id": "T0035", "xy": [46.29, 704.4]}, "t": 331.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0035", "why": "first_look"}, "t": 331.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0035", "why": "first_look"}, "t": 331.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-15", "track_id": "T0036", "xy": [354.3, 192.1]}, "t": 345.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0036", "why": "first_look"}, "t": 345.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0036", "why": "first_look"}, "t": 345.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9963, "epoch": 2, "hover": [355.41, 298.13, 25.0], "kind": "confirm", "scout": "s2", "task_id": "C0002-s2", "track_id": "T0033", "track_state": "TENTATIVE"}, "t": 349.0, "type": "task_assigned"}
+{"actor": "c", "details": {"conf": 0.9975, "conf_at_issue": 0.9972, "new_state": "TENTATIVE", "old_state": "TENTATIVE", "positive": true, "scout": "s0", "task_id": "C0001-s0", "track_id": "T0027"}, "t": 357.2, "type": "confirm_result"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-16", "track_id": "T0037", "xy": [379.29, 315.58]}, "t": 365.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0037", "why": "first_look"}, "t": 365.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0037", "why": "first_look"}, "t": 365.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-19", "track_id": "T0038", "xy": [93.1, 677.05]}, "t": 377.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0038", "why": "first_look"}, "t": 377.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0038", "why": "first_look"}, "t": 377.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-18", "track_id": "T0039", "xy": [367.55, 309.88]}, "t": 377.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": "C0002-s2", "track_id": "T0039", "why": "first_look"}, "t": 377.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": "C0002-s2", "track_id": "T0039", "why": "first_look"}, "t": 377.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-20", "track_id": "T0040", "xy": [370.51, 297.15]}, "t": 386.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0040", "why": "first_look"}, "t": 386.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0040", "why": "first_look"}, "t": 386.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-21", "track_id": "T0041", "xy": [372.98, 266.07]}, "t": 388.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0041", "why": "first_look"}, "t": 388.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0041", "why": "first_look"}, "t": 388.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9975, "conf_at_issue": 0.9963, "new_state": "TENTATIVE", "old_state": "TENTATIVE", "positive": true, "scout": "s2", "task_id": "C0002-s2", "track_id": "T0033"}, "t": 389.8, "type": "confirm_result"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-23", "track_id": "T0042", "xy": [370.27, 286.82]}, "t": 401.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0042", "why": "first_look"}, "t": 401.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0042", "why": "first_look"}, "t": 401.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9975, "epoch": 2, "hover": [356.05, 298.81, 25.0], "kind": "confirm", "scout": "s2", "task_id": "C0003-s2", "track_id": "T0033", "track_state": "TENTATIVE"}, "t": 404.0, "type": "task_assigned"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-21", "track_id": "T0043", "xy": [140.31, 541.63]}, "t": 419.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0043", "why": "first_look"}, "t": 419.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0043", "why": "first_look"}, "t": 419.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-20", "track_id": "T0044", "xy": [144.19, 577.88]}, "t": 422.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0044", "why": "first_look"}, "t": 422.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0044", "why": "first_look"}, "t": 422.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-25", "track_id": "T0045", "xy": [344.25, 310.15]}, "t": 423.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": "C0003-s2", "track_id": "T0045", "why": "first_look"}, "t": 423.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": "C0003-s2", "track_id": "T0045", "why": "first_look"}, "t": 423.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-22", "track_id": "T0046", "xy": [164.63, 592.24]}, "t": 427.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0046", "why": "first_look"}, "t": 427.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0046", "why": "first_look"}, "t": 427.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9975, "conf_at_issue": 0.9975, "new_state": "TENTATIVE", "old_state": "TENTATIVE", "positive": true, "scout": "s2", "task_id": "C0003-s2", "track_id": "T0033"}, "t": 438.2, "type": "confirm_result"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-23", "track_id": "T0047", "xy": [141.94, 704.85]}, "t": 448.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0047", "why": "first_look"}, "t": 448.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0047", "why": "first_look"}, "t": 448.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-24", "track_id": "T0048", "xy": [163.01, 707.89]}, "t": 457.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0048", "why": "first_look"}, "t": 457.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0048", "why": "first_look"}, "t": 457.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-32", "track_id": "T0049", "xy": [410.97, 277.47]}, "t": 467.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0049", "why": "first_look"}, "t": 467.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0049", "why": "first_look"}, "t": 467.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9975, "scout": "s2", "tag_id": "s2-33", "track_id": "T0050", "xy": [422.1, 262.73]}, "t": 470.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-34", "track_id": "T0051", "xy": [383.06, 133.24]}, "t": 481.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0051", "why": "first_look"}, "t": 481.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0051", "why": "first_look"}, "t": 481.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9975, "scout": "s2", "tag_id": "s2-35", "track_id": "T0052", "xy": [412.65, 118.79]}, "t": 487.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-36", "track_id": "T0053", "xy": [416.68, 32.97]}, "t": 497.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0053", "why": "first_look"}, "t": 497.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0053", "why": "first_look"}, "t": 497.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9975, "epoch": 2, "hover": [412.65, 118.79, 25.0], "kind": "confirm", "scout": "s2", "task_id": "C0004-s2", "track_id": "T0052", "track_state": "TENTATIVE"}, "t": 511.0, "type": "task_assigned"}
+{"actor": "c", "details": {"conf": 0.9032, "scout": "s0", "tag_id": "s0-25", "track_id": "T0054", "xy": [219.98, 573.58]}, "t": 511.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-37", "track_id": "T0055", "xy": [445.0, 37.14]}, "t": 511.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0055", "why": "first_look"}, "t": 511.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0055", "why": "first_look"}, "t": 511.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-26", "track_id": "T0056", "xy": [206.32, 593.67]}, "t": 516.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0056", "why": "first_look"}, "t": 516.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0056", "why": "first_look"}, "t": 516.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-38", "track_id": "T0057", "xy": [454.06, 107.71]}, "t": 518.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0057", "why": "first_look"}, "t": 518.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0057", "why": "first_look"}, "t": 518.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-39", "track_id": "T0058", "xy": [420.85, 109.44]}, "t": 518.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0058", "why": "first_look"}, "t": 518.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0058", "why": "first_look"}, "t": 518.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0098, "scout": "s0", "tag_id": "s0-27", "track_id": "T0059", "xy": [217.46, 653.34]}, "t": 527.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0098, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0059", "why": "first_look"}, "t": 527.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0098, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0059", "why": "first_look"}, "t": 527.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9975, "conf_at_issue": 0.9975, "new_state": "TENTATIVE", "old_state": "TENTATIVE", "positive": true, "scout": "s2", "task_id": "C0004-s2", "track_id": "T0052"}, "t": 545.4, "type": "confirm_result"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-28", "track_id": "T0060", "xy": [233.6, 685.77]}, "t": 547.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0060", "why": "first_look"}, "t": 547.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0060", "why": "first_look"}, "t": 547.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9032, "epoch": 2, "hover": [219.98, 573.58, 25.0], "kind": "confirm", "scout": "s0", "task_id": "C0005-s0", "track_id": "T0054", "track_state": "TENTATIVE"}, "t": 552.0, "type": "task_assigned"}
+{"actor": "c", "details": {"conf": 0.9975, "epoch": 2, "hover": [412.21, 119.66, 25.0], "kind": "confirm", "scout": "s2", "task_id": "C0006-s2", "track_id": "T0052", "track_state": "TENTATIVE"}, "t": 560.0, "type": "task_assigned"}
+{"actor": "c", "details": {"conf": 0.9975, "scout": "s2", "tag_id": "s2-46", "track_id": "T0061", "xy": [448.81, 157.98]}, "t": 569.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-30", "track_id": "T0062", "xy": [214.25, 567.11]}, "t": 580.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": "C0005-s0", "track_id": "T0062", "why": "first_look"}, "t": 580.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": "C0005-s0", "track_id": "T0062", "why": "first_look"}, "t": 580.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-33", "track_id": "T0063", "xy": [226.09, 565.93]}, "t": 591.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0063", "why": "first_look"}, "t": 591.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0063", "why": "first_look"}, "t": 591.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.4629, "conf_at_issue": 0.9032, "new_state": "TENTATIVE", "old_state": "TENTATIVE", "positive": true, "scout": "s0", "task_id": "C0005-s0", "track_id": "T0054"}, "t": 593.8, "type": "confirm_result"}
+{"actor": "c", "details": {"conf": 0.0591, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0054", "why": "positive_look"}, "t": 594.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0591, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0054", "why": "positive_look"}, "t": 594.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9975, "conf_at_issue": 0.9975, "new_state": "TENTATIVE", "old_state": "TENTATIVE", "positive": true, "scout": "s2", "task_id": "C0006-s2", "track_id": "T0052"}, "t": 598.6, "type": "confirm_result"}
+{"actor": "c", "details": {"conf": 0.9975, "epoch": 2, "hover": [448.81, 157.98, 25.0], "kind": "confirm", "scout": "s2", "task_id": "C0007-s2", "track_id": "T0061", "track_state": "TENTATIVE"}, "t": 605.0, "type": "task_assigned"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-37", "track_id": "T0064", "xy": [252.25, 510.63]}, "t": 630.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0064", "why": "first_look"}, "t": 630.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0064", "why": "first_look"}, "t": 630.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9975, "conf_at_issue": 0.9975, "new_state": "TENTATIVE", "old_state": "TENTATIVE", "positive": true, "scout": "s2", "task_id": "C0007-s2", "track_id": "T0061"}, "t": 632.3, "type": "confirm_result"}
+{"actor": "c", "details": {"conf": 0.9975, "epoch": 2, "hover": [422.1, 262.73, 25.0], "kind": "confirm", "scout": "s2", "task_id": "C0008-s2", "track_id": "T0050", "track_state": "TENTATIVE"}, "t": 636.0, "type": "task_assigned"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-38", "track_id": "T0065", "xy": [255.12, 645.12]}, "t": 655.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0065", "why": "first_look"}, "t": 655.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0065", "why": "first_look"}, "t": 655.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9962, "scout": "s0", "tag_id": "s0-39", "track_id": "T0066", "xy": [271.71, 623.94]}, "t": 655.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.9975, "new": "CONFIRMED", "old": "TENTATIVE", "task_id": null, "track_id": "T0050", "why": "positive_look"}, "t": 656.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.9975, "new": "CONFIRMED", "old": "TENTATIVE", "task_id": null, "track_id": "T0050", "why": "positive_look"}, "t": 656.5, "type": "tag_confirmed"}
+{"actor": "c", "details": {"conf": 0.0033, "scout": "s0", "tag_id": "s0-41", "track_id": "T0067", "xy": [281.78, 704.13]}, "t": 673.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0033, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0067", "why": "first_look"}, "t": 673.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0033, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0067", "why": "first_look"}, "t": 673.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9962, "epoch": 2, "hover": [271.71, 623.94, 25.0], "kind": "confirm", "scout": "s0", "task_id": "C0009-s0", "track_id": "T0066", "track_state": "TENTATIVE"}, "t": 674.0, "type": "task_assigned"}
+{"actor": "c", "details": {"conf": 0.9975, "conf_at_issue": 0.9975, "new_state": "CONFIRMED", "old_state": "TENTATIVE", "positive": true, "scout": "s2", "task_id": "C0008-s2", "track_id": "T0050"}, "t": 676.9, "type": "confirm_result"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-42", "track_id": "T0068", "xy": [270.35, 680.52]}, "t": 678.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0068", "why": "first_look"}, "t": 678.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0068", "why": "first_look"}, "t": 678.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-57", "track_id": "T0069", "xy": [425.91, 215.03]}, "t": 682.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0069", "why": "first_look"}, "t": 682.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0069", "why": "first_look"}, "t": 682.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-43", "track_id": "T0070", "xy": [300.01, 634.69]}, "t": 686.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0070", "why": "first_look"}, "t": 686.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0070", "why": "first_look"}, "t": 686.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-58", "track_id": "T0071", "xy": [453.47, 261.72]}, "t": 689.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0071", "why": "first_look"}, "t": 689.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0071", "why": "first_look"}, "t": 689.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0031, "scout": "s0", "tag_id": "s0-44", "track_id": "T0072", "xy": [269.76, 607.93]}, "t": 692.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0031, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0072", "why": "first_look"}, "t": 692.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0031, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0072", "why": "first_look"}, "t": 692.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9975, "conf_at_issue": 0.9962, "new_state": "TENTATIVE", "old_state": "TENTATIVE", "positive": true, "scout": "s0", "task_id": "C0009-s0", "track_id": "T0066"}, "t": 712.5, "type": "confirm_result"}
+{"actor": "c", "details": {"conf": 0.9975, "epoch": 2, "hover": [448.04, 154.95, 25.0], "kind": "confirm", "scout": "s2", "task_id": "C0010-s2", "track_id": "T0061", "track_state": "TENTATIVE"}, "t": 723.0, "type": "task_assigned"}
+{"actor": "c", "details": {"conf": 0.9975, "epoch": 2, "hover": [270.98, 622.72, 25.0], "kind": "confirm", "scout": "s0", "task_id": "C0011-s0", "track_id": "T0066", "track_state": "TENTATIVE"}, "t": 728.0, "type": "task_assigned"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-48", "track_id": "T0073", "xy": [306.54, 588.09]}, "t": 730.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0073", "why": "first_look"}, "t": 730.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0073", "why": "first_look"}, "t": 730.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9975, "scout": "s2", "tag_id": "s2-60", "track_id": "T0074", "xy": [466.52, 134.0]}, "t": 741.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-62", "track_id": "T0075", "xy": [449.98, 141.02]}, "t": 747.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0075", "why": "first_look"}, "t": 747.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0075", "why": "first_look"}, "t": 747.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-64", "track_id": "T0076", "xy": [433.91, 156.24]}, "t": 751.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": "C0010-s2", "track_id": "T0076", "why": "first_look"}, "t": 751.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": "C0010-s2", "track_id": "T0076", "why": "first_look"}, "t": 751.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9975, "conf_at_issue": 0.9975, "new_state": "TENTATIVE", "old_state": "TENTATIVE", "positive": true, "scout": "s2", "task_id": "C0010-s2", "track_id": "T0061"}, "t": 763.7, "type": "confirm_result"}
+{"actor": "c", "details": {"conf": 0.9671, "conf_at_issue": 0.9975, "new_state": "TENTATIVE", "old_state": "TENTATIVE", "positive": true, "scout": "s0", "task_id": "C0011-s0", "track_id": "T0066"}, "t": 764.5, "type": "confirm_result"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-53", "track_id": "T0077", "xy": [291.79, 595.17]}, "t": 766.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0077", "why": "first_look"}, "t": 766.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0077", "why": "first_look"}, "t": 766.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9975, "epoch": 2, "hover": [466.52, 134.0, 25.0], "kind": "confirm", "scout": "s2", "task_id": "C0012-s2", "track_id": "T0074", "track_state": "TENTATIVE"}, "t": 769.0, "type": "task_assigned"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-67", "track_id": "T0078", "xy": [470.87, 185.6]}, "t": 769.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0078", "why": "first_look"}, "t": 769.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0078", "why": "first_look"}, "t": 769.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-55", "track_id": "T0079", "xy": [284.39, 524.36]}, "t": 781.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0079", "why": "first_look"}, "t": 781.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0079", "why": "first_look"}, "t": 781.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0102, "scout": "s0", "tag_id": "s0-56", "track_id": "T0080", "xy": [299.26, 505.99]}, "t": 784.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0102, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0080", "why": "first_look"}, "t": 784.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0102, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0080", "why": "first_look"}, "t": 784.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.4183, "scout": "s0", "tag_id": "s0-58", "track_id": "T0081", "xy": [342.04, 469.13]}, "t": 794.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-57", "track_id": "T0082", "xy": [320.05, 504.5]}, "t": 795.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0082", "why": "first_look"}, "t": 795.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0082", "why": "first_look"}, "t": 795.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9975, "conf_at_issue": 0.9975, "new_state": "TENTATIVE", "old_state": "TENTATIVE", "positive": true, "scout": "s2", "task_id": "C0012-s2", "track_id": "T0074"}, "t": 804.9, "type": "confirm_result"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-59", "track_id": "T0083", "xy": [309.13, 575.22]}, "t": 806.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0083", "why": "first_look"}, "t": 806.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0083", "why": "first_look"}, "t": 806.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-60", "track_id": "T0084", "xy": [316.33, 636.49]}, "t": 810.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0084", "why": "first_look"}, "t": 810.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0084", "why": "first_look"}, "t": 810.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9975, "epoch": 2, "hover": [465.16, 134.09, 25.0], "kind": "confirm", "scout": "s2", "task_id": "C0013-s2", "track_id": "T0074", "track_state": "TENTATIVE"}, "t": 816.0, "type": "task_assigned"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-73", "track_id": "T0085", "xy": [444.48, 118.92]}, "t": 821.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0085", "why": "first_look"}, "t": 821.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0085", "why": "first_look"}, "t": 821.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-61", "track_id": "T0086", "xy": [345.98, 702.32]}, "t": 825.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0086", "why": "first_look"}, "t": 825.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0086", "why": "first_look"}, "t": 825.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-62", "track_id": "T0087", "xy": [340.92, 630.81]}, "t": 841.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0087", "why": "first_look"}, "t": 841.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0087", "why": "first_look"}, "t": 841.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9975, "conf_at_issue": 0.9975, "new_state": "TENTATIVE", "old_state": "TENTATIVE", "positive": true, "scout": "s2", "task_id": "C0013-s2", "track_id": "T0074"}, "t": 843.9, "type": "confirm_result"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-63", "track_id": "T0088", "xy": [346.77, 600.16]}, "t": 844.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0088", "why": "first_look"}, "t": 844.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0088", "why": "first_look"}, "t": 844.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.4183, "epoch": 2, "hover": [342.04, 469.13, 25.0], "kind": "confirm", "scout": "s0", "task_id": "C0014-s0", "track_id": "T0081", "track_state": "TENTATIVE"}, "t": 849.0, "type": "task_assigned"}
+{"actor": "c", "details": {"conf": 0.9975, "scout": "s0", "tag_id": "s0-64", "track_id": "T0089", "xy": [334.5, 450.47]}, "t": 870.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0498, "new": "REJECTED", "old": "TENTATIVE", "task_id": "C0014-s0", "track_id": "T0081", "why": "positive_look"}, "t": 871.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0498, "new": "REJECTED", "old": "TENTATIVE", "task_id": "C0014-s0", "track_id": "T0081", "why": "positive_look"}, "t": 871.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-66", "track_id": "T0090", "xy": [330.01, 472.8]}, "t": 877.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": "C0014-s0", "track_id": "T0090", "why": "first_look"}, "t": 877.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": "C0014-s0", "track_id": "T0090", "why": "first_look"}, "t": 877.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0078, "conf_at_issue": 0.4183, "new_state": "REJECTED", "old_state": "TENTATIVE", "positive": true, "scout": "s0", "task_id": "C0014-s0", "track_id": "T0081"}, "t": 889.1, "type": "confirm_result"}
+{"actor": "c", "details": {"conf": 0.9975, "epoch": 2, "hover": [333.97, 450.42, 25.0], "kind": "confirm", "scout": "s0", "task_id": "C0015-s0", "track_id": "T0089", "track_state": "TENTATIVE"}, "t": 903.0, "type": "task_assigned"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-70", "track_id": "T0091", "xy": [357.46, 474.87]}, "t": 906.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0091", "why": "first_look"}, "t": 906.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0091", "why": "first_look"}, "t": 906.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9975, "scout": "s2", "tag_id": "s2-78", "track_id": "T0092", "xy": [187.74, 117.34]}, "t": 909.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-79", "track_id": "T0093", "xy": [210.99, 171.53]}, "t": 915.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0093", "why": "first_look"}, "t": 915.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0093", "why": "first_look"}, "t": 915.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-80", "track_id": "T0094", "xy": [171.76, 321.52]}, "t": 934.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0094", "why": "first_look"}, "t": 934.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0094", "why": "first_look"}, "t": 934.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9975, "conf_at_issue": 0.9975, "new_state": "TENTATIVE", "old_state": "TENTATIVE", "positive": true, "scout": "s0", "task_id": "C0015-s0", "track_id": "T0089"}, "t": 936.3, "type": "confirm_result"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-81", "track_id": "T0095", "xy": [187.83, 350.41]}, "t": 937.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0095", "why": "first_look"}, "t": 937.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0095", "why": "first_look"}, "t": 937.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-82", "track_id": "T0096", "xy": [173.51, 382.63]}, "t": 942.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0096", "why": "first_look"}, "t": 942.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0096", "why": "first_look"}, "t": 942.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9975, "epoch": 2, "hover": [333.89, 450.76, 25.0], "kind": "confirm", "scout": "s0", "task_id": "C0016-s0", "track_id": "T0089", "track_state": "TENTATIVE"}, "t": 969.0, "type": "task_assigned"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-83", "track_id": "T0097", "xy": [118.71, 241.34]}, "t": 979.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0097", "why": "first_look"}, "t": 979.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0097", "why": "first_look"}, "t": 979.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-84", "track_id": "T0098", "xy": [123.38, 196.29]}, "t": 983.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0098", "why": "first_look"}, "t": 983.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0098", "why": "first_look"}, "t": 983.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-79", "track_id": "T0099", "xy": [346.78, 444.4]}, "t": 986.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0099", "why": "first_look"}, "t": 986.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0099", "why": "first_look"}, "t": 986.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-85", "track_id": "T0100", "xy": [96.31, 279.54]}, "t": 993.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0100", "why": "first_look"}, "t": 993.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0100", "why": "first_look"}, "t": 993.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-86", "track_id": "T0101", "xy": [94.59, 301.49]}, "t": 995.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0101", "why": "first_look"}, "t": 995.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0101", "why": "first_look"}, "t": 995.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-82", "track_id": "T0102", "xy": [323.37, 422.08]}, "t": 1004.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0102", "why": "first_look"}, "t": 1004.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0102", "why": "first_look"}, "t": 1004.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9975, "conf_at_issue": 0.9975, "new_state": "TENTATIVE", "old_state": "TENTATIVE", "positive": true, "scout": "s0", "task_id": "C0016-s0", "track_id": "T0089"}, "t": 1004.1, "type": "confirm_result"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-87", "track_id": "T0103", "xy": [104.65, 351.94]}, "t": 1006.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0103", "why": "first_look"}, "t": 1006.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0103", "why": "first_look"}, "t": 1006.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-85", "track_id": "T0104", "xy": [318.87, 393.3]}, "t": 1011.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0104", "why": "first_look"}, "t": 1011.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0104", "why": "first_look"}, "t": 1011.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-89", "track_id": "T0105", "xy": [102.65, 379.66]}, "t": 1012.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0105", "why": "first_look"}, "t": 1012.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0105", "why": "first_look"}, "t": 1012.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-87", "track_id": "T0106", "xy": [278.81, 362.34]}, "t": 1046.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0106", "why": "first_look"}, "t": 1046.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0106", "why": "first_look"}, "t": 1046.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-91", "track_id": "T0107", "xy": [59.24, 66.74]}, "t": 1081.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0107", "why": "first_look"}, "t": 1081.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0107", "why": "first_look"}, "t": 1081.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-92", "track_id": "T0108", "xy": [78.7, 9.51]}, "t": 1093.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0108", "why": "first_look"}, "t": 1093.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0108", "why": "first_look"}, "t": 1093.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-88", "track_id": "T0109", "xy": [390.94, 650.09]}, "t": 1096.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0109", "why": "first_look"}, "t": 1096.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0109", "why": "first_look"}, "t": 1096.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-89", "track_id": "T0110", "xy": [373.21, 657.5]}, "t": 1097.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0110", "why": "first_look"}, "t": 1097.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0110", "why": "first_look"}, "t": 1097.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-93", "track_id": "T0111", "xy": [24.5, 1.04]}, "t": 1098.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0111", "why": "first_look"}, "t": 1098.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0111", "why": "first_look"}, "t": 1098.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-94", "track_id": "T0112", "xy": [26.78, 13.34]}, "t": 1100.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0112", "why": "first_look"}, "t": 1100.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0112", "why": "first_look"}, "t": 1100.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-90", "track_id": "T0113", "xy": [358.55, 701.61]}, "t": 1102.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0113", "why": "first_look"}, "t": 1102.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0113", "why": "first_look"}, "t": 1102.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-95", "track_id": "T0114", "xy": [37.53, 60.28]}, "t": 1104.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0114", "why": "first_look"}, "t": 1104.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0114", "why": "first_look"}, "t": 1104.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-91", "track_id": "T0115", "xy": [392.22, 731.15]}, "t": 1107.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0115", "why": "first_look"}, "t": 1107.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0115", "why": "first_look"}, "t": 1107.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-96", "track_id": "T0116", "xy": [55.42, 159.11]}, "t": 1116.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0116", "why": "first_look"}, "t": 1116.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0116", "why": "first_look"}, "t": 1116.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-97", "track_id": "T0117", "xy": [21.33, 162.67]}, "t": 1118.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0117", "why": "first_look"}, "t": 1118.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0117", "why": "first_look"}, "t": 1118.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-98", "track_id": "T0118", "xy": [57.29, 217.22]}, "t": 1122.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0118", "why": "first_look"}, "t": 1122.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0118", "why": "first_look"}, "t": 1122.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-99", "track_id": "T0119", "xy": [45.14, 224.4]}, "t": 1127.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0119", "why": "first_look"}, "t": 1127.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0119", "why": "first_look"}, "t": 1127.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9103, "scout": "s2", "tag_id": "s2-100", "track_id": "T0120", "xy": [21.11, 253.54]}, "t": 1134.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-101", "track_id": "T0121", "xy": [45.29, 330.88]}, "t": 1147.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0121", "why": "first_look"}, "t": 1147.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0121", "why": "first_look"}, "t": 1147.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0112, "scout": "s0", "tag_id": "s0-93", "track_id": "T0122", "xy": [456.47, 339.58]}, "t": 1167.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0112, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0122", "why": "first_look"}, "t": 1167.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0112, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0122", "why": "first_look"}, "t": 1167.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-102", "track_id": "T0123", "xy": [-6.45, 364.51]}, "t": 1167.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0123", "why": "first_look"}, "t": 1167.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0123", "why": "first_look"}, "t": 1167.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9103, "epoch": 2, "hover": [21.11, 253.54, 25.0], "kind": "confirm", "scout": "s2", "task_id": "C0017-s2", "track_id": "T0120", "track_state": "TENTATIVE"}, "t": 1173.0, "type": "task_assigned"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-94", "track_id": "T0124", "xy": [447.56, 517.52]}, "t": 1187.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0124", "why": "first_look"}, "t": 1187.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0124", "why": "first_look"}, "t": 1187.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-104", "track_id": "T0125", "xy": [29.55, 266.45]}, "t": 1202.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0125", "why": "first_look"}, "t": 1202.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0125", "why": "first_look"}, "t": 1202.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9975, "conf_at_issue": 0.9103, "new_state": "TENTATIVE", "old_state": "TENTATIVE", "positive": true, "scout": "s2", "task_id": "C0017-s2", "track_id": "T0120"}, "t": 1208.7, "type": "confirm_result"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-95", "track_id": "T0126", "xy": [444.6, 690.55]}, "t": 1222.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0126", "why": "first_look"}, "t": 1222.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0126", "why": "first_look"}, "t": 1222.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9975, "epoch": 2, "hover": [21.93, 254.58, 25.0], "kind": "confirm", "scout": "s2", "task_id": "C0018-s2", "track_id": "T0120", "track_state": "TENTATIVE"}, "t": 1224.0, "type": "task_assigned"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-96", "track_id": "T0127", "xy": [464.12, 566.3]}, "t": 1238.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0127", "why": "first_look"}, "t": 1238.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0127", "why": "first_look"}, "t": 1238.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-97", "track_id": "T0128", "xy": [449.51, 568.04]}, "t": 1239.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0128", "why": "first_look"}, "t": 1239.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0128", "why": "first_look"}, "t": 1239.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9975, "scout": "s0", "tag_id": "s0-98", "track_id": "T0129", "xy": [475.66, 512.35]}, "t": 1255.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-99", "track_id": "T0130", "xy": [444.9, 449.11]}, "t": 1259.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0130", "why": "first_look"}, "t": 1259.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0130", "why": "first_look"}, "t": 1259.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9975, "conf_at_issue": 0.9975, "new_state": "TENTATIVE", "old_state": "TENTATIVE", "positive": true, "scout": "s2", "task_id": "C0018-s2", "track_id": "T0120"}, "t": 1260.7, "type": "confirm_result"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-100", "track_id": "T0131", "xy": [475.37, 432.19]}, "t": 1264.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0131", "why": "first_look"}, "t": 1264.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0131", "why": "first_look"}, "t": 1264.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9975, "epoch": 2, "hover": [475.66, 512.35, 25.0], "kind": "confirm", "scout": "s0", "task_id": "C0019-s0", "track_id": "T0129", "track_state": "TENTATIVE"}, "t": 1291.0, "type": "task_assigned"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-113", "track_id": "T0132", "xy": [10.63, 53.33]}, "t": 1296.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0132", "why": "first_look"}, "t": 1296.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0132", "why": "first_look"}, "t": 1296.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-114", "track_id": "T0133", "xy": [89.11, 63.88]}, "t": 1322.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0133", "why": "first_look"}, "t": 1322.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0133", "why": "first_look"}, "t": 1322.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9975, "conf_at_issue": 0.9975, "new_state": "TENTATIVE", "old_state": "TENTATIVE", "positive": true, "scout": "s0", "task_id": "C0019-s0", "track_id": "T0129"}, "t": 1332.3, "type": "confirm_result"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-115", "track_id": "T0134", "xy": [100.77, 134.74]}, "t": 1332.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0134", "why": "first_look"}, "t": 1332.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0134", "why": "first_look"}, "t": 1332.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9975, "epoch": 2, "hover": [187.74, 117.34, 25.0], "kind": "confirm", "scout": "s2", "task_id": "C0020-s2", "track_id": "T0092", "track_state": "TENTATIVE"}, "t": 1334.0, "type": "task_assigned"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-104", "track_id": "T0135", "xy": [459.25, 465.31]}, "t": 1338.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0135", "why": "first_look"}, "t": 1338.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0135", "why": "first_look"}, "t": 1338.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-105", "track_id": "T0136", "xy": [471.15, 486.74]}, "t": 1339.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0136", "why": "first_look"}, "t": 1339.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0136", "why": "first_look"}, "t": 1339.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9975, "epoch": 2, "hover": [474.3, 514.76, 25.0], "kind": "confirm", "scout": "s0", "task_id": "C0021-s0", "track_id": "T0129", "track_state": "TENTATIVE"}, "t": 1348.0, "type": "task_assigned"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-106", "track_id": "T0137", "xy": [442.87, 504.44]}, "t": 1352.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0137", "why": "first_look"}, "t": 1352.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0137", "why": "first_look"}, "t": 1352.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9975, "new": "CONFIRMED", "old": "TENTATIVE", "task_id": "C0020-s2", "track_id": "T0092", "why": "positive_look"}, "t": 1352.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.9975, "new": "CONFIRMED", "old": "TENTATIVE", "task_id": "C0020-s2", "track_id": "T0092", "why": "positive_look"}, "t": 1352.5, "type": "tag_confirmed"}
+{"actor": "c", "details": {"conf": 0.9975, "conf_at_issue": 0.9975, "new_state": "CONFIRMED", "old_state": "TENTATIVE", "positive": true, "scout": "s2", "task_id": "C0020-s2", "track_id": "T0092"}, "t": 1369.5, "type": "confirm_result"}
+{"actor": "c", "details": {"conf": 0.9975, "conf_at_issue": 0.9975, "new_state": "TENTATIVE", "old_state": "TENTATIVE", "positive": true, "scout": "s0", "task_id": "C0021-s0", "track_id": "T0129"}, "t": 1380.1, "type": "confirm_result"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-111", "track_id": "T0138", "xy": [358.93, 558.58]}, "t": 1401.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0138", "why": "first_look"}, "t": 1401.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0138", "why": "first_look"}, "t": 1401.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-112", "track_id": "T0139", "xy": [296.54, 553.72]}, "t": 1408.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0139", "why": "first_look"}, "t": 1408.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0139", "why": "first_look"}, "t": 1408.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-113", "track_id": "T0140", "xy": [259.61, 568.44]}, "t": 1415.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0140", "why": "first_look"}, "t": 1415.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0140", "why": "first_look"}, "t": 1415.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-120", "track_id": "T0141", "xy": [173.45, 63.94]}, "t": 1417.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0141", "why": "first_look"}, "t": 1417.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0141", "why": "first_look"}, "t": 1417.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9975, "epoch": 2, "hover": [13.24, 696.68, 25.0], "kind": "confirm", "scout": "s0", "task_id": "C0022-s0", "track_id": "T0027", "track_state": "TENTATIVE"}, "t": 1426.0, "type": "task_assigned"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-116", "track_id": "T0142", "xy": [209.51, 577.08]}, "t": 1431.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0142", "why": "first_look"}, "t": 1431.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0142", "why": "first_look"}, "t": 1431.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-115", "track_id": "T0143", "xy": [231.69, 583.38]}, "t": 1431.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0143", "why": "first_look"}, "t": 1431.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0143", "why": "first_look"}, "t": 1431.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-117", "track_id": "T0144", "xy": [141.4, 685.55]}, "t": 1462.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0144", "why": "first_look"}, "t": 1462.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0144", "why": "first_look"}, "t": 1462.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-124", "track_id": "T0145", "xy": [194.14, 171.47]}, "t": 1466.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0145", "why": "first_look"}, "t": 1466.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0145", "why": "first_look"}, "t": 1466.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-119", "track_id": "T0146", "xy": [80.36, 698.48]}, "t": 1467.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0146", "why": "first_look"}, "t": 1467.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0146", "why": "first_look"}, "t": 1467.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.9975, "new": "CONFIRMED", "old": "TENTATIVE", "task_id": "C0022-s0", "track_id": "T0027", "why": "positive_look"}, "t": 1482.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.9975, "new": "CONFIRMED", "old": "TENTATIVE", "task_id": "C0022-s0", "track_id": "T0027", "why": "positive_look"}, "t": 1482.1, "type": "tag_confirmed"}
+{"actor": "c", "details": {"conf": 0.9975, "conf_at_issue": 0.9975, "new_state": "CONFIRMED", "old_state": "TENTATIVE", "positive": true, "scout": "s0", "task_id": "C0022-s0", "track_id": "T0027"}, "t": 1497.1, "type": "confirm_result"}
+{"actor": "c", "details": {"coverage": 0.9994, "n_reported": 12}, "t": 1497.1, "type": "mission_complete"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-122", "track_id": "T0147", "xy": [6.54, 683.99]}, "t": 1499.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0147", "why": "first_look"}, "t": 1499.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0147", "why": "first_look"}, "t": 1499.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s0", "tag_id": "s0-123", "track_id": "T0148", "xy": [-9.51, 689.57]}, "t": 1499.1, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0148", "why": "first_look"}, "t": 1499.1, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0148", "why": "first_look"}, "t": 1499.1, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-126", "track_id": "T0149", "xy": [73.4, 124.44]}, "t": 1504.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0149", "why": "first_look"}, "t": 1504.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0149", "why": "first_look"}, "t": 1504.5, "type": "tag_rejected"}
+{"actor": "c", "details": {"conf": 0.0025, "scout": "s2", "tag_id": "s2-127", "track_id": "T0150", "xy": [105.99, 124.76]}, "t": 1504.5, "type": "tag_created"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0150", "why": "first_look"}, "t": 1504.5, "type": "track_state"}
+{"actor": "c", "details": {"conf": 0.0025, "new": "REJECTED", "old": "TENTATIVE", "task_id": null, "track_id": "T0150", "why": "first_look"}, "t": 1504.5, "type": "tag_rejected"}
