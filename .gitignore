@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+venvs/
+.pytest_cache/
+
+# Data, weights and generated outputs (never commit)
+data/
+datasets/
+runs/
+outputs/
+*.pt
+*.onnx
+*.tiff
+*.tif
+*.npy
+*.rrd
+*.bin
+
+# Node
+node_modules/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
