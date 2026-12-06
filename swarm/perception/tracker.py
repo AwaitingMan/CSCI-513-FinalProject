@@ -6,8 +6,11 @@ Stage A of research 03 section 6.2, ported from spikes/geotag/fusion_sim.py (Sco
      solved globally with the Hungarian algorithm. GPS is left out of the gate because the GPS error is
      shared by all frames of one pass (time-correlated, tau = 60 s).
   3. Static Kalman update of the tracklet position.
-  4. A tracklet closes when it has not been seen for more than close_after_s; it then becomes one Tag with
-     cov = P_rest + sigma_gps^2 I (GPS added back once), n_hits, n_frames_in_view and a confidence.
+  4. A tracklet closes when it has not been seen for more than close_after_s, or when it has been open for
+     max_look_s (a scout hovering over a target keeps seeing it, so without this cap the look never closes);
+     it then becomes one Tag with cov = P_rest + sigma_gps^2 I (GPS added back once), n_hits,
+     n_frames_in_view and a confidence. close_stale(t) applies the same rules without a frame (a scout that
+     stopped producing frames); flush() closes everything (end of a confirm hover, landing, end of mission).
 n_frames_in_view counts the frames in which the tracklet position projected inside the image (using the
 estimated pose), including frames where it was missed; it feeds the hit ratio of the confidence model.
 Never sees ground truth (T-PER-1).
@@ -46,6 +49,7 @@ class LookTracker:
     confidence_model: Callable[[LookEvidence], float] = field(default_factory=UncalibratedConfidence)
     gate: float = CHI2_2DOF_99
     close_after_s: float = 3.0           # research 03 value at 1 Hz; tune on tuning seeds only
+    max_look_s: Optional[float] = 10.0   # cap on one look (coordination request 3); None = no cap
     anchor: str = "center"               # nadir camera: box centre (see detector.box_anchor)
     view_margin_px: float = 0.0
     min_hits: int = 1                    # tracklets with fewer hits are dropped at close
@@ -97,8 +101,14 @@ class LookTracker:
         for j, (z, Rr, s) in enumerate(obs):
             if j not in used:
                 self._open.append(_Tracklet(z.copy(), Rr.copy(), [float(s)], t, t, 1, task_id))
-        # 4) close stale tracklets
-        return self._close(lambda k: t - k.t_last > self.close_after_s)
+        # 4) close stale or over-long tracklets
+        return self.close_stale(t)
+
+    def close_stale(self, t: float) -> List[Tag]:
+        """Close tracklets unseen for more than close_after_s or open for at least max_look_s at time t."""
+        cap = self.max_look_s
+        return self._close(lambda k: t - k.t_last > self.close_after_s
+                           or (cap is not None and t - k.t_first >= cap))
 
     def flush(self) -> List[Tag]:
         """Close every open tracklet (end of a look, end of a task, or end of mission)."""

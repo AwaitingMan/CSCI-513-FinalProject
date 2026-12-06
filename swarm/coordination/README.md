@@ -117,6 +117,19 @@ True flown tracks carry GNSS error. The minimum true NFZ distance seen is in the
 - **Confirm detours.** The scout rejoins its lane at the point where it left. Before this fix it transited
   straight to the end of the lane and skipped the rest of it, and the coordinator still counted the lane as
   covered.
+- **Confirm budget and mission end (with perception on).** Real perception opens a new TENTATIVE track from
+  any look, including transit and confirm-hover frames, so "complete when no track needs a confirm" never
+  held: with the stand-in detector no run ended before the time cap, and sweep detours for confirms
+  stretched coverage to 2-3 x the no-perception time (SIMULATION, tuning seeds). The rules now are:
+  - Scouts that are still sweeping take no confirm tasks (`confirm_max_detour_s = 0`). Scouts that have
+    finished their sweep do.
+  - Only tracks with conf >= `confirm_min_conf` (0.35) get confirm tasks. This is below `report_p`, so no
+    track that would be reported is skipped.
+  - When the coordinator's map is fully covered it logs `coverage_complete`. New confirm tasks are issued
+    for at most `confirm_drain_s` (240 s) after that. The mission completes when coverage is full, no confirm
+    task is open, and either no track needs a confirm (`end_rule: queue_drained`) or that window is over
+    (`end_rule: drain_window`).
+  - Tracks left unconfirmed keep their state: TENTATIVE tracks with conf >= 0.5 are still reported.
 
 ## Messaging (no `interfaces.py` change needed)
 
@@ -156,3 +169,18 @@ True flown tracks carry GNSS error. The minimum true NFZ distance seen is in the
 - Obstacles get no extra margin; the simulator does not model obstacle collisions.
 - A scout that dies during a blackout is declared only at blackout end + 3 s (full-blackout rule).
 - All harness numbers come from the point-mass harness with a synthetic detector. They are not final results.
+
+## Safety fixes found by falsification (2026-12-05)
+
+Real-simulator falsification (`results/falsification_prefix/`) found two defects; both are fixed and re-falsified
+(`results/falsification_before_after.md`, SIMULATION):
+
+- **Separation (`cbf.py`, `cbf_mode = "braking"`).** The old velocity-level barrier let a scout close on an
+  uncontrolled neighbour (a failed scout flying home at ~8 m/s) faster than the airframe could brake, given the
+  0.6 s velocity lag and 4 m/s^2 limit. The new barrier is a braking-distance barrier for a double integrator with
+  bounded acceleration (Wang, Ames, Egerstedt, IEEE T-RO 33(3), 2017, doi:10.1109/TRO.2017.2659727), mapped through
+  the lag model to a velocity command; fallback is a sideways escape instead of braking to zero. Guarantee (one
+  constant-velocity neighbour, exact state, wind within margin): separation stays >= r_safe = 5 m. Not covered:
+  manoeuvring or multiple simultaneous neighbours. Old barrier kept as `cbf_mode = "velocity"`.
+- **False failure after short blackouts (`heartbeat.py`).** The post-outage grace period now applies after any gap
+  in which no scout was heard for longer than `others_window_s`, not only after gaps longer than the timeout.

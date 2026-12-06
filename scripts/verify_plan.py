@@ -132,9 +132,12 @@ def s4_detector(c: Check):
         c.ok("ap50_voc_allpoint" in t, "test AP50 recorded")
     onnx = ROOT / "data/weights/heridal_y11n_640.onnx"
     if c.need(onnx):
-        r = run([PY, "-c", "import onnxruntime as o,sys;s=o.InferenceSession(sys.argv[1]);print(s.get_inputs()[0].shape)",
-                 str(onnx)])
-        c.ok(r.returncode == 0 and "640" in r.stdout, f"ONNX loads in onnxruntime, input {r.stdout.strip()}")
+        # fixed (1,3,640,640) or dynamic export: either way it must run on one 640x640 tile and give (1, 4+nc, N)
+        r = run([PY, "-c", "import numpy as np,onnxruntime as o,sys;s=o.InferenceSession(sys.argv[1]);"
+                 "i=s.get_inputs()[0];y=s.run(None,{i.name:np.zeros((1,3,640,640),np.float32)})[0];"
+                 "print(i.shape,y.shape)", str(onnx)])
+        c.ok(r.returncode == 0 and "(1, 5," in r.stdout,
+             f"ONNX runs in onnxruntime on a 640x640 tile: {r.stdout.strip() or r.stderr.strip()[-200:]}")
 
 
 def s5_freeze(c: Check):
@@ -160,7 +163,9 @@ def s6_eval(c: Check):
     cfg = tomllib.loads((ROOT / "swarm/experiments/config.toml").read_text())
     tm = ROOT / cfg["calibration"]["t_max_file"]
     if c.need(tm):
-        c.ok(set(cfg["matrix"]["map_sizes"]) <= set(jload(tm)), "t_max.json covers every map size")
+        tmx = jload(tm).get("t_max", {})
+        c.ok(all((tmx.get(m) or {}).get("t_max_s") for m in cfg["matrix"]["map_sizes"]),
+             f"t_max.json has a calibrated t_max_s for every map size {sorted(tmx)}")
     p = ROOT / "results/matrix.csv"
     if not c.need(p):
         return
@@ -169,8 +174,8 @@ def s6_eval(c: Check):
     c.ok(len(rs) == want, f"matrix.csv has {want} rows (got {len(rs)})")
     held = {str(s) for s in cfg["seeds"]["held_out"]}
     c.ok(all(r.get("seed") in held for r in rs), "every row is a held-out seed")
-    for col in ("recall", "precision"):
-        c.ok(all(r.get(col, "") != "" for r in rs), f"column {col} filled in every row")
+    for col in ("victim_recall", "victim_precision"):  # names written by swarm/experiments/metrics.py
+        c.ok(all(r.get(col, "").lower() not in ("", "nan") for r in rs), f"column {col} filled in every row")
     c.ok(len(list((ROOT / "results/plots").glob("*.png"))) >= 1, "results/plots has plots")
 
 

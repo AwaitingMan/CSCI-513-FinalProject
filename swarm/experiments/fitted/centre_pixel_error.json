@@ -1,0 +1,121 @@
+{
+ "camera_hz": 1.0,
+ "config_sha256": "81f98002d7f2fe7bd576aecd67eee6cbda78d2af4cdf0cd80e3eabaabb559815",
+ "crops": {
+  "sources": [
+   "distractor:directory:n=200",
+   "person:directory:n=262"
+  ],
+  "synthetic_cartoons": false
+ },
+ "det_mode": "tiled",
+ "failure_level": "none",
+ "generated_by": "swarm.experiments.fit_perception",
+ "git_hash": [
+  "b2a75eaeb15d6c2f208f26096a09c80373cdeeef"
+ ],
+ "heldout_seeds_declared": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005
+ ],
+ "label": "SIMULATION, tuning seeds",
+ "map_sizes": [
+  "medium",
+  "small"
+ ],
+ "mean_dx_px": 0.456,
+ "mean_dy_px": 0.4969,
+ "model_path": "/Users/hirakdesai/Developer/USC/CSCI-513-FinalProject/data/weights/heridal_y11n_640.onnx",
+ "model_sha256": "e3ca0717da5411ee69a67c4b75e9693371e898671aa93cf76121009f0d39f955",
+ "n": 2551,
+ "radial_median_px": 1.9617,
+ "radial_p90_px": 4.3854,
+ "replaces": "GeotagNoise.sigma_px = 3.0 and MeasuredDetectorParams.pixel_sigma = 3.0 (research 03 assumption)",
+ "rms_dx_px": 3.1179,
+ "rms_dy_px": 3.1031,
+ "runs": [
+  {
+   "dir": "runs/fit/tiled_camera/small_none_s0",
+   "map_size": "small",
+   "n_frames": 1530,
+   "n_looks": 276,
+   "seed": 0
+  },
+  {
+   "dir": "runs/fit/tiled_camera/small_none_s1",
+   "map_size": "small",
+   "n_frames": 1593,
+   "n_looks": 368,
+   "seed": 1
+  },
+  {
+   "dir": "runs/fit/tiled_camera/small_none_s2",
+   "map_size": "small",
+   "n_frames": 1623,
+   "n_looks": 379,
+   "seed": 2
+  },
+  {
+   "dir": "runs/fit/tiled_camera/small_none_s3",
+   "map_size": "small",
+   "n_frames": 1533,
+   "n_looks": 305,
+   "seed": 3
+  },
+  {
+   "dir": "runs/fit/tiled_camera/small_none_s4",
+   "map_size": "small",
+   "n_frames": 1533,
+   "n_looks": 321,
+   "seed": 4
+  },
+  {
+   "dir": "runs/fit/tiled_camera/medium_none_s0",
+   "map_size": "medium",
+   "n_frames": 3216,
+   "n_looks": 375,
+   "seed": 0
+  },
+  {
+   "dir": "runs/fit/tiled_camera/medium_none_s1",
+   "map_size": "medium",
+   "n_frames": 2988,
+   "n_looks": 386,
+   "seed": 1
+  },
+  {
+   "dir": "runs/fit/tiled_camera/medium_none_s2",
+   "map_size": "medium",
+   "n_frames": 3117,
+   "n_looks": 309,
+   "seed": 2
+  },
+  {
+   "dir": "runs/fit/tiled_camera/medium_none_s3",
+   "map_size": "medium",
+   "n_frames": 3051,
+   "n_looks": 306,
+   "seed": 3
+  },
+  {
+   "dir": "runs/fit/tiled_camera/medium_none_s4",
+   "map_size": "medium",
+   "n_frames": 3045,
+   "n_looks": 333,
+   "seed": 4
+  }
+ ],
+ "score_thr": 0.4085,
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "sigma_px_per_axis_rms": 3.1105,
+ "sprite_mode": "camera"
+}

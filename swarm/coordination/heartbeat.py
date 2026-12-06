@@ -11,6 +11,13 @@ Rules (docs/research/04-coordination.md section 4.3):
 - after an outage ends, nobody is declared for one more timeout (grace), so a live scout whose first
   post-outage messages were lost is not declared failed; a scout that died during the outage is then
   declared at outage_end + timeout (the T-FAULT-1 clock starts there; documented limitation);
+- the same grace applies after any shorter quiet gap, i.e. any interval in which no alive scout was heard
+  for longer than `others_window_s` (safety fix, Dec 6). Before, the grace needed a full outage (someone
+  silent > timeout while nobody was heard), so a blackout SHORTER than the timeout never started it: when
+  the link came back, the scout heard first made "another scout heard within 1 s" true, and a live scout
+  whose first post-blackout messages were lost was declared failed (real-simulator falsification,
+  no_false_failure counterexamples, blackouts 1.8-2.7 s). Outside quiet gaps detection is unchanged; a
+  scout that dies just before or during a gap is declared at gap_end + timeout at the latest;
 - a declared scout that is heard again rejoins (false declarations are harmless by design).
 """
 from __future__ import annotations
@@ -26,6 +33,8 @@ class HeartbeatMonitor:
         self.declared = {s: False for s in scout_ids}
         self.in_outage = False
         self.outage_end_t = -1e9
+        self.in_gap = False              # no alive scout heard within others_window (any length of quiet)
+        self.gap_end_t = -1e9
         self.declared_at: dict = {}
 
     def heard(self, scout_id: str, t: float) -> bool:
@@ -49,6 +58,11 @@ class HeartbeatMonitor:
             return failed, events
         silent = [s for s in alive if t - self.last_heard[s] > self.timeout]
         heard = [s for s in alive if t - self.last_heard[s] <= self.others_window]
+        if not heard:
+            self.in_gap = True
+        elif self.in_gap:
+            self.in_gap = False
+            self.gap_end_t = t
         if silent and not heard:
             if not self.in_outage:
                 self.in_outage = True
@@ -59,7 +73,7 @@ class HeartbeatMonitor:
             self.in_outage = False
             self.outage_end_t = t
             events.append(Event(t=t, type="link_outage_end", actor="c", details={"heard": sorted(heard)}))
-        if t - self.outage_end_t < self.timeout:
+        if t - max(self.outage_end_t, self.gap_end_t) < self.timeout:
             return failed, events
         for s in sorted(silent):
             self.declared[s] = True

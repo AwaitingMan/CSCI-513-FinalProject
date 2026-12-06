@@ -1,0 +1,254 @@
+{
+ "camera_hz": 1.0,
+ "centre_pixel_error": {
+  "mean_dx_px": 0.456,
+  "mean_dy_px": 0.4969,
+  "n": 2551,
+  "radial_median_px": 1.9617,
+  "radial_p90_px": 4.3854,
+  "replaces": "GeotagNoise.sigma_px = 3.0 and MeasuredDetectorParams.pixel_sigma = 3.0 (research 03 assumption)",
+  "rms_dx_px": 3.1179,
+  "rms_dy_px": 3.1031,
+  "sigma_px_per_axis_rms": 3.1105
+ },
+ "config_sha256": "81f98002d7f2fe7bd576aecd67eee6cbda78d2af4cdf0cd80e3eabaabb559815",
+ "crops": {
+  "sources": [
+   "distractor:directory:n=200",
+   "person:directory:n=262"
+  ],
+  "synthetic_cartoons": false
+ },
+ "det_mode": "tiled",
+ "failure_level": "none",
+ "fit_notes": {
+  "beta_mass_above_threshold": {
+   "distractor": 0.95471,
+   "fp": 0.908664,
+   "tp": 0.974116
+  },
+  "carried_from_defaults": [
+   "edge_margin_px",
+   "person_len_m",
+   "person_wid_m"
+  ],
+  "fitted_fields": [
+   "recall",
+   "fp_per_frame",
+   "score_threshold",
+   "pixel_sigma",
+   "tp_score_ab",
+   "fp_score_ab",
+   "distractor_recall",
+   "distractor_score_ab"
+  ],
+  "measured_before_truncation_correction": {
+   "distractor_recall": 0.07428,
+   "fp_per_frame": 0.247062,
+   "recall": 0.511555
+  },
+  "n_clutter": 5739,
+  "n_distractor_hits": 319,
+  "n_distractor_views": 4306,
+  "n_frames": 23229,
+  "n_victim_hit": 2456,
+  "n_victim_in_view": 4801
+ },
+ "frame_summary": {
+  "clutter_detections": 5739,
+  "clutter_per_frame": 0.2471,
+  "detections": 8609,
+  "distractor_detections": 319,
+  "distractor_views": 4306,
+  "distractor_views_detected": 319,
+  "frame_precision": 0.2963,
+  "frame_recall": 0.5116,
+  "frame_recall_all_views": 0.4994,
+  "frames": 23229,
+  "recall_by_box_size": [
+   {
+    "detected": 0,
+    "recall": 0.0,
+    "size_px_hi": 20.0,
+    "size_px_lo": 0.0,
+    "victim_views": 1
+   },
+   {
+    "detected": 10,
+    "recall": 0.1,
+    "size_px_hi": 30.0,
+    "size_px_lo": 20.0,
+    "victim_views": 100
+   },
+   {
+    "detected": 320,
+    "recall": 0.3783,
+    "size_px_hi": 40.0,
+    "size_px_lo": 30.0,
+    "victim_views": 846
+   },
+   {
+    "detected": 884,
+    "recall": 0.4961,
+    "size_px_hi": 50.0,
+    "size_px_lo": 40.0,
+    "victim_views": 1782
+   },
+   {
+    "detected": 1042,
+    "recall": 0.5757,
+    "size_px_hi": 70.0,
+    "size_px_lo": 50.0,
+    "victim_views": 1810
+   },
+   {
+    "detected": 185,
+    "recall": 0.7708,
+    "size_px_hi": 100.0,
+    "size_px_lo": 70.0,
+    "victim_views": 240
+   },
+   {
+    "detected": 15,
+    "recall": 0.6818,
+    "size_px_hi": null,
+    "size_px_lo": 100.0,
+    "victim_views": 22
+   }
+  ],
+  "victim_detections": 2551,
+  "victim_views_all": 5108,
+  "victim_views_detected_all": 2551,
+  "victim_views_detected_in_margin": 2456,
+  "victim_views_in_margin": 4801
+ },
+ "generated_by": "swarm.experiments.fit_perception",
+ "git_hash": [
+  "b2a75eaeb15d6c2f208f26096a09c80373cdeeef"
+ ],
+ "heldout_seeds_declared": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005
+ ],
+ "label": "SIMULATION, tuning seeds",
+ "map_sizes": [
+  "medium",
+  "small"
+ ],
+ "match_rule": "one-to-one greedy by centre distance; pair if IoU >= 0.1 or detection centre inside the true box; victims first, then distractors; recall counts victims whose centre is >= 20.0 px inside the image",
+ "model_path": "/Users/hirakdesai/Developer/USC/CSCI-513-FinalProject/data/weights/heridal_y11n_640.onnx",
+ "model_sha256": "e3ca0717da5411ee69a67c4b75e9693371e898671aa93cf76121009f0d39f955",
+ "params": {
+  "distractor_recall": 0.0778041952474364,
+  "distractor_score_ab": [
+   17.054167311431573,
+   13.347741049944572
+  ],
+  "edge_margin_px": 20.0,
+  "fp_per_frame": 0.2718956026520114,
+  "fp_score_ab": [
+   19.70970382587922,
+   18.494572424489963
+  ],
+  "person_len_m": [
+   1.5,
+   1.9
+  ],
+  "person_wid_m": [
+   0.4,
+   0.6
+  ],
+  "pixel_sigma": 3.1105076128132008,
+  "recall": 0.5251480115025008,
+  "score_threshold": 0.4085,
+  "status": "FITTED:heridal_y11n_640.onnx@e3ca0717da54;tiled;camera;seeds=[0, 1, 2, 3, 4]",
+  "tp_score_ab": [
+   11.34171502554966,
+   6.51344287578478
+  ]
+ },
+ "runs": [
+  {
+   "dir": "runs/fit/tiled_camera/small_none_s0",
+   "map_size": "small",
+   "n_frames": 1530,
+   "n_looks": 276,
+   "seed": 0
+  },
+  {
+   "dir": "runs/fit/tiled_camera/small_none_s1",
+   "map_size": "small",
+   "n_frames": 1593,
+   "n_looks": 368,
+   "seed": 1
+  },
+  {
+   "dir": "runs/fit/tiled_camera/small_none_s2",
+   "map_size": "small",
+   "n_frames": 1623,
+   "n_looks": 379,
+   "seed": 2
+  },
+  {
+   "dir": "runs/fit/tiled_camera/small_none_s3",
+   "map_size": "small",
+   "n_frames": 1533,
+   "n_looks": 305,
+   "seed": 3
+  },
+  {
+   "dir": "runs/fit/tiled_camera/small_none_s4",
+   "map_size": "small",
+   "n_frames": 1533,
+   "n_looks": 321,
+   "seed": 4
+  },
+  {
+   "dir": "runs/fit/tiled_camera/medium_none_s0",
+   "map_size": "medium",
+   "n_frames": 3216,
+   "n_looks": 375,
+   "seed": 0
+  },
+  {
+   "dir": "runs/fit/tiled_camera/medium_none_s1",
+   "map_size": "medium",
+   "n_frames": 2988,
+   "n_looks": 386,
+   "seed": 1
+  },
+  {
+   "dir": "runs/fit/tiled_camera/medium_none_s2",
+   "map_size": "medium",
+   "n_frames": 3117,
+   "n_looks": 309,
+   "seed": 2
+  },
+  {
+   "dir": "runs/fit/tiled_camera/medium_none_s3",
+   "map_size": "medium",
+   "n_frames": 3051,
+   "n_looks": 306,
+   "seed": 3
+  },
+  {
+   "dir": "runs/fit/tiled_camera/medium_none_s4",
+   "map_size": "medium",
+   "n_frames": 3045,
+   "n_looks": 333,
+   "seed": 4
+  }
+ ],
+ "score_thr": 0.4085,
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "sprite_mode": "camera"
+}

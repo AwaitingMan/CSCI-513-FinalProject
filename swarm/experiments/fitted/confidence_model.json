@@ -1,0 +1,222 @@
+{
+ "brier": {
+  "base_rate_constant": 0.158457,
+  "fitted_leave-one-seed-out": 0.114731,
+  "isotonic_leave-one-seed-out": 0.125602,
+  "uncalibrated_baseline": 0.18001
+ },
+ "camera_hz": 1.0,
+ "confidence_model": {
+  "b": -2.6129742914238987,
+  "base_rate": 0.19743895175699822,
+  "fit_seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "heldout_seeds_declared": [
+   1001,
+   1002,
+   1003,
+   1004,
+   1005
+  ],
+  "method": "platt",
+  "n_samples": 3358,
+  "w": [
+   3.0169844134189763,
+   0.601520507097135,
+   0.2757127778142157
+  ]
+ },
+ "config_sha256": "81f98002d7f2fe7bd576aecd67eee6cbda78d2af4cdf0cd80e3eabaabb559815",
+ "crops": {
+  "sources": [
+   "distractor:directory:n=200",
+   "person:directory:n=262"
+  ],
+  "synthetic_cartoons": false
+ },
+ "det_mode": "tiled",
+ "failure_level": "none",
+ "generated_by": "swarm.experiments.fit_perception",
+ "git_hash": [
+  "b2a75eaeb15d6c2f208f26096a09c80373cdeeef"
+ ],
+ "heldout_seeds_declared": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005
+ ],
+ "label": "SIMULATION, tuning seeds",
+ "label_rule": "1 if a true victim lies within 5.0 m of the look's estimated position",
+ "map_sizes": [
+  "medium",
+  "small"
+ ],
+ "match_radius_m": 5.0,
+ "method": "platt",
+ "model_path": "/Users/hirakdesai/Developer/USC/CSCI-513-FinalProject/data/weights/heridal_y11n_640.onnx",
+ "model_sha256": "e3ca0717da5411ee69a67c4b75e9693371e898671aa93cf76121009f0d39f955",
+ "n_looks": 3358,
+ "n_positive": 663,
+ "reliability_png": "reliability.png",
+ "reliability_predictions": "leave-one-seed-out",
+ "reliability_table": [
+  {
+   "bin_hi": 0.1,
+   "bin_lo": 0.0,
+   "frac_true": 0.0688,
+   "mean_pred": 0.0596,
+   "n": 1527
+  },
+  {
+   "bin_hi": 0.2,
+   "bin_lo": 0.1,
+   "frac_true": 0.1429,
+   "mean_pred": 0.1423,
+   "n": 798
+  },
+  {
+   "bin_hi": 0.3,
+   "bin_lo": 0.2,
+   "frac_true": 0.2102,
+   "mean_pred": 0.2446,
+   "n": 371
+  },
+  {
+   "bin_hi": 0.4,
+   "bin_lo": 0.3,
+   "frac_true": 0.3155,
+   "mean_pred": 0.3483,
+   "n": 187
+  },
+  {
+   "bin_hi": 0.5,
+   "bin_lo": 0.4,
+   "frac_true": 0.3516,
+   "mean_pred": 0.4521,
+   "n": 128
+  },
+  {
+   "bin_hi": 0.6,
+   "bin_lo": 0.5,
+   "frac_true": 0.56,
+   "mean_pred": 0.5512,
+   "n": 100
+  },
+  {
+   "bin_hi": 0.7,
+   "bin_lo": 0.6,
+   "frac_true": 0.6753,
+   "mean_pred": 0.6496,
+   "n": 77
+  },
+  {
+   "bin_hi": 0.8,
+   "bin_lo": 0.7,
+   "frac_true": 0.84,
+   "mean_pred": 0.7519,
+   "n": 75
+  },
+  {
+   "bin_hi": 0.9,
+   "bin_lo": 0.8,
+   "frac_true": 0.954,
+   "mean_pred": 0.8518,
+   "n": 87
+  },
+  {
+   "bin_hi": 1.0,
+   "bin_lo": 0.9,
+   "frac_true": 1.0,
+   "mean_pred": 0.9185,
+   "n": 8
+  }
+ ],
+ "runs": [
+  {
+   "dir": "runs/fit/tiled_camera/small_none_s0",
+   "map_size": "small",
+   "n_frames": 1530,
+   "n_looks": 276,
+   "seed": 0
+  },
+  {
+   "dir": "runs/fit/tiled_camera/small_none_s1",
+   "map_size": "small",
+   "n_frames": 1593,
+   "n_looks": 368,
+   "seed": 1
+  },
+  {
+   "dir": "runs/fit/tiled_camera/small_none_s2",
+   "map_size": "small",
+   "n_frames": 1623,
+   "n_looks": 379,
+   "seed": 2
+  },
+  {
+   "dir": "runs/fit/tiled_camera/small_none_s3",
+   "map_size": "small",
+   "n_frames": 1533,
+   "n_looks": 305,
+   "seed": 3
+  },
+  {
+   "dir": "runs/fit/tiled_camera/small_none_s4",
+   "map_size": "small",
+   "n_frames": 1533,
+   "n_looks": 321,
+   "seed": 4
+  },
+  {
+   "dir": "runs/fit/tiled_camera/medium_none_s0",
+   "map_size": "medium",
+   "n_frames": 3216,
+   "n_looks": 375,
+   "seed": 0
+  },
+  {
+   "dir": "runs/fit/tiled_camera/medium_none_s1",
+   "map_size": "medium",
+   "n_frames": 2988,
+   "n_looks": 386,
+   "seed": 1
+  },
+  {
+   "dir": "runs/fit/tiled_camera/medium_none_s2",
+   "map_size": "medium",
+   "n_frames": 3117,
+   "n_looks": 309,
+   "seed": 2
+  },
+  {
+   "dir": "runs/fit/tiled_camera/medium_none_s3",
+   "map_size": "medium",
+   "n_frames": 3051,
+   "n_looks": 306,
+   "seed": 3
+  },
+  {
+   "dir": "runs/fit/tiled_camera/medium_none_s4",
+   "map_size": "medium",
+   "n_frames": 3045,
+   "n_looks": 333,
+   "seed": 4
+  }
+ ],
+ "score_thr": 0.4085,
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "sprite_mode": "camera"
+}

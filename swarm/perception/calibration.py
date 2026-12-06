@@ -172,7 +172,11 @@ def save_model(model, path) -> None:
 
 
 def load_model(path):
+    """save_model's format, or swarm.experiments.fit_perception's confidence_model.json (the model nested under
+    "confidence_model", fit metadata at the top level)."""
     d = json.loads(Path(path).read_text())
+    if isinstance(d.get("confidence_model"), dict):
+        d = dict(d["confidence_model"])
     m = d.pop("method")
     if m == "platt":
         return PlattConfidence(method=m, **d)

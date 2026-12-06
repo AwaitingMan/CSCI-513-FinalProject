@@ -284,6 +284,7 @@ class TagStore:
     def needs_confirm(self, tr: Track, t: float) -> bool:
         return (tr.state == TrackState.TENTATIVE and tr.confirm_pending is None
                 and tr.confirm_tasks < self.p.max_confirms_per_track
+                and tr.conf >= self.p.confirm_min_conf
                 and t - tr.t_updated >= self.p.confirm_min_age_s)
 
     def final_list(self) -> list:

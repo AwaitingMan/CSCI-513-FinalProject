@@ -4,7 +4,9 @@
     .venv/bin/python -m swarm.experiments.runner --split held_out --reuse     # monitor + score existing runs only
 
 For every run: simulate (unless --reuse finds runs_root/<run_id>/trace.csv), monitor all STL specs
-(robustness.json + robustness_signals.csv next to the trace), compute the metrics row. Then write the CSV, the plots
+(robustness.json + robustness_signals.csv next to the trace), score victims (swarm.experiments.score -> score.json,
+when the run logged tags.jsonl, i.e. perception was wired: --sim swarm.sim.run:run_config_onnx or run_config_sensor),
+compute the metrics row. Then write the CSV, the plots
 and the offline dashboard. Held-out runs require a calibrated T_max for every map size and `frozen = true` in the
 config (or --allow-unfrozen, which is recorded in every row's split column as "held_out_UNFROZEN").
 """
@@ -14,6 +16,7 @@ import argparse
 import csv
 import importlib
 import math
+import os
 import sys
 import time
 from multiprocessing import Pool
@@ -39,8 +42,12 @@ def _job(args) -> dict:
         if sim_ref is None:
             raise FileNotFoundError(f"{trace_p} missing and no --sim given")
         scen = xcfg.scenario_for(cfg, run, t_max, frames=frames)
+        os.environ["SWARM_EXPERIMENT_CONFIG"] = str(cfg["_path"])     # perception entries read [perception] here
         trace_p = Path(load_runner(sim_ref)(scen, run_dir))
     t_sim = time.perf_counter() - t0
+    if (run_dir / "tags.jsonl").exists() and (run_dir / "truth" / "ground_truth.json").exists():
+        from swarm.experiments import score as xscore
+        xscore.score_run(run_dir)
     tm = t_max.get(run.map_size)
     doc = monitor.run(trace_p, run_dir / "robustness.json", d_min=float(cfg["scenario"]["d_min_m"]), t_max=tm,
                       fault_level=run.failure_level)
@@ -80,6 +87,9 @@ def run_matrix(cfg_path, split: str, sim_ref: str | None, runs_root, results_csv
                 raise xcfg.ConfigError("config.toml is not frozen (pending decisions); pass --allow-unfrozen to run anyway")
             label = "held_out_UNFROZEN"
     runs = xcfg.matrix_runs(cfg, split)
+    pre = getattr(load_runner(sim_ref), "preflight", None) if sim_ref and not reuse else None
+    if pre is not None:                 # fitted-perception guard (swarm.sim.run) once, before any run starts
+        pre(cfg["_path"])
     jobs = [(cfg["_path"], r, t_max, sim_ref, str(runs_root), reuse, frames, label) for r in runs]
     t0 = time.time()
     if procs > 1:

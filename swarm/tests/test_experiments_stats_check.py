@@ -95,7 +95,10 @@ def test_selftest_pipeline(tmp_path):
     assert r["good_check_ok"] and r["good_checked"] == 8 and r["good_figures"] == 2
     assert not r["corrupted_check_ok"] and len(r["corrupted_problems"]) == 2
     rows = numbers.read_csv(r["results_csv"])
-    assert {row["split"] for row in rows} == {"held_out_UNFROZEN"}
+    # selftest runs on the real config.toml: label is held_out once frozen, held_out_UNFROZEN before
+    from swarm.experiments import config as xcfg
+    want = "held_out" if xcfg.load().get("frozen") else "held_out_UNFROZEN"
+    assert {row["split"] for row in rows} == {want}
     assert all(row["status_separation"] in ("pass", "fail") for row in rows)
     doc = json.loads(open(rows[0]["robustness_json"]).read())
     assert doc["params"]["t_max_s"] == float(rows[0]["t_max_s"])

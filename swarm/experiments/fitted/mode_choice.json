@@ -1,0 +1,45 @@
+{
+  "rule": "highest frame-level F1 (victim recall and precision at score_thr) on TUNING seeds 0-4, small map; runtime only has to fit the evaluation in time",
+  "physical_reason_sprite": "camera mode renders people at camera resolution per frame (what a drone camera sees); baked mode pastes them into the orthophoto and limits detail to the orthophoto ground resolution",
+  "candidates": [
+    {
+      "det_mode": "tiled",
+      "sprite_mode": "baked",
+      "frame_recall": "0.2188",
+      "frame_precision": "0.1857",
+      "f1": 0.2009,
+      "det_ms_per_frame_mean": "316.53"
+    },
+    {
+      "det_mode": "tiled",
+      "sprite_mode": "camera",
+      "frame_recall": "0.5367",
+      "frame_precision": "0.3886",
+      "f1": 0.4508,
+      "det_ms_per_frame_mean": "314.75"
+    },
+    {
+      "det_mode": "onepass",
+      "sprite_mode": "baked",
+      "frame_recall": "0.0377",
+      "frame_precision": "0.1523",
+      "f1": 0.0604,
+      "det_ms_per_frame_mean": "19.96"
+    },
+    {
+      "det_mode": "onepass",
+      "sprite_mode": "camera",
+      "frame_recall": "0.2068",
+      "frame_precision": "0.4913",
+      "f1": 0.2911,
+      "det_ms_per_frame_mean": "18.55"
+    }
+  ],
+  "chosen": {
+    "det_mode": "tiled",
+    "sprite_mode": "camera"
+  },
+  "source": "swarm/experiments/fitted/mode_comparison.csv",
+  "label": "SIMULATION, tuning seeds",
+  "decided_at": "2026-12-06T10:07:20-08:00"
+}

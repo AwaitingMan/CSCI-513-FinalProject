@@ -3,9 +3,23 @@
 # Failure levels and d_min below are the adopted defaults (2026-12-05). Set `frozen = true` and the date before
 # held-out runs; the runner refuses them while frozen = false unless --allow-unfrozen is given.
 version = 1
-frozen = false
-frozen_on = ""
+frozen = true
+frozen_on = "2026-12-06"
 pending = []
+
+[perception]
+# Chosen on TUNING seeds only, before any held-out run (2026-12-06):
+#   score_thr: best-F1 confidence on HERIDAL val (runs/val_eval/threshold_choice.json), fixed before the test eval.
+#   det_mode, sprite_mode: highest frame F1 on tuning seeds (swarm/experiments/fitted/mode_choice.json).
+#   camera_hz: the rate the fitted models were measured at (runs/fit/tiled_camera/*/fit_run.json).
+# Fitted files: swarm/experiments/fitted/ (confidence_model.json, sensor_model.json, centre_pixel_error.json).
+# Coordination thresholds (confirm_min_conf 0.35, confirm_drain_s 240) are not re-tuned for the trained model.
+det_mode = "tiled"
+sprite_mode = "camera"
+model = "data/weights/heridal_y11n_640.onnx"
+model_sha256 = "e3ca0717da5411ee69a67c4b75e9693371e898671aa93cf76121009f0d39f955"
+score_thr = 0.4085
+camera_hz = 1.0
 
 [matrix]
 map_sizes = ["small", "medium", "large"]

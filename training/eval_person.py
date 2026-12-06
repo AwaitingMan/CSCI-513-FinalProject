@@ -193,6 +193,11 @@ def main():
         "threads": a.threads,
     }
     (out / "metrics.json").write_text(json.dumps(res, indent=2))
+    # full precision-recall curve (one row per ranked detection), read by swarm/figures for figure 07a
+    with open(out / "pr_curve.csv", "w") as f:
+        f.write("conf,precision,recall\n")
+        for s_, p_, r_ in zip(scores, prec, rec):
+            f.write(f"{float(s_):.6f},{float(p_):.6f},{float(r_):.6f}\n")
     print(json.dumps(res, indent=2))
 
 

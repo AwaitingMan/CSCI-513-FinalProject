@@ -200,6 +200,21 @@ class GeotagNoise:
                    math.radians(p.yaw_sigma_deg), sigma_px, sigma_t_s, speed_mps)
 
 
+def load_sigma_px(path) -> float:
+    """Measured 1-sigma box-centre pixel error (per axis) for GeotagNoise.sigma_px, from
+    swarm.experiments.fit_perception's centre_pixel_error.json (key sigma_px_per_axis_rms; also accepts the same
+    block nested under "centre_pixel_error", as in sensor_model.json). Raises if the file has no measurement."""
+    import json
+    from pathlib import Path
+    d = json.loads(Path(path).read_text())
+    if "sigma_px_per_axis_rms" not in d and isinstance(d.get("centre_pixel_error"), dict):
+        d = d["centre_pixel_error"]
+    v = d.get("sigma_px_per_axis_rms")
+    if v is None or not math.isfinite(float(v)) or float(v) <= 0:
+        raise ValueError(f"{path}: no measured sigma_px_per_axis_rms (got {v!r}, n={d.get('n')})")
+    return float(v)
+
+
 _STEPS = np.array([0.01, 0.01, 0.01, 1e-5, 1e-5, 1e-5, 0.1, 0.1])   # central-difference steps (spike values)
 
 

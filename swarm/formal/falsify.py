@@ -15,14 +15,23 @@ that spec's RTAMT robustness. Both methods search the same box with the same bud
 monitored against *all* specs and logged (evals.jsonl). Every evaluation with robustness <= 0 on any spec is a
 counterexample: its params, simulator seed and robustness are saved as JSON (replay with swarm.formal.replay);
 the trace CSV is kept for the first and the most negative counterexample per (campaign, spec).
-The scenario seed is fixed per campaign (`--sim-seed`); use tuning seeds only (TARGETS rule 3).
+The scenario seed is fixed per campaign (`--sim-seed`) unless the simulator searches it (swarm.formal.sim_adapter
+maps its `scenario_u` variable onto tuning seeds); use tuning seeds only (TARGETS rule 3).
+
+Evaluation cache (`--cache-dir`, optional): the simulator is deterministic (checked by re-simulating every kept
+counterexample, and by swarm.formal.replay), so the monitor result of (simulator, settings, seed, params) is stored
+once and reused. Uniform-random campaigns with the same optimizer seed draw the same samples for every spec, so with
+the cache they cost one set of simulations instead of one per spec. Budget accounting is unchanged: every campaign
+still spends exactly `budget` evaluations, and cache hits are marked `"cached": true` in evals.jsonl.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import importlib
 import json
 import logging
+import os
 import subprocess
 import sys
 import time
@@ -57,6 +66,14 @@ def git_head() -> str | None:
                               check=True).stdout.strip()
     except Exception:
         return None
+
+
+def sim_settings(sim, fresh: bool = False) -> dict:
+    """Simulator settings outside `params` (controller, map, T_max, code hash), if the module reports them.
+    They are part of the evaluation-cache key."""
+    if not hasattr(sim, "settings"):
+        return {}
+    return sim.settings(fresh=True) if fresh else sim.settings()
 
 
 def monitor_params_for(sim, params: dict, seed: int) -> MonitorParams:
@@ -101,6 +118,7 @@ class CampaignSpec:
     simulator: str
     out_dir: str
     names: list = field(default_factory=list)
+    cache_dir: str | None = None
 
     @property
     def tag(self) -> str:
@@ -120,15 +138,41 @@ class SwarmCost(staliro.CostFunc):
         self.i = 0
         self.keep = {}      # spec -> {"first": (name, params, rho), "best": (...)}
         self.git = git_head()
+        self.settings = sim_settings(self.sim)
+        self.cache = Path(camp.cache_dir) if camp.cache_dir else None
+        if self.cache:
+            self.cache.mkdir(parents=True, exist_ok=True)
 
-    def evaluate(self, inputs):
-        params = {k: float(v) for k, v in inputs.static.items()}
+    def _cache_path(self, params: dict) -> Path | None:
+        if not self.cache:
+            return None
+        key = json.dumps({"sim": self.c.simulator, "settings": self.settings, "seed": self.c.sim_seed,
+                          "params": params}, sort_keys=True)
+        return self.cache / (hashlib.sha256(key.encode()).hexdigest()[:24] + ".json")
+
+    def _simulate_and_monitor(self, params: dict, mparams: MonitorParams):
+        cp = self._cache_path(params)
+        if cp is not None and cp.exists():
+            c = json.loads(cp.read_text())
+            return None, {"specs": c["specs"]}, c["sim_s"], c["monitor_s"], True
         t0 = time.perf_counter()
         trace = self.sim.simulate(params, self.c.sim_seed)
         t_sim = time.perf_counter() - t0
-        mparams = monitor_params_for(self.sim, params, self.c.sim_seed)
         res = monitor_trace(trace, mparams)
         t_mon = time.perf_counter() - t0 - t_sim
+        if cp is not None:
+            keep = ("robustness", "status", "applicable", "formula", "units", "vacuous")
+            c = {"params": params, "seed": self.c.sim_seed, "sim_s": round(t_sim, 4), "monitor_s": round(t_mon, 4),
+                 "specs": {k: {f: v.get(f) for f in keep} for k, v in res["specs"].items()}}
+            tmp = cp.with_suffix(f".tmp{os.getpid()}")
+            tmp.write_text(json.dumps(c))
+            os.replace(tmp, cp)
+        return trace, res, t_sim, t_mon, False
+
+    def evaluate(self, inputs):
+        params = {k: float(v) for k, v in inputs.static.items()}
+        mparams = monitor_params_for(self.sim, params, self.c.sim_seed)
+        trace, res, t_sim, t_mon, cached = self._simulate_and_monitor(params, mparams)
         rob = {k: v["robustness"] for k, v in res["specs"].items()}
         status = {k: v["status"] for k, v in res["specs"].items()}
         target = rob[self.c.spec_id]
@@ -139,7 +183,7 @@ class SwarmCost(staliro.CostFunc):
             raise RuntimeError(f"spec {self.c.spec_id} is not evaluable: {res['specs'][self.c.spec_id]}")
         self.i += 1
         rec = {"i": self.i, "params": params, "robustness": rob, "status": status, "target": target,
-               "sim_s": round(t_sim, 4), "monitor_s": round(t_mon, 4)}
+               "sim_s": round(t_sim, 4), "monitor_s": round(t_mon, 4), "cached": cached}
         with self.log.open("a") as f:
             f.write(json.dumps(rec) + "\n")
         for sid, st in status.items():
@@ -157,7 +201,7 @@ class SwarmCost(staliro.CostFunc):
             "simulator": self.c.simulator, "sim_seed": self.c.sim_seed, "params": params,
             "monitor_params": {"d_min_m": mparams.d_min_m, "t_max_s": mparams.t_max_s,
                                "fault_level": mparams.fault_level, "detect_bound_s": mparams.detect_bound_s},
-            "all_robustness": rob, "git_head": self.git,
+            "all_robustness": rob, "git_head": self.git, "simulator_settings": self.settings,
             "replay": f".venv/bin/python -m swarm.formal.replay {self.dir / 'cex' / (name + '.json')}",
         }
         (self.dir / "cex" / f"{name}.json").write_text(json.dumps(cex, indent=1))
@@ -214,6 +258,9 @@ def run_campaign(camp: CampaignSpec) -> dict:
            "sim_seed": camp.sim_seed, "n_sims": len(costs), "falsified": first is not None,
            "sims_to_first_cex": first, "n_cex": int(n_cex), "best_robustness": float(costs[best_i]),
            "best_eval_index": best_i + 1, "kept_traces": kept, "wall_s": round(wall, 2), "log": str(cost.log),
+           "simulator_settings": cost.settings,
+           "code_sha256": cost.settings.get("code_sha256"),
+           "code_changed_during_campaign": sim_settings(sim, fresh=True).get("code_sha256") != cost.settings.get("code_sha256"),
            "best_so_far": np.minimum.accumulate(costs).tolist()}
     (cost.dir / "campaign.json").write_text(json.dumps(out, indent=1))
     return out
@@ -323,20 +370,28 @@ def main(argv=None) -> int:
     ap.add_argument("--sim-seed", type=int, default=0, help="scenario seed, fixed per campaign (tuning seeds only)")
     ap.add_argument("--opt-seed0", type=int, default=1000)
     ap.add_argument("--procs", type=int, default=4)
+    ap.add_argument("--cache-dir", default=None, help="evaluation cache for the deterministic simulator (optional)")
     a = ap.parse_args(argv)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    camps = [CampaignSpec(s, m, r, a.budget, a.opt_seed0 + r, a.sim_seed, a.sim, str(out))
+    camps = [CampaignSpec(s, m, r, a.budget, a.opt_seed0 + r, a.sim_seed, a.sim, str(out), cache_dir=a.cache_dir)
              for s in a.specs for m in a.methods for r in range(a.repeats)]
     t0 = time.time()
     if a.procs > 1:
-        with Pool(a.procs) as pool:
+        with Pool(a.procs, maxtasksperchild=1) as pool:      # fresh process per campaign: code hash = code run
             results = pool.map(run_campaign, camps, chunksize=1)
     else:
         results = [run_campaign(c) for c in camps]
-    meta = {"simulator": a.sim, "budget": a.budget, "repeats": a.repeats, "sim_seed": a.sim_seed,
+    code_now = sim_settings(load_simulator(a.sim), fresh=True).get("code_sha256")
+    hashes = sorted({json.dumps(r.get("code_sha256"), sort_keys=True) for r in results})
+    meta = {"code_sha256_per_campaign_distinct": [json.loads(h) for h in hashes],
+            "code_consistent": len(hashes) == 1 and not any(r.get("code_changed_during_campaign") for r in results)
+                               and json.loads(hashes[0]) == code_now,
+            "code_sha256_at_end": code_now,
+            "simulator": a.sim, "budget": a.budget, "repeats": a.repeats, "sim_seed": a.sim_seed,
             "specs": a.specs, "methods": a.methods, "opt_seeds": [a.opt_seed0 + r for r in range(a.repeats)],
             "wall_s": round(time.time() - t0, 1), "git_head": git_head(),
+            "simulator_settings": sim_settings(load_simulator(a.sim)), "cache_dir": a.cache_dir,
             "bounds": {k: list(v) for k, v in load_simulator(a.sim).BOUNDS.items()}}
     summ = summarise(results)
     (out / "summary.json").write_text(json.dumps({"meta": meta, "summary": summ, "campaigns": [

@@ -42,13 +42,19 @@ class ControlOutput:
     status: Optional[Status] = None
 
 
-def _filter(params: CoordParams, v_des, neighbours, vz_max):
-    """neighbours: [(rel_pos, vel)] with rel_pos = p_neighbour - p_self (local sensing)."""
+def _filter(params: CoordParams, v_des, neighbours, vz_max, v_self=None):
+    """neighbours: [(rel_pos, vel)] with rel_pos = p_neighbour - p_self (local sensing). v_self: own velocity
+    (needed by the braking-distance barrier, params.cbf_mode == "braking")."""
     near = [(np.asarray(rp, float), np.asarray(vv, float)) for rp, vv in neighbours
             if np.linalg.norm(rp) <= params.sense_range_m]
+    extra = {}
+    if params.cbf_mode == "braking" and v_self is not None:
+        extra = dict(v_self=v_self, a_brake=params.cbf_brake_mps2, a_max=params.accel_mps2, tau_v=params.vel_lag_s,
+                     dt=params.ctrl_dt_s, brake_gamma=params.cbf_brake_gamma,
+                     brake_activate_m=params.cbf_brake_activate_m)
     v, info = cbf_filter(np.zeros(3), v_des, near, r_safe=params.r_safe_m, gamma=params.cbf_gamma,
                          v_max=params.cruise_mps, vz_max=vz_max, activate_m=params.cbf_activate_m,
-                         bias_gain=params.cbf_bias_gain)
+                         bias_gain=params.cbf_bias_gain, **extra)
     return tuple(float(a) for a in v), info
 
 
@@ -90,6 +96,7 @@ class CoordinatorController:
         self.next_send_t = 0.0
         self.next_alloc_t = 0.0
         self.mission_complete = False
+        self.t_cov_done: Optional[float] = None    # first time the coordinator's map had no uncovered cell
         self.started = False
         self.coord_start = tuple(float(v) for v in coord_start)
         self.station_xy = grid.center(grid.nearest_fly_cell(grid.n_cols * grid.cell_m / 2,
@@ -327,7 +334,13 @@ class CoordinatorController:
                 del self.confirms[tid]
         return ev
 
+    def _drain_over(self, t: float) -> bool:
+        """True once coverage is complete and the post-coverage confirm window (confirm_drain_s) has passed."""
+        return self.t_cov_done is not None and t - self.t_cov_done >= self.p.confirm_drain_s
+
     def _allocate_confirms(self, t: float) -> list:
+        if self._drain_over(t):
+            return []
         busy = {c["scout"] for c in self.confirms.values()}
         free = []
         for s in self.hb.alive():
@@ -411,13 +424,29 @@ class CoordinatorController:
         return sig
 
     def _check_complete(self, t: float) -> list:
-        if self.mission_complete or self.cov.uncovered().any() or self.confirms:
+        """Mission complete = full coverage in the coordinator's map, no open confirm task, and either no track
+        left that needs a confirm (queue drained) or the post-coverage confirm window is over (bounded drain:
+        perception keeps producing new TENTATIVE tracks from every look, so the queue alone need not empty)."""
+        if self.mission_complete:
             return []
-        if any(self.tags.needs_confirm(tr, t + 1e6) for tr in self.tags.tracks):
-            return []
+        ev = []
+        if self.t_cov_done is None:
+            if self.cov.uncovered().any():
+                return []
+            self.t_cov_done = t
+            ev.append(Event(t=t, type="coverage_complete", actor="c", details={
+                "coverage": round(self.cov.fraction(), 4), "n_confirm_issued": self.n_confirm}))
+        if self.confirms:
+            return ev
+        left = sum(1 for tr in self.tags.tracks if self.tags.needs_confirm(tr, t + 1e6))
+        if left and not self._drain_over(t):
+            return ev
         self.mission_complete = True
-        return [Event(t=t, type="mission_complete", actor="c", details={
-            "coverage": round(self.cov.fraction(), 4), "n_reported": len(self.victim_list())})]
+        ev.append(Event(t=t, type="mission_complete", actor="c", details={
+            "coverage": round(self.cov.fraction(), 4), "n_reported": len(self.victim_list()),
+            "n_confirm_issued": self.n_confirm, "confirms_left_unissued": left,
+            "end_rule": "drain_window" if left else "queue_drained"}))
+        return ev
 
     # ------------------------------------------------------------------ outgoing + own motion
     def _outgoing(self, t: float) -> list:
@@ -456,7 +485,7 @@ class CoordinatorController:
                 v_des = follow(pos, tgt, None, self.p.cruise_mps, self.p.accel_mps2, self.p.climb_mps, self.p.corner_r_m,
                            self._vel, self.p.vel_lag_s) \
                     if np.linalg.norm(pos - tgt) > self.p.arrive_m else np.zeros(3)
-        v, _ = _filter(self.p, v_des, neighbours, self.p.climb_mps)
+        v, _ = _filter(self.p, v_des, neighbours, self.p.climb_mps, v_self=self._vel)   # own velocity: last command
         self._last_cmd = np.asarray(v, float)
         return v
 
@@ -521,7 +550,7 @@ class ScoutController:
             for q in self.tagq:
                 q["sends"] = [s for s in q["sends"] if s <= cutoff]
         v_des = self._navigate(t, pos)
-        v, _ = _filter(self.p, v_des, neighbours, self.p.climb_mps)
+        v, _ = _filter(self.p, v_des, neighbours, self.p.climb_mps, v_self=self.vel)
         for g in new_tags:
             self.tagq.append({"tag": self._stamp(g), "sends": []})
         self._send_tags(t, out)

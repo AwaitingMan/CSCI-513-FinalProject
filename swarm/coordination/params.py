@@ -72,10 +72,19 @@ class CoordParams:
     confirm_min_age_s: float = 15.0  # TUNE. let the overlapping next lane look first
     confirm_grace_s: float = 8.0    # after a confirm hover, wait this long for its tag before a miss
     confirm_seen_penalty_s: float = 30.0  # prefer a scout that has not seen the track (independent GPS error)
-    confirm_max_detour_s: float = 30.0  # TUNE. a scout that is still sweeping only takes confirm tasks whose
-                                        # detour (out + back + hover + descend/climb) is at most this; scouts
-                                        # that finished their sweep take any confirm task
+    # Confirm budget with perception on (coordination fix, Dec 5, sensor stand-in on tuning seeds 0-4, small +
+    # medium, fault none + high): every look can open a new TENTATIVE track (transit and confirm-hover frames
+    # too), so confirm work had no bound. Before: 0/20 runs ended by mission_complete; 30-97 confirm tasks per
+    # run, about 9 % aimed at a true victim; sweep detours stretched medium coverage to 1450-2094 s.
+    confirm_max_detour_s: float = 0.0   # TUNE. a scout that is still sweeping takes confirm tasks only if the
+                                        # detour (out + back + hover + descend/climb) is at most this. 0 = never
+                                        # (was 30 s): only scouts that finished their sweep take confirm tasks
     confirm_deadline_margin_s: float = 30.0
+    confirm_min_conf: float = 0.35  # TUNE. only TENTATIVE tracks with conf >= this get confirm tasks (below
+                                    # report_p = 0.5, so no reported track is skipped; was 0)
+    confirm_drain_s: float = 240.0  # TUNE. once the coordinator's map is fully covered, new confirm tasks are
+                                    # issued for at most this long; then open ones finish and the mission ends
+                                    # (bounded drain; 120 s gave lower precision on the same tuning runs)
     alloc_period_s: float = 1.0
     # ---- separation (CBF). d_min comes from ScenarioConfig.d_min_m
     d_min_m: float = 2.0
@@ -84,6 +93,17 @@ class CoordParams:
     cbf_activate_m: float = 30.0
     cbf_bias_gain: float = 0.3      # deterministic right-hand bias against symmetric deadlock
     sense_range_m: float = 50.0     # neighbour state comes from local sensing within this range
+    # Safety fix (Dec 6, after real-simulator falsification, runs/falsify_real separation counterexamples):
+    # braking-distance barrier that accounts for the airframe's velocity lag and acceleration limit (cbf.py
+    # docstring, mode "braking"). Values are design choices from the simulator's documented model, not tuned.
+    cbf_mode: str = "braking"       # "braking" (since the fix) | "velocity" (original single-integrator barrier)
+    cbf_brake_mps2: float = 2.5     # a_b: deceleration the barrier plans with. kappa * accel_mps2 = 3.68 m/s^2 is
+                                    # what a held command can deliver; 1.2 m/s^2 left for wind gusts (simulator:
+                                    # stationary std 0.47 m/s^2, swarm/sim/kinematics.py)
+    cbf_brake_gamma: float = 1.0    # 1/s, class-K gain on the braking barrier h (units m/s)
+    cbf_brake_activate_m: float = 50.0  # rows for every sensed neighbour (= sense_range_m): at 8 m/s each the
+                                        # braking distance plus r_safe needs up to about 56 m
+    ctrl_dt_s: float = 0.1          # control tick (interfaces.TRACE_DT_S): a command is held this long
     # ---- partition
     partition_iters: int = 400
     partition_tol: float = 0.01
