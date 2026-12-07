@@ -1,0 +1,7 @@
+{
+ "figure": "results/plots/robustness_distributions.png",
+ "source_csv": "results/matrix.csv",
+ "csv_sha256": "5c74e6cc298eec54d6cd5e43843121d97b303fc1a8e7c819e110fdc9019a472d",
+ "generator": "swarm.experiments.plots",
+ "created_utc": "2026-12-06T22:55:19+00:00"
+}

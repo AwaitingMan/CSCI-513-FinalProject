@@ -1,6 +1,6 @@
 # Presentation media
 
-Collected automatically by `scripts/media_collector.py` (181 items, last update 2026-12-06T14:46:27-08:00).
+Collected automatically by `scripts/media_collector.py` (204 items, last update 2026-12-06T19:06:40-08:00).
 Each item lists its source file and the numbers read from it. Simulation results are labelled.
 Binaries are git-ignored: regenerate with `python scripts/media_collector.py collect`.
 
@@ -10,14 +10,15 @@ Binaries are git-ignored: regenerate with `python scripts/media_collector.py col
 | [training](#training) | 20 |
 | [detector-eval](#detector-eval) | 16 |
 | [perception](#perception) | 2 |
-| [simulator](#simulator) | 36 |
+| [simulator](#simulator) | 37 |
 | [integration](#integration) | 19 |
 | [coordination](#coordination) | 2 |
 | [formal](#formal) | 9 |
-| [figures](#figures) | 8 |
-| [demo](#demo) | 12 |
-| [dashboard](#dashboard) | 2 |
-| [slides](#slides) | 26 |
+| [results](#results) | 2 |
+| [figures](#figures) | 14 |
+| [demo](#demo) | 18 |
+| [dashboard](#dashboard) | 4 |
+| [slides](#slides) | 32 |
 
 ## training-progress
 
@@ -364,6 +365,11 @@ Binaries are git-ignored: regenerate with `python scripts/media_collector.py col
 
 ## simulator
 
+**Simulator ground-truth overview, run demo (simulation)**  
+2026-12-06T15:06:30-08:00 · source `runs/demo/truth/overview.png` · false_victim_rate=0.2, precision=0.8, recall=0.2
+
+<img src="simulator/20261206-150630_overview.png" width="420">
+
 **Simulator ground-truth overview, run sim_demo (simulation)**  
 2026-12-05T20:54:45-08:00 · source `runs/sim_demo/truth/overview.png`
 
@@ -700,7 +706,49 @@ Binaries are git-ignored: regenerate with `python scripts/media_collector.py col
 
 <img src="formal/20261205-205446_separation_i0084.replay.png" width="420">
 
+## results
+
+**Evaluation-matrix plot: coverage curves (simulation, held-out seeds)**  
+2026-12-06T14:56:28-08:00 · source `results/plots/coverage_curves.png`
+
+<img src="results/20261206-145628_coverage_curves.png" width="420">
+
+**Evaluation-matrix plot: robustness distributions (simulation, held-out seeds)**  
+2026-12-06T14:56:28-08:00 · source `results/plots/robustness_distributions.png`
+
+<img src="results/20261206-145628_robustness_distributions.png" width="420">
+
 ## figures
+
+**Report figure: 08b eval victims**  
+2026-12-06T15:06:30-08:00 · source `results/figures/08b_eval_victims.png`
+
+<img src="figures/20261206-150630_08b_eval_victims.png" width="420">
+
+**Report figure: 05b geotag measured**  
+2026-12-06T14:56:28-08:00 · source `results/figures/05b_geotag_measured.png`
+
+<img src="figures/20261206-145628_05b_geotag_measured.png" width="420">
+
+**Report figure: 07a detector pr**  
+2026-12-06T14:56:28-08:00 · source `results/figures/07a_detector_pr.png`
+
+<img src="figures/20261206-145628_07a_detector_pr.png" width="420">
+
+**Report figure: 07b detector examples**  
+2026-12-06T14:56:28-08:00 · source `results/figures/07b_detector_examples.png`
+
+<img src="figures/20261206-145628_07b_detector_examples.png" width="420">
+
+**Report figure: 08a eval coverage**  
+2026-12-06T14:56:28-08:00 · source `results/figures/08a_eval_coverage.png`
+
+<img src="figures/20261206-145628_08a_eval_coverage.png" width="420">
+
+**Report figure: 08b eval victims**  
+2026-12-06T14:56:28-08:00 · source `results/figures/08b_eval_victims.png`
+
+<img src="figures/20261206-145628_08b_eval_victims.png" width="420">
 
 **Report figure: 06 falsification**  
 2026-12-06T00:35:56-08:00 · source `results/figures/06_falsification.png`
@@ -743,6 +791,36 @@ Binaries are git-ignored: regenerate with `python scripts/media_collector.py col
 <img src="figures/20261205-211542_05b_geotag_measured.png" width="420">
 
 ## demo
+
+**Demo mission still: 01 search (simulation)**  
+2026-12-06T15:06:30-08:00 · source `runs/demo/stills/01_search.png` · false_victim_rate=0.2, precision=0.8, recall=0.2
+
+<img src="demo/20261206-150630_01_search.png" width="420">
+
+**Demo mission still: 02 scout lost (simulation)**  
+2026-12-06T15:06:30-08:00 · source `runs/demo/stills/02_scout_lost.png` · false_victim_rate=0.2, precision=0.8, recall=0.2
+
+<img src="demo/20261206-150630_02_scout_lost.png" width="420">
+
+**Demo mission still: 03 area resplit (simulation)**  
+2026-12-06T15:06:30-08:00 · source `runs/demo/stills/03_area_resplit.png` · false_victim_rate=0.2, precision=0.8, recall=0.2
+
+<img src="demo/20261206-150630_03_area_resplit.png" width="420">
+
+**Demo mission still: 04 mission end (simulation)**  
+2026-12-06T15:06:30-08:00 · source `runs/demo/stills/04_mission_end.png` · false_victim_rate=0.2, precision=0.8, recall=0.2
+
+<img src="demo/20261206-150630_04_mission_end.png" width="420">
+
+**Demo mission still: 05 summary (simulation)**  
+2026-12-06T15:06:30-08:00 · source `runs/demo/stills/05_summary.png` · false_victim_rate=0.2, precision=0.8, recall=0.2
+
+<img src="demo/20261206-150630_05_summary.png" width="420">
+
+**Demo mission video: demo (simulation)**  
+2026-12-06T15:06:30-08:00 · source `runs/demo/demo.mp4` · false_victim_rate=0.2, precision=0.8, recall=0.2
+
+[open video](demo/20261206-150630_demo.mp4)
 
 **Demo mission still: 04 mission end (simulation)**  
 2026-12-05T21:25:42-08:00 · source `runs/demo/stills/04_mission_end.png` · false_victim_rate=0.0, precision=1.0, recall=0.0
@@ -806,6 +884,16 @@ Binaries are git-ignored: regenerate with `python scripts/media_collector.py col
 
 ## dashboard
 
+**Run dashboard screenshot (self-test on synthetic data, not a reportable result)**  
+2026-12-06T15:16:32-08:00 · source `/var/folders/25/rcr_9c89017192n8l6_mz1hh0000gn/T/tmpqergt8_y/dashboard.png`
+
+<img src="dashboard/20261206-151632_dashboard.png" width="420">
+
+**Results page screenshot: dashboard**  
+2026-12-06T14:56:30-08:00 · source `/var/folders/25/rcr_9c89017192n8l6_mz1hh0000gn/T/tmpbei__3mw/dashboard.png`
+
+<img src="dashboard/20261206-145630_dashboard.png" width="420">
+
 **Walkthrough page screenshot**  
 2026-12-05T20:55:17-08:00 · source `/var/folders/25/rcr_9c89017192n8l6_mz1hh0000gn/T/tmptdfpvbd4/index.png`
 
@@ -817,6 +905,36 @@ Binaries are git-ignored: regenerate with `python scripts/media_collector.py col
 <img src="dashboard/20261205-205508_dashboard.png" width="420">
 
 ## slides
+
+**Slide preview: contact sheet**  
+2026-12-06T15:06:30-08:00 · source `docs/slides/preview/contact_sheet.png`
+
+<img src="slides/20261206-150630_contact_sheet.png" width="420">
+
+**Slide preview: slide 01**  
+2026-12-06T15:06:30-08:00 · source `docs/slides/preview/slide_01.png`
+
+<img src="slides/20261206-150630_slide_01.png" width="420">
+
+**Slide preview: slide 02**  
+2026-12-06T15:06:30-08:00 · source `docs/slides/preview/slide_02.png`
+
+<img src="slides/20261206-150630_slide_02.png" width="420">
+
+**Slide preview: slide 08**  
+2026-12-06T15:06:30-08:00 · source `docs/slides/preview/slide_08.png`
+
+<img src="slides/20261206-150630_slide_08.png" width="420">
+
+**Slide preview: slide 11**  
+2026-12-06T15:06:30-08:00 · source `docs/slides/preview/slide_11.png`
+
+<img src="slides/20261206-150630_slide_11.png" width="420">
+
+**Slide preview: slide 12**  
+2026-12-06T15:06:30-08:00 · source `docs/slides/preview/slide_12.png`
+
+<img src="slides/20261206-150630_slide_12.png" width="420">
 
 **Slide preview: contact sheet**  
 2026-12-06T00:35:56-08:00 · source `docs/slides/preview/contact_sheet.png`

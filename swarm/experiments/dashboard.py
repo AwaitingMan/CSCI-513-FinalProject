@@ -3,7 +3,7 @@
     .venv/bin/python -m swarm.experiments.dashboard results/matrix.csv --runs-root runs/matrix --out results/dashboard.html
 
 Sections: provenance, target summary (computed by swarm.experiments.numbers), coverage curves, robustness per spec,
-the full results table. (The per-run replay dashboard of T-DEL-3 is a separate deliverable.)
+the full results table.
 """
 from __future__ import annotations
 
@@ -21,15 +21,16 @@ from swarm.experiments.plots import LEVEL_COLORS, RHO_SPECS, SIZES, _f
 from swarm.formal import trace_io
 from swarm.formal.specs import COVERAGE_GOAL, FAULT_DEADLINE_FACTOR
 
+# (key, meaning). No pass/fail targets: docs/TARGETS.md v2 has no accuracy or coverage bars.
 SUMMARY = [
-    ("matrix.n_runs", "Runs in the results CSV", "T-EVAL-1 (>= 45)"),
-    ("form2.pass_pct", "Separation and NFZ robustness > 0 [% of runs]", "T-FORM-2 (100 %)"),
-    ("coord2.pass_pct", "Coverage >= 95 % by T_max, no-fault runs [%]", "T-COORD-2 (100 %)"),
-    ("fault2.pass_pct", "Coverage >= 95 % by 1.5 T_max, high-fault runs [%]", "T-FAULT-2 (>= 90 %)"),
-    ("fault3.pass_pct", "Coverage >= 95 % by 1.5 T_max, low+high runs [%]", "T-FAULT-3"),
-    ("fault1.reassign_pass_pct", "Reassignment spec robustness > 0, high-fault runs [%]", "T-FAULT-1"),
-    ("coord1.recall_pooled", "Victim recall, pooled over no-fault runs", "T-COORD-1 (>= 0.90)"),
-    ("coord1.false_victim_rate_pooled", "False-victim rate, pooled over no-fault runs", "T-COORD-1 (<= 0.10)"),
+    ("matrix.n_runs", "Runs in the results CSV"),
+    ("form2.pass_pct", "Separation and NFZ robustness > 0 [% of runs]"),
+    ("coord2.pass_pct", "Coverage >= 95 % by T_max, no-fault runs [%]"),
+    ("fault2.pass_pct", "Coverage >= 95 % by 1.5 T_max, high-fault runs [%]"),
+    ("fault3.pass_pct", "Coverage >= 95 % by 1.5 T_max, low+high runs [%]"),
+    ("fault1.reassign_pass_pct", "Reassignment spec robustness > 0, high-fault runs [%]"),
+    ("coord1.recall_pooled", "Victim recall, pooled over no-fault runs"),
+    ("coord1.false_victim_rate_pooled", "False-victim rate, pooled over no-fault runs"),
 ]
 
 
@@ -42,21 +43,21 @@ def build(results_csv: str | Path, runs_root: str | Path, out: str | Path) -> Pa
     rows = numbers.read_csv(results_csv)
     src = {"matrix": rows}
     summ = []
-    for key, label, target in SUMMARY:
+    for key, label in SUMMARY:
         try:
             v = numbers.evaluate(key, src)
         except numbers.ExprError as e:
             v = None
             label += f" (n/a: {e})"
-        summ.append((key, label, target, v))
+        summ.append((key, label, v))
 
     figs = []
     # summary table
     figs.append(go.Figure(go.Table(
-        header=dict(values=["number (tag key)", "meaning", "target", "value"], align="left"),
-        cells=dict(values=[[s[0] for s in summ], [s[1] for s in summ], [s[2] for s in summ],
-                           [_fmt(s[3]) for s in summ]], align="left")),
-        layout=dict(title="Target summary (computed from the results CSV)", height=140 + 48 * len(summ))))
+        header=dict(values=["number (tag key)", "meaning", "value"], align="left"),
+        cells=dict(values=[[s[0] for s in summ], [s[1] for s in summ], [_fmt(s[2]) for s in summ]],
+                   align="left")),
+        layout=dict(title="Summary (computed from the results CSV)", height=140 + 48 * len(summ))))
 
     # coverage curves
     fc = make_subplots(rows=1, cols=3, subplot_titles=[f"{s} map" for s in SIZES], shared_yaxes=True)

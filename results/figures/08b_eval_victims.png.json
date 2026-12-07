@@ -1,0 +1,13 @@
+{
+ "figure": "results/figures/08b_eval_victims.png",
+ "source_csv": "results/figures/csv/08b_eval_victims.csv",
+ "csv_sha256": "d3ab4fcbfc992d7ea91bfb0e99aaaddaff102e88d28eb1b50933aece107fa06f",
+ "generator": "swarm.figures.evaluation",
+ "created_utc": "2026-12-06T22:56:46+00:00",
+ "inputs": [
+  {
+   "path": "results/matrix.csv",
+   "sha256": "5c74e6cc298eec54d6cd5e43843121d97b303fc1a8e7c819e110fdc9019a472d"
+  }
+ ]
+}

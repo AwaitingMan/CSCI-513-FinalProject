@@ -152,7 +152,8 @@ def victims_plot(csv_path: Path, png: Path) -> Path:
         ax.set_title(name, loc="left", fontsize=17)
         ax.grid(axis="x", alpha=0)
     axes[0].set_ylabel("percent")
-    axes[0].legend(loc="lower left", ncol=3, fontsize=13)
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=3, fontsize=13, frameon=False,
+               bbox_to_anchor=(0.5, 0.045))   # below the axes: inside, it covered the large-map dots
     footer(fig, f"SIMULATION. {split}: victim_recall, victim_precision per run.")
     return save(fig, png)
 

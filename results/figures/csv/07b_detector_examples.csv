@@ -1,0 +1,6 @@
+kind,path,sha256,conf_threshold
+meta,,,0.4085
+image,runs/test_eval/vis/test_BLI_0001.png,5531b8b3af1320e215b6c765a848fe7146016dfb685e90cc507a3d6952d5fe83,
+image,runs/test_eval/vis/test_BLI_0002.png,7fecbfa4f2ed287bc1b1e87b12eb10eb3ffef8cc1766c878c035c5f7acbf93f3,
+image,runs/test_eval/vis/test_BLI_0003.png,cd9cc59424be48140ecd1d0e046a21ebc1336bd3283ac5c325a82b188a666e00,
+image,runs/test_eval/vis/test_BLI_0004.png,2c97921d2eed833f89ef0205665414be11b8f86c486586d0d3fd922113454597,

@@ -2,6 +2,19 @@
  "deck": "docs/slides/deck.pptx",
  "numbers": [
   {
+   "slide": 1,
+   "what": "team names",
+   "value": [
+    "Hirak Desai",
+    "Jaanaki Dave",
+    "Abhinav Vadhera",
+    "Shubham Kulkarni",
+    "Skyler Wang"
+   ],
+   "source": "README.md (Team: line)",
+   "shown": "Hirak Desai, Jaanaki Dave, Abhinav Vadhera, Shubham Kulkarni, Skyler Wang"
+  },
+  {
    "slide": 2,
    "what": "still:search",
    "value": "runs/demo/stills/01_search.png",
@@ -162,6 +175,264 @@
    },
    "source": "swarm/formal/specs.py",
    "shown": "formulas"
+  },
+  {
+   "slide": 11,
+   "what": "test AP50 (ap50_voc, split=test)",
+   "value": 0.7787,
+   "source": "results/detector_test.csv",
+   "shown": "0.78"
+  },
+  {
+   "slide": 11,
+   "what": "test Precision (precision, split=test)",
+   "value": 0.7919,
+   "source": "results/detector_test.csv",
+   "shown": "0.79"
+  },
+  {
+   "slide": 11,
+   "what": "test Recall (recall, split=test)",
+   "value": 0.7567,
+   "source": "results/detector_test.csv",
+   "shown": "0.76"
+  },
+  {
+   "slide": 11,
+   "what": "test images (images, split=test)",
+   "value": 101,
+   "source": "results/detector_test.csv",
+   "shown": "101"
+  },
+  {
+   "slide": 11,
+   "what": "test people (gt_boxes, split=test)",
+   "value": 337,
+   "source": "results/detector_test.csv",
+   "shown": "337"
+  },
+  {
+   "slide": 11,
+   "what": "threshold (score_threshold, chosen on val)",
+   "value": 0.4085,
+   "source": "results/detector_test.csv",
+   "shown": "0.41"
+  },
+  {
+   "slide": 11,
+   "what": "figure:detector",
+   "value": "results/figures/07a_detector_pr.png",
+   "source": "results/figures/07a_detector_pr.png",
+   "shown": "image"
+  },
+  {
+   "slide": 12,
+   "what": "none runs",
+   "value": 15,
+   "source": "results/matrix.csv",
+   "shown": "15"
+  },
+  {
+   "slide": 12,
+   "what": "none pooled victim recall (sum victim_matched / sum victim_n_true)",
+   "value": [
+    0.17333333333333334,
+    52.0,
+    300.0
+   ],
+   "source": "results/matrix.csv",
+   "shown": "0.17"
+  },
+  {
+   "slide": 12,
+   "what": "none pooled victim precision (sum victim_matched / sum victim_n_reported)",
+   "value": [
+    0.7428571428571429,
+    52.0,
+    70.0
+   ],
+   "source": "results/matrix.csv",
+   "shown": "0.74"
+  },
+  {
+   "slide": 12,
+   "what": "none median geotag err m",
+   "value": 2.8504,
+   "source": "results/matrix.csv",
+   "shown": "2.9 m"
+  },
+  {
+   "slide": 12,
+   "what": "none coverage met",
+   "value": [
+    15,
+    15
+   ],
+   "source": "results/matrix.csv",
+   "shown": "15/15"
+  },
+  {
+   "slide": 12,
+   "what": "low runs",
+   "value": 15,
+   "source": "results/matrix.csv",
+   "shown": "15"
+  },
+  {
+   "slide": 12,
+   "what": "low pooled victim recall (sum victim_matched / sum victim_n_true)",
+   "value": [
+    0.17666666666666667,
+    53.0,
+    300.0
+   ],
+   "source": "results/matrix.csv",
+   "shown": "0.18"
+  },
+  {
+   "slide": 12,
+   "what": "low pooled victim precision (sum victim_matched / sum victim_n_reported)",
+   "value": [
+    0.7464788732394366,
+    53.0,
+    71.0
+   ],
+   "source": "results/matrix.csv",
+   "shown": "0.75"
+  },
+  {
+   "slide": 12,
+   "what": "low median geotag err m",
+   "value": 2.8504,
+   "source": "results/matrix.csv",
+   "shown": "2.9 m"
+  },
+  {
+   "slide": 12,
+   "what": "low coverage met",
+   "value": [
+    15,
+    15
+   ],
+   "source": "results/matrix.csv",
+   "shown": "15/15"
+  },
+  {
+   "slide": 12,
+   "what": "high runs",
+   "value": 15,
+   "source": "results/matrix.csv",
+   "shown": "15"
+  },
+  {
+   "slide": 12,
+   "what": "high pooled victim recall (sum victim_matched / sum victim_n_true)",
+   "value": [
+    0.16333333333333333,
+    49.0,
+    300.0
+   ],
+   "source": "results/matrix.csv",
+   "shown": "0.16"
+  },
+  {
+   "slide": 12,
+   "what": "high pooled victim precision (sum victim_matched / sum victim_n_reported)",
+   "value": [
+    0.8032786885245902,
+    49.0,
+    61.0
+   ],
+   "source": "results/matrix.csv",
+   "shown": "0.80"
+  },
+  {
+   "slide": 12,
+   "what": "high median geotag err m",
+   "value": 2.6655,
+   "source": "results/matrix.csv",
+   "shown": "2.7 m"
+  },
+  {
+   "slide": 12,
+   "what": "high coverage met",
+   "value": [
+    15,
+    15
+   ],
+   "source": "results/matrix.csv",
+   "shown": "15/15"
+  },
+  {
+   "slide": 12,
+   "what": "detector recall on real test photos (recall, split=test)",
+   "value": 0.7567,
+   "source": "results/detector_test.csv",
+   "shown": "0.76"
+  },
+  {
+   "slide": 12,
+   "what": "separation held",
+   "value": [
+    45,
+    45
+   ],
+   "source": "results/matrix.csv",
+   "shown": "45/45"
+  },
+  {
+   "slide": 12,
+   "what": "nfz held",
+   "value": [
+    45,
+    45
+   ],
+   "source": "results/matrix.csv",
+   "shown": "45/45"
+  },
+  {
+   "slide": 12,
+   "what": "coverage held",
+   "value": [
+    45,
+    45
+   ],
+   "source": "results/matrix.csv",
+   "shown": "45/45"
+  },
+  {
+   "slide": 12,
+   "what": "reassign held",
+   "value": [
+    15,
+    15
+   ],
+   "source": "results/matrix.csv",
+   "shown": "15/15"
+  },
+  {
+   "slide": 12,
+   "what": "detection held",
+   "value": [
+    13,
+    15
+   ],
+   "source": "results/matrix.csv",
+   "shown": "13/15"
+  },
+  {
+   "slide": 12,
+   "what": "separation Clopper-Pearson 95% upper bound (computed)",
+   "value": 0.06440428880778348,
+   "source": "results/matrix.csv",
+   "shown": "6.4%"
+  },
+  {
+   "slide": 12,
+   "what": "figure:coverage",
+   "value": "results/figures/08a_eval_coverage.png",
+   "source": "results/figures/08a_eval_coverage.png",
+   "shown": "image"
   },
   {
    "slide": 13,
@@ -469,26 +740,5 @@
    "shown": "5%"
   }
  ],
- "pending": [
-  {
-   "slide": 1,
-   "what": "team member names (not confirmed in the repo)"
-  },
-  {
-   "slide": 11,
-   "what": "AP50, precision and recall on the held-out HERIDAL test photos (runs/test_eval/metrics.json, runs/val_eval/metrics.json)"
-  },
-  {
-   "slide": 11,
-   "what": "detector PR curve or examples (from make figures)"
-  },
-  {
-   "slide": 12,
-   "what": "recall, precision, geotag error, coverage and STL pass counts per failure level (results/matrix.csv, from make eval)"
-  },
-  {
-   "slide": 12,
-   "what": "coverage-over-time figure (from make figures)"
-  }
- ]
+ "pending": []
 }

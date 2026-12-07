@@ -43,7 +43,7 @@ Section: Motivation · Time: 0:10 (running 0:10)
 
 **Message:** who we are and what the talk is about.
 
-**Figure:** none.
+**Figure:** none. Team names are read from the "Team:" line of `README.md`.
 
 **Speaker notes:**
 - Say the team names and the one-line project: three scout drones and one coordinator drone search a
@@ -169,7 +169,7 @@ Section: Solution approach · Time: 0:40 (running 4:25)
 **Message:** a detector trained on real drone photos, a geometric geotag with a propagated uncertainty,
 and a statistical test that decides which sightings belong to the same person.
 
-**Figure:** detector example figure from `results/figures/` (PENDING until `make figures`).
+**Figure:** `results/figures/05a_geotag_mc.png` (geotag Monte Carlo check, from `make figures`).
 
 **Speaker notes:**
 - Detect: YOLO11n, a small open-source detector, trained by us on HERIDAL, a public set of real drone
@@ -259,16 +259,17 @@ Section: Results and findings · Time: 0:40 (running 6:40)
 
 **Message:** how well the detector works on real aerial photos it never saw during training or tuning.
 
-**Figure:** detector precision-recall or example figure from `results/figures/` (PENDING until
-`make figures`). Numbers from `runs/test_eval/metrics.json` and `runs/val_eval/metrics.json`.
+**Figure:** `results/figures/07a_detector_pr.png` (test precision-recall curve, from `make figures`).
+Numbers from the committed `results/detector_test.csv` (test row; threshold from the val row).
 
 **Speaker notes:**
 - The only numbers in the talk from real photos, not simulation. Test photos used once, threshold fixed
   on validation.
 - Read AP50, precision and recall. Recall is the share of real people found; precision is the share of
   boxes that are real people.
-- If recall is low, say so: a missed person can only be recovered by another pass, which is why we
-  schedule confirmation visits.
+- Recall here is per box on full photos: about three in four people are found at the threshold chosen
+  on validation. A missed person can only be recovered by another pass, which is why we schedule
+  confirmation visits.
 
 ---
 
@@ -279,16 +280,34 @@ Section: Results and findings · Time: 0:45 (running 7:25)
 **Message:** end-to-end mission quality on held-out simulation seeds, how it changes as faults get
 worse, and how often each STL rule held.
 
-**Figure:** coverage figure from `results/figures/` or `results/plots/` (PENDING until `make eval` /
-`make figures`). Table and the "STL rules held" line from `results/matrix.csv`.
+**Figure:** `results/figures/08a_eval_coverage.png` (coverage over time, from `make figures`). Table,
+recall line and the "STL rules held" line from `results/matrix.csv`; recall and precision are pooled
+over runs with the same definition as the report (`swarm/experiments/numbers.py`,
+`coord1.recall_pooled`, `coord1.false_victim_rate_pooled`). The per-map breakdown is in
+`results/figures/08b_eval_victims.png` (backup, not on the slide).
 
 **Speaker notes:**
 - Simulation, held-out seeds never used for tuning. Rows are failure levels: none, low, high (high
   kills a scout mid-mission).
-- Read the trend, not every cell: what happens to recall and coverage as faults get worse. Explain it
-  only if the table shows it.
-- Bottom line: how many runs met each STL rule. If a rule held on every run, the bound shown is
-  Clopper-Pearson at 95 percent: valid for runs drawn like our test seeds, not a proof.
+- Coverage is the good news: every run met its coverage rule, and every no-fault run passed the
+  95 percent goal before T_max. High faults slow coverage down (the orange curve) but still meet the
+  fault deadline.
+- Victim recall is the weak point; say it plainly. With no faults the team confirms only a small share
+  of the victims, while the detector alone finds most people on real photos (compare with slide 11).
+  The loss is in the simulation pipeline after the detector: people are only a few dozen pixels long
+  from survey altitude (slide 5), and a sighting must pass the confirmation rules before it is reported.
+- Two settings differ from the tuning runs. Both were set before any held-out run, and we did not
+  retune after seeing the results (docs/STATE.md): the fitted confidence model lowers confidences, so
+  fewer tracks reach the report probability; and on the small map evaluation missions end earlier than
+  the tuning runs the model was fitted on (on the medium map they are about as long, so this part does
+  not explain the medium result). We did not test either cause separately, so say "likely", not "the
+  cause". Call it a limitation and a precision-recall trade-off, not a tuned result.
+- Faults barely change recall or precision (the three rows are close); faults mostly cost time.
+- Bottom line: how many runs met each STL rule. Failure detection missed its deadline in two
+  high-fault runs: the scout was killed during a radio blackout, so the coordinator could not see it
+  until the blackout ended. It is the same "masked by blackout" case falsification found (next slide).
+- Separation held on every run, so the bound shown is Clopper-Pearson at 95 percent: valid for runs
+  drawn like our test seeds, not a proof.
 
 ---
 

@@ -37,3 +37,6 @@ swarm/perception/_dev/
 
 # slide preview PNGs regenerate with docs/slides/render_preview.py
 /docs/slides/preview/
+
+# eval dashboard (5 MB, rebuilt by make eval)
+/results/dashboard.html

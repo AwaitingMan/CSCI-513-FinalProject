@@ -102,3 +102,30 @@ def test_selftest_pipeline(tmp_path):
     assert all(row["status_separation"] in ("pass", "fail") for row in rows)
     doc = json.loads(open(rows[0]["robustness_json"]).read())
     assert doc["params"]["t_max_s"] == float(rows[0]["t_max_s"])
+
+
+def test_figure_sidecar_with_inputs_is_checked_and_goes_stale(tmp_path):
+    """swarm.figures sidecars: own figure CSV + recorded inputs. Accepted while all match; stale once an input changes."""
+    import hashlib
+    from pathlib import Path
+    root = Path(stats_check.__file__).resolve().parents[2]
+    d = root / "runs" / "_pytest_fig"                    # inputs are recorded relative to the repo root
+    d.mkdir(parents=True, exist_ok=True)
+    try:
+        src, inp, png = d / "fig.csv", d / "input.csv", tmp_path / "f.png"
+        src.write_text("a,b\n1,2\n"); inp.write_text("x\n1\n"); png.write_bytes(b"png")
+        h = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+        rel = lambda p: str(p.relative_to(root))
+        (tmp_path / "f.png.json").write_text(json.dumps({"source_csv": rel(src), "csv_sha256": h(src),
+                                                         "inputs": [{"path": rel(inp), "sha256": h(inp)}]}))
+        m = tmp_path / "m.csv"
+        m.write_text("run_id,split\nr1,held_out\n")
+        rep = tmp_path / "r.md"
+        rep.write_text("<!--num:count()-->1\n![f](f.png)\n")
+        assert stats_check.check(rep, {"matrix": m})["ok"]
+        inp.write_text("x\n2\n")                         # input changed after the figure was drawn
+        res = stats_check.check(rep, {"matrix": m})
+        assert not res["ok"] and "stale" in " ".join(res["problems"])
+    finally:
+        import shutil
+        shutil.rmtree(d, ignore_errors=True)

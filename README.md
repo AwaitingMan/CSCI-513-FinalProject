@@ -23,8 +23,9 @@ Built and running end to end on a Mac (CPU only for the simulator; detector trai
 | Coordination | sectors, tag fusion, confirmation re-looks, heartbeat failure detection and reassignment, CBF separation filter, no-fly-zone planning | `swarm/coordination` |
 | Formal methods | STL specs monitored with RTAMT (checked against a numpy reference); falsification with PSY-TaLiRo + Optuna TPE vs random on the real simulator; defects found, fixed and re-falsified | `swarm/formal`, `results/falsification*` |
 | T_max | 1.1 x slowest no-fault time to 95 % coverage on tuning seeds 0-4, rounded up: small 240 s, medium 710 s, large 2460 s | `swarm/experiments/t_max.json` |
-| Held-out evaluation | 45 runs (3 map sizes x 3 failure levels x seeds 1001-1005), config frozen before the first run. **In progress**: `results/matrix.csv` is written when it finishes | `swarm/experiments/config.toml` |
-| Report, slides | drafts; every number in the report is checked against the result CSVs by `make report-check` | `docs/report/`, `docs/slides/` |
+| Held-out evaluation | Done. 45 runs (3 map sizes x 3 failure levels x seeds 1001-1005), config frozen before the first run. Separation and no-fly zones held in 45/45 runs, every run met its coverage rule; pooled no-fault victim recall 0.17, false-victim rate 0.26 (simulation) | `results/matrix.csv`, `results/plots/`, `swarm/experiments/config.toml` |
+| Report, slides | Results, analysis and conclusion written; 15-slide deck built. Every number in the report is checked against the result CSVs by `make report-check`. Still needed from the team: author names, per-member contributions and AI statements, 5 references | `docs/report/`, `docs/slides/` |
+| Demo | One small-map mission with a scout failure, trained detector (tuning seed 0, demo only): `make demo` writes `runs/demo/demo.mp4` (not in git) | `swarm/demo` |
 
 All simulator numbers are simulation results. Running status and open items: `docs/STATE.md`.
 Requirements: `docs/TARGETS.md` (v2, 2026-12-05: course requirements and pitch scope only, no

@@ -3,7 +3,7 @@
  "source_csv": "results/figures/csv/03_stl_robustness.csv",
  "csv_sha256": "21936c23710956af5dc537ad270f583d7362f5a9aef7b26d6ceb64afbc0d8f65",
  "generator": "swarm.figures.traces",
- "created_utc": "2026-12-06T05:11:35+00:00",
+ "created_utc": "2026-12-06T22:56:06+00:00",
  "inputs": [
   {
    "path": "runs/verify_coord_high/trace.csv",

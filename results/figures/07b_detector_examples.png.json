@@ -1,0 +1,13 @@
+{
+ "figure": "results/figures/07b_detector_examples.png",
+ "source_csv": "results/figures/csv/07b_detector_examples.csv",
+ "csv_sha256": "672ae8f7baed4f95f5747b518308f9a4e1b7281da5a0545ff17d91aefb8f0002",
+ "generator": "swarm.figures.detector",
+ "created_utc": "2026-12-06T22:56:11+00:00",
+ "inputs": [
+  {
+   "path": "runs/test_eval/metrics.json",
+   "sha256": "5d990aee55d3b598356a169146bb8e3338354732770d8267056fd83b5d5a1d35"
+  }
+ ]
+}
