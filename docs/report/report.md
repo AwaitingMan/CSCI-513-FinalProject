@@ -723,8 +723,9 @@ precision, and tiling costs much more detector time per frame than one pass. The
 while other jobs shared the machine, so they are indicative only. These are simulation numbers on tuning seeds,
 used to make a choice; they are not reported results.
 
-**Baselines.** For falsification, uniform random search at equal budget. For coordination, we did not run a
-no-reassignment or single-drone baseline. <!-- TODO(team): add one if time allows, or keep this sentence. -->
+**Baselines.** For falsification, uniform random search at equal budget. For coordination, a no-reassignment
+baseline (and a variant without failure-triggered replanning), run with the fitted sensor model instead of the
+detector, on the same held-out seeds and fault schedules (Section 6.7). We did not run a single-drone baseline.
 
 ### 6.2 Detector on real aerial images
 
@@ -1042,7 +1043,111 @@ they are written with a provenance sidecar (results/falsification_figures/*.png 
 fail them). -->
 <!-- TODO(S8): one or two demo stills (failure, reassignment) as static figures. -->
 
-### 6.7 Analysis
+### 6.7 Coordination ablation: no-reassignment baseline (sensor model)
+
+**Not comparable with Sections 6.3–6.5.** This experiment uses the fitted stand-in sensor model
+(`swarm/experiments/fitted/sensor_model.json`, no camera frames) instead of the ONNX detector, for every variant,
+and stops every run at the same horizon. It measures one thing: what the failure-triggered reassignment
+contributes. Its numbers are not estimates of the full system's performance (simulation).
+
+**Setup.** The controllers differ only in two switches in `swarm/coordination/params.py`. Partition, sweeps, tag
+fusion, confirmation visits and the CBF filter are identical.
+
+- *Dynamic*: the evaluated controller. A heartbeat-declared failure triggers the global replan (Section 4.6), and
+  idle scouts can rebalance the remaining cells.
+- *B0, no reassignment*: the initial partition is never changed. The failed scout keeps its search task, so its
+  cells stay orphaned. This is the baseline that Section 6.1 names.
+- *B1, no failure replan* (optional extension): idle rebalancing is kept, so orphaned cells are picked up only when
+  a surviving scout runs out of work.
+
+Each variant ran the held-out seeds 1001–1005 on the three maps at the *high* failure level (one scout killed,
+30 % loss, 30 s blackout), <!--num:max(n_runs | failure_level=high, map_size=all, variant=dynamic)@ablation_sum-->15
+runs per variant. The killed scout, kill time and blackout come from a per-seed random stream that the controller
+does not use. The script checks that they are identical across variants, so each seed gives a paired comparison.
+The kill times fall between <!--num:max(kill_frac_min | failure_level=high, map_size=all, variant=dynamic)@ablation_sum-->0.36
+and <!--num:max(kill_frac_max | failure_level=high, map_size=all, variant=dynamic)@ablation_sum-->0.60 $T_{\max}$.
+Every run stops at $1.5\,T_{\max}$, the fault deadline. Coverage is read at that deadline, and the victim list is
+scored at that same time for every variant. The main matrix instead scores victims at the end of the mission, which
+B0 never reaches. B0 also switches off rebalancing. As a control, dynamic and B0 therefore also ran the *none*
+level (<!--num:max(n_runs | failure_level=none, map_size=all, variant=b0)@ablation_sum-->15 runs each). The
+$T_{\max}$ values and the frozen configuration are those of Section 6.1. The switches were first checked on the
+tuning seeds 0–4, and nothing was tuned on them. `python -m swarm.experiments.ablation --split held_out --out
+results/ablation` reproduces every number below.
+
+Table: Coordination ablation, high failure level, held-out seeds, fitted sensor model (simulation). Coverage at
+$1.5\,T_{\max}$; $\Delta$ = B0 minus dynamic on the same seed.
+
+| Map | Dynamic: mean cov. | B0: mean cov. | B0: min cov. | B0: runs ≥ 0.95 (%) | Mean $\Delta$ cov. | Dynamic: mean recall | B0: mean recall |
+|---|---|---|---|---|---|---|---|
+| small | <!--num:max(cov_dl_mean | failure_level=high, map_size=small, variant=dynamic)@ablation_sum-->1.000 | <!--num:max(cov_dl_mean | failure_level=high, map_size=small, variant=b0)@ablation_sum-->0.960 | <!--num:max(cov_dl_min | failure_level=high, map_size=small, variant=b0)@ablation_sum-->0.896 | <!--num:max(pct_cov_ok | failure_level=high, map_size=small, variant=b0)@ablation_sum-->60.0 | <!--num:max(d_cov_mean | failure_level=high, map_size=small, variant=b0)@ablation_sum-->-0.040 | <!--num:max(recall_mean | failure_level=high, map_size=small, variant=dynamic)@ablation_sum-->0.40 | <!--num:max(recall_mean | failure_level=high, map_size=small, variant=b0)@ablation_sum-->0.34 |
+| medium | <!--num:max(cov_dl_mean | failure_level=high, map_size=medium, variant=dynamic)@ablation_sum-->1.000 | <!--num:max(cov_dl_mean | failure_level=high, map_size=medium, variant=b0)@ablation_sum-->0.910 | <!--num:max(cov_dl_min | failure_level=high, map_size=medium, variant=b0)@ablation_sum-->0.835 | <!--num:max(pct_cov_ok | failure_level=high, map_size=medium, variant=b0)@ablation_sum-->20.0 | <!--num:max(d_cov_mean | failure_level=high, map_size=medium, variant=b0)@ablation_sum-->-0.090 | <!--num:max(recall_mean | failure_level=high, map_size=medium, variant=dynamic)@ablation_sum-->0.39 | <!--num:max(recall_mean | failure_level=high, map_size=medium, variant=b0)@ablation_sum-->0.30 |
+| large | <!--num:max(cov_dl_mean | failure_level=high, map_size=large, variant=dynamic)@ablation_sum-->1.000 | <!--num:max(cov_dl_mean | failure_level=high, map_size=large, variant=b0)@ablation_sum-->0.866 | <!--num:max(cov_dl_min | failure_level=high, map_size=large, variant=b0)@ablation_sum-->0.784 | <!--num:max(pct_cov_ok | failure_level=high, map_size=large, variant=b0)@ablation_sum-->0.0 | <!--num:max(d_cov_mean | failure_level=high, map_size=large, variant=b0)@ablation_sum-->-0.134 | <!--num:max(recall_mean | failure_level=high, map_size=large, variant=dynamic)@ablation_sum-->0.36 | <!--num:max(recall_mean | failure_level=high, map_size=large, variant=b0)@ablation_sum-->0.29 |
+| all | <!--num:max(cov_dl_mean | failure_level=high, map_size=all, variant=dynamic)@ablation_sum-->1.000 | <!--num:max(cov_dl_mean | failure_level=high, map_size=all, variant=b0)@ablation_sum-->0.912 | <!--num:max(cov_dl_min | failure_level=high, map_size=all, variant=b0)@ablation_sum-->0.784 | <!--num:max(pct_cov_ok | failure_level=high, map_size=all, variant=b0)@ablation_sum-->26.7 | <!--num:max(d_cov_mean | failure_level=high, map_size=all, variant=b0)@ablation_sum-->-0.088 | <!--num:max(recall_mean | failure_level=high, map_size=all, variant=dynamic)@ablation_sum-->0.38 | <!--num:max(recall_mean | failure_level=high, map_size=all, variant=b0)@ablation_sum-->0.31 |
+
+![Coordination ablation: mean coverage over time with min–max band, high failure level, held-out seeds (simulation, fitted sensor model).](../../results/ablation/ablation_coverage_high.png){width=95%}
+
+![Coverage at $1.5\,T_{\max}$ per held-out seed; lines join the same seed (same fault schedule) across variants.](../../results/ablation/ablation_paired_high.png){width=80%}
+
+**Coverage.** With the dynamic controller, coverage at the deadline reached at least 0.95 in
+<!--num:max(pct_cov_ok | failure_level=high, map_size=all, variant=dynamic)@ablation_sum-->100.0 % of the high-fault
+runs. With B0 it did so in <!--num:max(pct_cov_ok | failure_level=high, map_size=all, variant=b0)@ablation_sum-->26.7 %.
+B0 covered less than dynamic on
+<!--num:max(n_pairs_cov_lower | failure_level=high, map_size=all, variant=b0)@ablation_sum-->15 of
+<!--num:max(n_pairs | failure_level=high, map_size=all, variant=b0)@ablation_sum-->15 paired seeds (exact two-sided
+sign test, $p =$ <!--num:max(p_sign_cov | failure_level=high, map_size=all, variant=b0)@ablation_sum-->0.000061).
+The gap grows with map size, because the orphaned sector holds more unsearched area when the map is larger. A
+sign test per map size cannot go below $p = 0.0625$ with five seeds, so only the pooled test is reported. Without
+faults, B0 and dynamic produced identical traces on
+<!--num:max(n_trace_equal_dynamic | failure_level=none, map_size=all, variant=b0)@ablation_sum-->15 of
+<!--num:max(n_runs | failure_level=none, map_size=all, variant=b0)@ablation_sum-->15 seeds. Rebalancing therefore
+never fired without a failure, and B0's loss under faults comes from the missing failure response, not from
+switching off rebalancing.
+
+**Victims.** Scored at the same time, the mean paired recall difference (B0 minus dynamic) was
+<!--num:max(d_recall_mean | failure_level=high, map_size=all, variant=b0)@ablation_sum-->-0.0733. B0's recall was lower
+on <!--num:max(n_pairs_recall_lower | failure_level=high, map_size=all, variant=b0)@ablation_sum-->10 seeds and higher
+on <!--num:max(n_pairs_recall_higher | failure_level=high, map_size=all, variant=b0)@ablation_sum-->2 (sign test,
+$p =$ <!--num:max(p_sign_recall | failure_level=high, map_size=all, variant=b0)@ablation_sum-->0.038574).
+B0 reported fewer victims in total
+(<!--num:max(n_reported_sum | failure_level=high, map_size=all, variant=b0)@ablation_sum-->191 against
+<!--num:max(n_reported_sum | failure_level=high, map_size=all, variant=dynamic)@ablation_sum-->252), so its mean
+precision is higher (<!--num:max(precision_mean | failure_level=high, map_size=all, variant=b0)@ablation_sum-->0.5917
+against <!--num:max(precision_mean | failure_level=high, map_size=all, variant=dynamic)@ablation_sum-->0.5407). The
+recall effect is smaller and noisier than the coverage effect: victims in the orphaned sector are only a part of
+all victims, and detection with the sensor model is itself random.
+
+**STL.** The reassignment specification (orphan age ≤ 10 s) held in
+<!--num:max(pct_reassign_rho_pos | failure_level=high, map_size=all, variant=dynamic)@ablation_sum-->100.0 % of the
+dynamic runs and in <!--num:max(pct_reassign_rho_pos | failure_level=high, map_size=all, variant=b0)@ablation_sum-->0.0 %
+of the B0 runs. In B0 the mean maximum orphan age was
+<!--num:max(max_orphan_age_mean_s | failure_level=high, map_size=all, variant=b0)@ablation_sum-->1117.1 s, so the monitor
+separates the two controllers with a large margin. Separation and NFZ held in
+<!--num:min(pct_sep_nfz_pass | failure_level=high/none, map_size=all)@ablation_sum-->100.0 % of the runs of every
+variant. In the dynamic runs the failure was declared a median
+<!--num:max(detect_latency_median_s | failure_level=high, map_size=all, variant=dynamic)@ablation_sum-->3.1 s after the
+kill. The maximum was <!--num:max(detect_latency_max_s | failure_level=high, map_size=all, variant=dynamic)@ablation_sum-->28.2 s.
+The two slowest detections had the kill inside the blackout, which hides a failure (Section 4.6). The replan followed the declaration within
+<!--num:max(reassign_after_declare_max_s | failure_level=high, map_size=all, variant=dynamic)@ablation_sum-->0.0 s.
+
+**B1.** B1 produced the same trace as B0 on
+<!--num:max(n_trace_equal_b0 | failure_level=high, map_size=all, variant=b1)@ablation_sum-->15 of
+<!--num:max(n_runs | failure_level=high, map_size=all, variant=b1)@ablation_sum-->15 held-out runs, so idle
+rebalancing never fired before $1.5\,T_{\max}$. Our reading of the
+controller code is that a scout that finishes its sweep takes confirmation visits first
+(`confirm_max_detour_s = 0`), so it is rarely idle while cells are still uncovered. In this controller, the
+failure-triggered replan is therefore the only reassignment path that acts before the deadline.
+
+**Limitations of this ablation.**
+
+- It uses the sensor model, not the detector, and is not comparable with the ONNX matrix (Sections 6.3–6.5).
+- There are five seeds per map size and one kill per run, so only five kill times are sampled per map size.
+- B0 is a weak baseline: any reassignment should beat none. The ablation shows that the mechanism matters and how
+  much; it does not show that global replanning is the best strategy.
+- Packet-loss draws after the kill may differ between variants, because the message traffic differs. The fault
+  schedule itself is identical.
+- Runs stop at $1.5\,T_{\max}$, so how long B0 would take to finish is not measured.
+
+### 6.8 Analysis
 
 Each paragraph gives the evidence first and then our interpretation.
 
@@ -1064,7 +1169,7 @@ not a controller defect: the bound should be measured from the moment the failur
 **Coverage.** *Evidence:* every run reached 95 % coverage by its deadline, and the slowest high-fault runs needed
 more than $T_{\max}$ but less than $1.5\,T_{\max}$. *Interpretation:* reassignment lets two scouts finish the
 search after losing the third; the price is time, not coverage. $T_{\max}$ was calibrated on the same system
-(Section 6.8), so this shows that the deadlines fit the system, not that they are fast in absolute terms.
+(Section 6.9), so this shows that the deadlines fit the system, not that they are fast in absolute terms.
 
 **Falsification.** *Evidence:* TPE falsified <!--num:sum(n_falsified | method=tpe)@falsify-->5 of
 <!--num:sum(n_campaigns | method=tpe)@falsify-->21 campaigns and random search
@@ -1083,7 +1188,7 @@ Coverage explains almost none of the missed victims, since every run imaged almo
 and rescue mission, missed victims are the costlier error, so the confirmation and reporting rules are the first
 thing to revisit, on tuning seeds, in future work.
 
-### 6.8 Limitations
+### 6.9 Limitations
 
 - Simulation only, with flat ground and noise-free neighbour sensing.
 - Five held-out seeds per cell give wide uncertainty.

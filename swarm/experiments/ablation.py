@@ -145,6 +145,27 @@ def _mean(vals):
     return round(sum(vals) / len(vals), 4) if vals else ""
 
 
+def _median(vals):
+    return round(float(np.median(vals)), 2) if vals else ""
+
+
+def _max(vals):
+    return round(max(vals), 2) if vals else ""
+
+
+def _min(vals):
+    return round(min(vals), 2) if vals else ""
+
+
+def sign_test_p(diffs) -> float | str:
+    """Exact two-sided sign test on paired differences (ties dropped); '' when there is no non-zero pair."""
+    from scipy.stats import binomtest
+    nz = [d for d in diffs if abs(d) > 1e-9]
+    if not nz:
+        return ""
+    return round(float(binomtest(sum(1 for d in nz if d > 0), len(nz), 0.5).pvalue), 6)
+
+
 def summarise(rows: list[dict]) -> list[dict]:
     by_key = {(r["variant"], r["map_size"], r["failure_level"], r["seed"]): r for r in rows}
     out = []
@@ -181,10 +202,30 @@ def summarise(rows: list[dict]) -> list[dict]:
                                              if lvl == "high" else ""),
                     "pct_sep_nfz_pass": round(100.0 * sum(1 for r in rs if str(r["t_form_2_pass"]) == "1") / len(rs), 1),
                     "max_orphan_age_mean_s": _mean([_f(r["max_orphan_age_s"]) for r in rs]),
+                    "detect_latency_median_s": _median([_f(r["declared_time_s"]) - _f(r["kill_time_s"]) for r in rs
+                                                        if _f(r["declared_time_s"]) is not None
+                                                        and _f(r["kill_time_s"]) is not None]),
+                    "detect_latency_max_s": _max([_f(r["declared_time_s"]) - _f(r["kill_time_s"]) for r in rs
+                                                  if _f(r["declared_time_s"]) is not None
+                                                  and _f(r["kill_time_s"]) is not None]),
+                    "kill_frac_min": _min([_f(r["kill_time_s"]) / _f(r["t_max_s"]) for r in rs
+                                           if _f(r["kill_time_s"]) is not None]),
+                    "kill_frac_max": _max([_f(r["kill_time_s"]) / _f(r["t_max_s"]) for r in rs
+                                           if _f(r["kill_time_s"]) is not None]),
+                    "reassign_after_declare_max_s": _max([_f(r["reassign_time_s"]) - _f(r["declared_time_s"])
+                                                          for r in rs if _f(r["reassign_time_s"]) is not None
+                                                          and _f(r["declared_time_s"]) is not None]),
+                    "n_trace_equal_dynamic": sum(1 for a, b in pairs if a["trace_sha256"] == b["trace_sha256"]),
+                    "n_trace_equal_b0": sum(1 for r in rs if (o := by_key.get(("b0", r["map_size"], lvl, r["seed"])))
+                                            and o["trace_sha256"] == r["trace_sha256"]),
                     "n_pairs": len(pairs), "d_cov_mean": _mean(d_cov),
                     "d_cov_min": round(min(d_cov), 4) if d_cov else "",
                     "n_pairs_cov_lower": sum(1 for d in d_cov if d < -1e-9),
+                    "p_sign_cov": sign_test_p(d_cov),
                     "d_recall_mean": _mean(d_rec),
+                    "n_pairs_recall_lower": sum(1 for d in d_rec if d < -1e-9),
+                    "n_pairs_recall_higher": sum(1 for d in d_rec if d > 1e-9),
+                    "p_sign_recall": sign_test_p(d_rec),
                 })
     return out
 
@@ -280,7 +321,15 @@ def main(argv=None) -> int:
     ap.add_argument("--sizes", nargs="+", default=["small", "medium", "large"])
     ap.add_argument("--runs-root", default=None, help="default runs/ablation/<split>")
     ap.add_argument("--procs", type=int, default=4)
+    ap.add_argument("--from-csv", action="store_true",
+                    help="no simulation: rebuild the summary and plots from <out>/ablation.csv and its run dirs")
     a = ap.parse_args(argv)
+    if a.from_csv:
+        out = Path(a.out)
+        csv_p = out / "ablation.csv"
+        with csv_p.open(newline="", encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+        return _finish(rows, out, csv_p, Path(a.runs_root or f"runs/ablation/{a.split}"), a.split)
 
     cfg = xcfg.load(str(xcfg.DEFAULT_CONFIG))
     if a.split == "held_out" and not cfg.get("frozen"):
@@ -312,11 +361,15 @@ def main(argv=None) -> int:
         return 2
     out = Path(a.out)
     csv_p = write_rows(rows, CSV_COLUMNS, out / "ablation.csv")
-    summ = summarise(rows)
-    sum_p = write_rows(summ, list(summ[0].keys()), out / "ablation_summary.csv")
-    figs = plots(rows, runs_root, a.split, out, csv_p) if "high" in a.levels else []
     print(f"paired check: {len({(r['map_size'], r['failure_level'], r['seed']) for r in rows})} cells, "
           "same fault schedule for every variant")
+    return _finish(rows, out, csv_p, runs_root, a.split)
+
+
+def _finish(rows: list[dict], out: Path, csv_p: Path, runs_root: Path, split: str) -> int:
+    summ = summarise(rows)
+    sum_p = write_rows(summ, list(summ[0].keys()), out / "ablation_summary.csv")
+    figs = plots(rows, runs_root, split, out, csv_p) if any(r["failure_level"] == "high" for r in rows) else []
     print(f"wrote {csv_p}, {sum_p}" + "".join(f", {p}" for p in figs))
     for s in summ:
         if s["map_size"] == "all" or s["failure_level"] == "high":
