@@ -1,0 +1,21 @@
+{
+ "figure": "results/figures/07a_detector_pr.png",
+ "source_csv": "results/figures/csv/07a_detector_pr.csv",
+ "csv_sha256": "c7a59616f11d02f079521323750ff10ed671b4f1f2fcb48a525fe12a24b60104",
+ "generator": "swarm.figures.detector",
+ "created_utc": "2026-12-06T22:56:11+00:00",
+ "inputs": [
+  {
+   "path": "runs/test_eval/metrics.json",
+   "sha256": "5d990aee55d3b598356a169146bb8e3338354732770d8267056fd83b5d5a1d35"
+  },
+  {
+   "path": "runs/val_eval/metrics.json",
+   "sha256": "96decc29c7c991d8dcac676978c771572a282239189411ac3b57f346340616ba"
+  },
+  {
+   "path": "runs/test_eval/pr_curve.csv",
+   "sha256": "879d7617a9bb059c803a4564124aeef6059165e61ce309c5602eb37414b37d0b"
+  }
+ ]
+}

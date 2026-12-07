@@ -63,13 +63,15 @@ SW, SH = 13.333, 7.5
 MX = 0.6           # side margin, inches
 CONTENT_Y = 1.75
 
-TEAM = None        # list of names; None -> PENDING box (team list not confirmed in the repo, docs/STATE.md D7)
+# Team names: read from the "Team:" line of README.md (written by the team). No line -> PENDING box.
+_team = re.search(r"^Team: (.+?)\.?$", (ROOT / "README.md").read_text(), re.M) if (ROOT / "README.md").exists() else None
+TEAM = [t.strip() for t in _team.group(1).split(",")] if _team else None
 
-FIG_PATTERNS = {   # first match wins; figure names from the figures agent (S7) are not fixed yet
-    "detector": ["results/figures/*pr_curve*.png", "results/figures/*precision_recall*.png",
+FIG_PATTERNS = {   # first match wins; the fixed names from `make figures` come first
+    "detector": ["results/figures/07a_detector_pr.png", "results/figures/*pr_curve*.png", "results/figures/*precision_recall*.png",
                  "results/figures/*detector*.png", "results/figures/*heridal*.png", "results/figures/*detection*.png"],
     "geotag": ["results/figures/*geotag_mc*.png", "results/figures/*geotag*.png"],
-    "coverage": ["results/figures/*coverage*.png", "results/plots/coverage_curves.png"],
+    "coverage": ["results/figures/08a_eval_coverage.png", "results/figures/*coverage*.png", "results/plots/coverage_curves.png"],
 }
 STILLS = {"search": "runs/demo/stills/01_search.png", "resplit": "runs/demo/stills/03_area_resplit.png"}
 
@@ -411,22 +413,34 @@ def matrix_summary(rows: list[dict]) -> dict:
                 return r[n]
         return ""
 
+    from swarm.experiments.numbers import NAMED, evaluate_aggregate
+
+    src = {"matrix": rows}
     out = {"n": len(rows), "levels": {}, "specs": {}}
     for lvl in ("none", "low", "high"):
         rs = [r for r in rows if r.get("failure_level") == lvl]
         if not rs:
             continue
-        rec = [fnum(col(r, "victim_recall", "recall")) for r in rs]
-        pre = [fnum(col(r, "victim_precision", "precision")) for r in rs]
         geo = [fnum(col(r, "geotag_err_median_m")) for r in rs]
         cok = [col(r, "coverage_ok") for r in rs]
         med = lambda v: statistics.median([x for x in v if not math.isnan(x)]) if any(
             not math.isnan(x) for x in v) else math.nan
-        out["levels"][lvl] = {"n": len(rs), "recall": med(rec), "precision": med(pre), "geo": med(geo),
+        # pooled over runs (sum matched / sum true, sum matched / sum reported): the same definition as the
+        # report's named numbers in swarm/experiments/numbers.py, so slide and report agree
+        f = f"failure_level={lvl}"
+        matched = evaluate_aggregate(f"sum(victim_matched | {f})", src)
+        n_true = evaluate_aggregate(f"sum(victim_n_true | {f})", src)
+        n_rep = evaluate_aggregate(f"sum(victim_n_reported | {f})", src)
+        rec, pre = matched / n_true, (matched / n_rep if n_rep else math.nan)
+        if lvl == "none":
+            assert abs(rec - NAMED["coord1.recall_pooled"](src)) < 1e-12
+            assert abs((1 - pre) - NAMED["coord1.false_victim_rate_pooled"](src)) < 1e-12
+        out["levels"][lvl] = {"n": len(rs), "recall": rec, "precision": pre, "geo": med(geo),
+                              "matched": matched, "n_true": n_true, "n_rep": n_rep,
                               "cov_ok": sum(1 for c in cok if str(c) in ("1", "1.0", "True")),
                               "cov_n": sum(1 for c in cok if str(c) != "")}
     groups = {"separation": ["separation"], "nfz": ["nfz"], "coverage": ["coverage_tmax", "coverage_fault"],
-              "reassign": ["reassign"], "comms_recovery": ["comms_recovery"]}
+              "reassign": ["reassign"], "detection": ["detection"], "comms_recovery": ["comms_recovery"]}
     for name, sids in groups.items():
         n_app = n_pass = n_vac = 0
         rhos = []
@@ -474,7 +488,8 @@ def build(args) -> Path:
          ["3 scout drones + 1 coordinator  ·  learned person detection  ·  STL monitoring and falsification"],
          size=BODY_PT, color=MUTED, margin=0.02)
     if TEAM:
-        text(s, MX + 0.4, 4.75, 11.6, 0.6, [", ".join(TEAM)], size=BODY_PT, margin=0.02)
+        names = NUM.add(n, "team names", TEAM, "README.md (Team: line)", ", ".join(TEAM))
+        text(s, MX + 0.4, 4.6, 11.6, 0.95, [names], size=SMALL_PT + 2, margin=0.02)
     else:
         pending(s, MX + 0.4, 4.6, 7.4, 0.8, "team member names (not confirmed in the repo)", n)
     text(s, MX + 0.4, 5.85, 11.6, 0.5,
@@ -734,7 +749,30 @@ def build(args) -> Path:
     va_p = Path(args.val_eval)
     te, va = jload(te_p), jload(va_p)
     tiles_x = [MX + i * 2.4 for i in range(3)]
-    if te and va:
+    dpath = Path(args.detector_csv)
+    drows = {r["split"]: r for r in (csv_rows(dpath) or [])}
+    if "test" in drows and "val" in drows:
+        # committed results file (training/eval_person.py output); runs/*/metrics.json are not in git
+        dt, dv, src = drows["test"], drows["val"], rel(dpath)
+        assert dt["score_threshold"] == dv["score_threshold"], "test threshold must be the one chosen on val"
+        cells = [("AP50", "ap50_voc"), ("Precision", "precision"), ("Recall", "recall")]
+        for x, (lab, k) in zip(tiles_x, cells):
+            v = fnum(dt[k])
+            rect(s, x, CONTENT_Y + 0.15, 2.2, 1.95, fill=PANEL, rounded=True)
+            shown = NUM.add(n, f"test {lab} ({k}, split=test)", v, src, f2(v))
+            text(s, x, CONTENT_Y + 0.3, 2.2, 1.0, [shown], size=44, bold=True, color=ACCENT, align=PP_ALIGN.CENTER,
+                 margin=0.02)
+            text(s, x, CONTENT_Y + 1.35, 2.2, 0.6, [lab], size=SMALL_PT, color=MUTED, align=PP_ALIGN.CENTER, margin=0.02)
+        imgs = NUM.add(n, "test images (images, split=test)", int(dt["images"]), src, dt["images"])
+        gtb = NUM.add(n, "test people (gt_boxes, split=test)", int(dt["gt_boxes"]), src, dt["gt_boxes"])
+        cf = NUM.add(n, "threshold (score_threshold, chosen on val)", fnum(dv["score_threshold"]), src,
+                     f2(fnum(dv["score_threshold"])))
+        text(s, MX, CONTENT_Y + 2.45, 6.95, 2.6,
+             [f"{imgs} real test photos, {gtb} people; used once, at the end",
+              f"Threshold {cf} fixed on validation photos first",
+              "Real photos, not simulation"],
+             size=SMALL_PT, bullets=True, space_after=12)
+    elif te and va:
         conf = va.get("best_f1_conf")
         pk = f"precision@{conf}" if f"precision@{conf}" in te else next((k for k in te if k.startswith("precision@")), None)
         rk = pk.replace("precision@", "recall@") if pk else None
@@ -754,7 +792,7 @@ def build(args) -> Path:
               "Real photos, not simulation"],
              size=SMALL_PT, bullets=True, space_after=12)
     else:
-        missing = [rel(p) for p, d in ((te_p, te), (va_p, va)) if not d]
+        missing = [rel(dpath)] + [rel(p) for p, d in ((te_p, te), (va_p, va)) if not d]
         pending(s, MX, CONTENT_Y + 0.15, 6.95, 4.9,
                 "AP50, precision and recall on the held-out HERIDAL test photos (" + ", ".join(missing) + ")", n)
     figure_or_pending(s, "detector", 7.85, CONTENT_Y + 0.15, 4.88, 4.9,
@@ -772,24 +810,32 @@ def build(args) -> Path:
         for lvl, L in ms["levels"].items():
             src = rel(mpath)
             trs.append([f"{lvl} ({NUM.add(n, f'{lvl} runs', L['n'], src, str(L['n']))})",
-                        NUM.add(n, f"{lvl} median recall", L["recall"], src, f2(L["recall"])),
-                        NUM.add(n, f"{lvl} median precision", L["precision"], src, f2(L["precision"])),
+                        NUM.add(n, f"{lvl} pooled victim recall (sum victim_matched / sum victim_n_true)",
+                                [L["recall"], L["matched"], L["n_true"]], src, f2(L["recall"])),
+                        NUM.add(n, f"{lvl} pooled victim precision (sum victim_matched / sum victim_n_reported)",
+                                [L["precision"], L["matched"], L["n_rep"]], src, f2(L["precision"])),
                         NUM.add(n, f"{lvl} median geotag err m", L["geo"], src, f2(L["geo"], 1) + " m"),
                         NUM.add(n, f"{lvl} coverage met", [L["cov_ok"], L["cov_n"]], src, f"{L['cov_ok']}/{L['cov_n']}")])
-        table(s, MX, CONTENT_Y + 0.15, [1.5, 1.05, 1.5, 1.35, 1.5], trs, row_h=0.62, header_h=0.95)
-        text(s, MX, CONTENT_Y + 0.3 + 0.95 + 0.62 * (len(trs) - 1), 6.9, 0.5,
-             ["Medians over runs"], size=SMALL_PT, color=MUTED, margin=0.02)
+        rh, hh_ = 0.55, 0.95
+        table(s, MX, CONTENT_Y + 0.15, [1.5, 1.05, 1.5, 1.35, 1.5], trs, row_h=rh, header_h=hh_)
+        y = CONTENT_Y + 0.2 + hh_ + rh * (len(trs) - 1)
+        text(s, MX, y, 6.9, 0.45, ["Recall, precision pooled over runs; geotag: median run"],
+             size=SMALL_PT, color=MUTED, margin=0.02)
         lv = ms["levels"]
-        if "none" in lv and "high" in lv:
-            text(s, MX, 5.2, 6.9, 0.6,
-                 [[("Median recall: ", {"bold": True}),
-                   (f"{f2(lv['none']['recall'])} with no faults vs {f2(lv['high']['recall'])} with high faults", {})]],
-                 size=SMALL_PT + 2, margin=0.02)
+        drow = {r["split"]: r for r in (csv_rows(Path(args.detector_csv)) or [])}.get("test")
+        if "none" in lv and drow:
+            dr = NUM.add(n, "detector recall on real test photos (recall, split=test)", fnum(drow["recall"]),
+                         rel(Path(args.detector_csv)), f2(fnum(drow["recall"])))
+            text(s, MX, y + 0.5, 6.9, 0.8,
+                 [[("Victim recall is low: ", {"bold": True}),
+                   (f"{f2(lv['none']['recall'])} with no faults, though the detector finds {dr} of people "
+                    "in real photos", {})]],
+                 size=SMALL_PT, margin=0.02)
         if ms["specs"]:
             src = rel(mpath)
             parts = []
             for k, lab in (("separation", "separation"), ("nfz", "no-fly"), ("coverage", "coverage"),
-                           ("reassign", "reassign")):
+                           ("reassign", "reassign"), ("detection", "failure detection")):
                 if k in ms["specs"]:
                     d = ms["specs"][k]
                     parts.append(f"{lab} " + NUM.add(n, f"{k} held", [d["n_pass"], d["n_app"]], src,
@@ -799,8 +845,8 @@ def build(args) -> Path:
             if d and d["n_app"] and d["n_pass"] == d["n_app"]:
                 b = 1 - 0.05 ** (1 / d["n_app"])
                 bs_ = NUM.add(n, "separation Clopper-Pearson 95% upper bound (computed)", b, src, f"{b * 100:.1f}%")
-                para.append(f"All runs kept separation, so P(violation) < {bs_} per run (95% confidence)")
-            text(s, MX, 5.8, 6.9, 1.2, para, size=SMALL_PT, space_after=4, margin=0.02)
+                para.append(f"95% bound: P(separation violation) < {bs_} per run")
+            text(s, MX, y + 1.35, 6.9, SH - 0.3 - (y + 1.35), para, size=SMALL_PT, space_after=4, margin=0.02)
     else:
         pending(s, MX, CONTENT_Y + 0.15, 6.9, 4.9,
                 f"recall, precision, geotag error, coverage and STL pass counts per failure level ({rel(mpath)}, "
@@ -982,6 +1028,7 @@ def main():
     ap.add_argument("--falsification", default=str(ROOT / "results/falsification.csv"))
     ap.add_argument("--falsification-nodrift", default=str(ROOT / "results/falsification_nodrift.csv"))
     ap.add_argument("--falsification-prefix", default=str(ROOT / "results/falsification_prefix/falsification.csv"))
+    ap.add_argument("--detector-csv", default=str(ROOT / "results/detector_test.csv"))
     ap.add_argument("--test-eval", default=str(ROOT / "runs/test_eval/metrics.json"))
     ap.add_argument("--val-eval", default=str(ROOT / "runs/val_eval/metrics.json"))
     ap.add_argument("--stills-dir", default=None, help="test hook: other folder with the demo stills")

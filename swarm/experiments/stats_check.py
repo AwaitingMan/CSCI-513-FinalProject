@@ -136,11 +136,28 @@ def check(report: Path, sources: dict[str, Path], *, fill: bool = False, allow_e
                                     "(regenerate it with swarm.experiments.plots, or mark <!--fig:static-->)")
                     rec["ok"] = False
                 else:
+                    import hashlib
                     import json
-                    h = json.loads(sc.read_text()).get("csv_sha256")
+                    meta = json.loads(sc.read_text())
+                    h = meta.get("csv_sha256")
                     rec["ok"] = h in hashes
                     rec["source"] = hashes.get(h)
-                    if not rec["ok"]:
+                    if not rec["ok"] and meta.get("inputs"):
+                        # swarm.figures sidecars: the figure's own CSV, derived from recorded inputs (e.g. matrix.csv).
+                        # Accept only if that CSV still has the recorded sha256 and no recorded input that is present
+                        # has changed. Inputs under git-ignored runs/ are absent on a fresh clone: not checkable there.
+                        root = Path(__file__).resolve().parents[2]
+                        sha = lambda p: hashlib.sha256((root / p).read_bytes()).hexdigest() if (root / p).exists() else None
+                        stale = [x["path"] for x in meta["inputs"]
+                                 if (root / x["path"]).exists() and sha(x["path"]) != x.get("sha256")]
+                        src = meta.get("source_csv")
+                        if src and sha(src) == h and not stale:
+                            rec["ok"], rec["source"] = True, src
+                        elif stale:
+                            problems.append(f"line {i}: figure {m['path']} is stale: input(s) changed since it was drawn: "
+                                            + ", ".join(stale[:3]) + (" ..." if len(stale) > 3 else ""))
+                            rec["stale_reported"] = True
+                    if not rec["ok"] and not rec.get("stale_reported"):
                         problems.append(f"line {i}: figure {m['path']} was drawn from a CSV that is not one of the "
                                         "current --csv files (stale figure: regenerate it)")
             figures.append(rec)

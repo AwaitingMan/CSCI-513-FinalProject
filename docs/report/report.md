@@ -15,9 +15,10 @@ declaration). Every number in Section 6 and in the abstract is a num-tag filled 
 docs/report/README.md) from these sources: matrix=results/matrix.csv, falsify=results/falsification.csv,
 falsify_prefix=results/falsification_prefix/falsification.csv, falsify_cex=results/falsification_counterexamples.csv,
 falsify_nodrift=results/falsification_nodrift.csv, detector=results/detector_test.csv,
-modes=swarm/experiments/fitted/mode_comparison.csv. Tags whose source is missing read 0.
-Run docs/report/make_tables.py once to expand the four table markers. Items marked TODO need a team decision
-or a file that does not exist yet. Author names are placeholders. -->
+modes=swarm/experiments/fitted/mode_comparison.csv. All tags were filled on 2026-12-06 from the held-out
+matrix (45 runs). Items marked TODO need a team decision or a file that does not exist yet. Author names are
+placeholders. Figures 07a, 08a and 08b are checked through their sidecars: report-check verifies the figure CSV hash and
+every recorded input that exists on disk (stale if an input changed). -->
 
 ## Abstract
 
@@ -33,11 +34,16 @@ barrier function to keep apart from its neighbours. Safety and liveness requirem
 coverage by a deadline, failure detection, reassignment, and recovery after a radio blackout) are written in
 Signal Temporal Logic (STL), monitored with quantitative robustness on every run, and falsification-tested by
 minimising robustness over scenario, fault and radio parameters with a Tree-structured Parzen Estimator (TPE),
-against uniform random search at equal budget. In <!--num:matrix.n_runs-->0 held-out simulated missions over
-three map sizes and three failure levels, pooled victim recall without faults was
-<!--num:coord1.recall_pooled-->0.00 with a false-victim rate of
-<!--num:coord1.false_victim_rate_pooled-->0.00, and the separation specification held with positive robustness
-in <!--num:form2.separation_pass_pct-->0.0 % of runs. Falsification found counterexamples for
+against uniform random search at equal budget. In <!--num:matrix.n_runs-->45 held-out simulated missions over
+three map sizes and three failure levels, the separation and NFZ specifications held with positive robustness
+in <!--num:form2.pass_pct-->100.0 % of runs, and coverage of the reachable area reached 95 % by its deadline in
+<!--num:pct(coverage_ok==1)-->100.0 % of runs. The failure-detection bound was violated in
+<!--num:count_if(rho_detection<0 | failure_level=high)-->2 of the
+<!--num:count(| failure_level=high)-->15 runs with a scout failure; in both, the scout failed during a radio
+blackout, which no heartbeat detector can see. Victim finding is the weak part: without faults, pooled victim
+recall was <!--num:coord1.recall_pooled-->0.17 with a false-victim rate of
+<!--num:coord1.false_victim_rate_pooled-->0.26, far below the detector's recall on real photos (below).
+Falsification found counterexamples for
 <!--num:count_if(n_falsified>0 | method=tpe)@falsify-->2 of <!--num:count(| method=tpe)@falsify-->7
 specifications with TPE and for <!--num:count_if(n_falsified>0 | method=random)@falsify-->2 with random search.
 Before that final campaign, falsification on the same simulator had found two defects: a live scout came closer
@@ -45,13 +51,12 @@ than the separation limit to a failed scout flying uncontrolled, and a live scou
 after a blackout shorter than the heartbeat timeout. We fixed both (a braking-distance barrier function and a
 grace period after any quiet gap in the radio link) and repeated the falsification with the same budget, which
 found neither violation again. The person detector reaches an average precision at 0.5 box overlap (AP50) of
-<!--num:mean(ap50_voc | split=test)@detector-->0.779 on the held-out real HERIDAL test photos. All other results
-are from simulation. We state which claims are formal (the meaning of a robustness value, replayable
+<!--num:mean(ap50_voc | split=test)@detector-->0.779 on the held-out real HERIDAL test photos, with recall
+<!--num:mean(recall | split=test)@detector-->0.757 at the threshold chosen on the validation photos; we attribute the gap to the
+simulated mission pipeline (rendering, confidence model and confirmation rules) rather than to the detector on
+real images (Section 6.4). All other results are from simulation. We state which claims are formal (the meaning of a robustness value, replayable
 counterexamples, the barrier-function invariant under its assumptions, connected search regions) and which are
 only empirical evidence.
-
-<!-- TODO(after fill): if a sentence above no longer reads correctly with the filled numbers, rewrite the
-sentence; never edit a number by hand. -->
 
 ## 1. Introduction
 
@@ -361,8 +366,10 @@ specification checks.
 
 ### 4.5 Confirmation visits
 
-A track between the dismiss and settle thresholds generates a confirmation task: a visit at 25 m, where the person
-is larger in the image. Tasks go to the scout with the lowest added path cost, and the result of the visit updates
+A track between the dismiss and settle thresholds whose confidence is at least 0.35 generates a confirmation
+task: a visit at 25 m, where the person is larger in the image. Once the coordinator's map is fully covered, new
+confirmation tasks are issued for at most 240 s; then the open visits finish and the coordinator declares the
+mission complete (`swarm/coordination/params.py`). Tasks go to the scout with the lowest added path cost, and the result of the visit updates
 the log-odds like any other tag.
 
 ### 4.6 Failure detection and its limits
@@ -619,7 +626,7 @@ All results in this section are from simulation, except the detector test, which
 
 ### 6.1 Setup
 
-**Run matrix.** <!--num:matrix.n_runs-->0 runs on <!--num:matrix.n_seeds-->0 held-out seeds (1001–1005), never
+**Run matrix.** <!--num:matrix.n_runs-->45 runs on <!--num:matrix.n_seeds-->5 held-out seeds (1001–1005), never
 used for tuning. Seeds 0–4 were used for tuning, calibration and falsification.
 
 **Maps.**
@@ -641,9 +648,9 @@ Each map has 20 victims, 20 distractors, 2 NFZs and 2 % obstacle cells.
 **Coverage deadline.** $T_{\max}$ is calibrated per map size on the tuning seeds as 1.1 × the slowest time to 95 %
 coverage, rounded up to 10 s. It is fixed before the held-out runs. The calibrated values are:
 
-- small: <!--num:max(t_max_s | map_size=small)-->0 s;
-- medium: <!--num:max(t_max_s | map_size=medium)-->0 s;
-- large: <!--num:max(t_max_s | map_size=large)-->0 s.
+- small: <!--num:max(t_max_s | map_size=small)-->240 s;
+- medium: <!--num:max(t_max_s | map_size=medium)-->710 s;
+- large: <!--num:max(t_max_s | map_size=large)-->2460 s.
 
 Runs with faults have a deadline of $1.5\,T_{\max}$.
 
@@ -741,95 +748,201 @@ sliced PyTorch inference on the CPU in the evaluation script; the simulator inst
 detector (`data/weights/heridal_y11n_640.onnx`) on 1280×960 camera frames (Section 6.1). These are the only
 results in this report on real images.
 
+<!-- Figure provenance: results/figures/07a_detector_pr.png.json records the sha256 of its figure CSV
+(results/figures/csv/07a_detector_pr.csv) and of its inputs (runs/test_eval/metrics.json, runs/val_eval/metrics.json,
+runs/test_eval/pr_curve.csv). All four matched the files on disk on 2026-12-06. make report-check now re-verifies these hashes on every run. -->
+![Precision–recall curve of the person detector on the real HERIDAL test photos. The star is the test result at the threshold chosen on the validation split; the circle is the validation best-F1 point. Not simulation.](../../results/figures/07a_detector_pr.png){width=85%}
+
 ### 6.3 Coverage
 
 Table: Coverage at the deadline by map size and failure level (held-out seeds, simulation).
 
-+--------+--------+----------------------------------------------------------+------------------------------------------------------------------+----------------------------------------------------------------------------+---------------------------------------------------------------------------+------------------------------------------------------------------------+
-| Map    | Faults | Runs                                                     | Deadline (s)                                                     | Mean cov. at deadline                                                      | Min cov. at deadline                                                      | Runs with cov. >= 0.95 (%)                                             |
-+========+========+==========================================================+==================================================================+============================================================================+===========================================================================+========================================================================+
-| small  | none   | <!--num:count(| map_size=small, failure_level=none)-->0  | <!--num:max(deadline_s| map_size=small, failure_level=none)-->0  | <!--num:mean(cov_at_deadline| map_size=small, failure_level=none)-->0.000  | <!--num:min(cov_at_deadline| map_size=small, failure_level=none)-->0.000  | <!--num:pct(coverage_ok==1| map_size=small, failure_level=none)-->0.0  |
-+--------+--------+----------------------------------------------------------+------------------------------------------------------------------+----------------------------------------------------------------------------+---------------------------------------------------------------------------+------------------------------------------------------------------------+
-| small  | low    | <!--num:count(| map_size=small, failure_level=low)-->0   | <!--num:max(deadline_s| map_size=small, failure_level=low)-->0   | <!--num:mean(cov_at_deadline| map_size=small, failure_level=low)-->0.000   | <!--num:min(cov_at_deadline| map_size=small, failure_level=low)-->0.000   | <!--num:pct(coverage_ok==1| map_size=small, failure_level=low)-->0.0   |
-+--------+--------+----------------------------------------------------------+------------------------------------------------------------------+----------------------------------------------------------------------------+---------------------------------------------------------------------------+------------------------------------------------------------------------+
-| small  | high   | <!--num:count(| map_size=small, failure_level=high)-->0  | <!--num:max(deadline_s| map_size=small, failure_level=high)-->0  | <!--num:mean(cov_at_deadline| map_size=small, failure_level=high)-->0.000  | <!--num:min(cov_at_deadline| map_size=small, failure_level=high)-->0.000  | <!--num:pct(coverage_ok==1| map_size=small, failure_level=high)-->0.0  |
-+--------+--------+----------------------------------------------------------+------------------------------------------------------------------+----------------------------------------------------------------------------+---------------------------------------------------------------------------+------------------------------------------------------------------------+
-| medium | none   | <!--num:count(| map_size=medium, failure_level=none)-->0 | <!--num:max(deadline_s| map_size=medium, failure_level=none)-->0 | <!--num:mean(cov_at_deadline| map_size=medium, failure_level=none)-->0.000 | <!--num:min(cov_at_deadline| map_size=medium, failure_level=none)-->0.000 | <!--num:pct(coverage_ok==1| map_size=medium, failure_level=none)-->0.0 |
-+--------+--------+----------------------------------------------------------+------------------------------------------------------------------+----------------------------------------------------------------------------+---------------------------------------------------------------------------+------------------------------------------------------------------------+
-| medium | low    | <!--num:count(| map_size=medium, failure_level=low)-->0  | <!--num:max(deadline_s| map_size=medium, failure_level=low)-->0  | <!--num:mean(cov_at_deadline| map_size=medium, failure_level=low)-->0.000  | <!--num:min(cov_at_deadline| map_size=medium, failure_level=low)-->0.000  | <!--num:pct(coverage_ok==1| map_size=medium, failure_level=low)-->0.0  |
-+--------+--------+----------------------------------------------------------+------------------------------------------------------------------+----------------------------------------------------------------------------+---------------------------------------------------------------------------+------------------------------------------------------------------------+
-| medium | high   | <!--num:count(| map_size=medium, failure_level=high)-->0 | <!--num:max(deadline_s| map_size=medium, failure_level=high)-->0 | <!--num:mean(cov_at_deadline| map_size=medium, failure_level=high)-->0.000 | <!--num:min(cov_at_deadline| map_size=medium, failure_level=high)-->0.000 | <!--num:pct(coverage_ok==1| map_size=medium, failure_level=high)-->0.0 |
-+--------+--------+----------------------------------------------------------+------------------------------------------------------------------+----------------------------------------------------------------------------+---------------------------------------------------------------------------+------------------------------------------------------------------------+
-| large  | none   | <!--num:count(| map_size=large, failure_level=none)-->0  | <!--num:max(deadline_s| map_size=large, failure_level=none)-->0  | <!--num:mean(cov_at_deadline| map_size=large, failure_level=none)-->0.000  | <!--num:min(cov_at_deadline| map_size=large, failure_level=none)-->0.000  | <!--num:pct(coverage_ok==1| map_size=large, failure_level=none)-->0.0  |
-+--------+--------+----------------------------------------------------------+------------------------------------------------------------------+----------------------------------------------------------------------------+---------------------------------------------------------------------------+------------------------------------------------------------------------+
-| large  | low    | <!--num:count(| map_size=large, failure_level=low)-->0   | <!--num:max(deadline_s| map_size=large, failure_level=low)-->0   | <!--num:mean(cov_at_deadline| map_size=large, failure_level=low)-->0.000   | <!--num:min(cov_at_deadline| map_size=large, failure_level=low)-->0.000   | <!--num:pct(coverage_ok==1| map_size=large, failure_level=low)-->0.0   |
-+--------+--------+----------------------------------------------------------+------------------------------------------------------------------+----------------------------------------------------------------------------+---------------------------------------------------------------------------+------------------------------------------------------------------------+
-| large  | high   | <!--num:count(| map_size=large, failure_level=high)-->0  | <!--num:max(deadline_s| map_size=large, failure_level=high)-->0  | <!--num:mean(cov_at_deadline| map_size=large, failure_level=high)-->0.000  | <!--num:min(cov_at_deadline| map_size=large, failure_level=high)-->0.000  | <!--num:pct(coverage_ok==1| map_size=large, failure_level=high)-->0.0  |
-+--------+--------+----------------------------------------------------------+------------------------------------------------------------------+----------------------------------------------------------------------------+---------------------------------------------------------------------------+------------------------------------------------------------------------+
++--------+--------+----------------------------------------------------------+---------------------------------------------------------------------+----------------------------------------------------------------------------+---------------------------------------------------------------------------+--------------------------------------------------------------------------+
+| Map    | Faults | Runs                                                     | Deadline (s)                                                        | Mean cov. at deadline                                                      | Min cov. at deadline                                                      | Runs with cov. >= 0.95 (%)                                               |
++========+========+==========================================================+=====================================================================+============================================================================+===========================================================================+==========================================================================+
+| small  | none   | <!--num:count(| map_size=small, failure_level=none)-->5  | <!--num:max(deadline_s| map_size=small, failure_level=none)-->240   | <!--num:mean(cov_at_deadline| map_size=small, failure_level=none)-->0.999  | <!--num:min(cov_at_deadline| map_size=small, failure_level=none)-->0.995  | <!--num:pct(coverage_ok==1| map_size=small, failure_level=none)-->100.0  |
++--------+--------+----------------------------------------------------------+---------------------------------------------------------------------+----------------------------------------------------------------------------+---------------------------------------------------------------------------+--------------------------------------------------------------------------+
+| small  | low    | <!--num:count(| map_size=small, failure_level=low)-->5   | <!--num:max(deadline_s| map_size=small, failure_level=low)-->360    | <!--num:mean(cov_at_deadline| map_size=small, failure_level=low)-->1.000   | <!--num:min(cov_at_deadline| map_size=small, failure_level=low)-->1.000   | <!--num:pct(coverage_ok==1| map_size=small, failure_level=low)-->100.0   |
++--------+--------+----------------------------------------------------------+---------------------------------------------------------------------+----------------------------------------------------------------------------+---------------------------------------------------------------------------+--------------------------------------------------------------------------+
+| small  | high   | <!--num:count(| map_size=small, failure_level=high)-->5  | <!--num:max(deadline_s| map_size=small, failure_level=high)-->360   | <!--num:mean(cov_at_deadline| map_size=small, failure_level=high)-->1.000  | <!--num:min(cov_at_deadline| map_size=small, failure_level=high)-->1.000  | <!--num:pct(coverage_ok==1| map_size=small, failure_level=high)-->100.0  |
++--------+--------+----------------------------------------------------------+---------------------------------------------------------------------+----------------------------------------------------------------------------+---------------------------------------------------------------------------+--------------------------------------------------------------------------+
+| medium | none   | <!--num:count(| map_size=medium, failure_level=none)-->5 | <!--num:max(deadline_s| map_size=medium, failure_level=none)-->710  | <!--num:mean(cov_at_deadline| map_size=medium, failure_level=none)-->0.989 | <!--num:min(cov_at_deadline| map_size=medium, failure_level=none)-->0.982 | <!--num:pct(coverage_ok==1| map_size=medium, failure_level=none)-->100.0 |
++--------+--------+----------------------------------------------------------+---------------------------------------------------------------------+----------------------------------------------------------------------------+---------------------------------------------------------------------------+--------------------------------------------------------------------------+
+| medium | low    | <!--num:count(| map_size=medium, failure_level=low)-->5  | <!--num:max(deadline_s| map_size=medium, failure_level=low)-->1065  | <!--num:mean(cov_at_deadline| map_size=medium, failure_level=low)-->1.000  | <!--num:min(cov_at_deadline| map_size=medium, failure_level=low)-->1.000  | <!--num:pct(coverage_ok==1| map_size=medium, failure_level=low)-->100.0  |
++--------+--------+----------------------------------------------------------+---------------------------------------------------------------------+----------------------------------------------------------------------------+---------------------------------------------------------------------------+--------------------------------------------------------------------------+
+| medium | high   | <!--num:count(| map_size=medium, failure_level=high)-->5 | <!--num:max(deadline_s| map_size=medium, failure_level=high)-->1065 | <!--num:mean(cov_at_deadline| map_size=medium, failure_level=high)-->1.000 | <!--num:min(cov_at_deadline| map_size=medium, failure_level=high)-->1.000 | <!--num:pct(coverage_ok==1| map_size=medium, failure_level=high)-->100.0 |
++--------+--------+----------------------------------------------------------+---------------------------------------------------------------------+----------------------------------------------------------------------------+---------------------------------------------------------------------------+--------------------------------------------------------------------------+
+| large  | none   | <!--num:count(| map_size=large, failure_level=none)-->5  | <!--num:max(deadline_s| map_size=large, failure_level=none)-->2460  | <!--num:mean(cov_at_deadline| map_size=large, failure_level=none)-->0.992  | <!--num:min(cov_at_deadline| map_size=large, failure_level=none)-->0.972  | <!--num:pct(coverage_ok==1| map_size=large, failure_level=none)-->100.0  |
++--------+--------+----------------------------------------------------------+---------------------------------------------------------------------+----------------------------------------------------------------------------+---------------------------------------------------------------------------+--------------------------------------------------------------------------+
+| large  | low    | <!--num:count(| map_size=large, failure_level=low)-->5   | <!--num:max(deadline_s| map_size=large, failure_level=low)-->3690   | <!--num:mean(cov_at_deadline| map_size=large, failure_level=low)-->1.000   | <!--num:min(cov_at_deadline| map_size=large, failure_level=low)-->1.000   | <!--num:pct(coverage_ok==1| map_size=large, failure_level=low)-->100.0   |
++--------+--------+----------------------------------------------------------+---------------------------------------------------------------------+----------------------------------------------------------------------------+---------------------------------------------------------------------------+--------------------------------------------------------------------------+
+| large  | high   | <!--num:count(| map_size=large, failure_level=high)-->5  | <!--num:max(deadline_s| map_size=large, failure_level=high)-->3690  | <!--num:mean(cov_at_deadline| map_size=large, failure_level=high)-->1.000  | <!--num:min(cov_at_deadline| map_size=large, failure_level=high)-->1.000  | <!--num:pct(coverage_ok==1| map_size=large, failure_level=high)-->100.0  |
++--------+--------+----------------------------------------------------------+---------------------------------------------------------------------+----------------------------------------------------------------------------+---------------------------------------------------------------------------+--------------------------------------------------------------------------+
 
-Coverage reached 95 % by the deadline in <!--num:coord2.pass_pct-->0.0 % of runs without faults, in
-<!--num:fault3.pass_pct-->0.0 % of runs with low or high faults, and in <!--num:fault2.pass_pct-->0.0 % of
-high-fault runs.
+Coverage reached 95 % by the deadline in <!--num:coord2.pass_pct-->100.0 % of runs without faults (deadline
+$T_{\max}$), in <!--num:fault3.pass_pct-->100.0 % of runs with low or high faults, and in
+<!--num:fault2.pass_pct-->100.0 % of high-fault runs (deadline $1.5\,T_{\max}$). Every run went on to image almost
+all reachable cells, though not every cell: every run met its coverage rule, and the lowest final coverage over
+the <!--num:matrix.n_runs-->45 runs was <!--num:min(cov_final)-->0.9995 (large map, seed 1005, with and without
+low faults). The mean coverage at the deadline is below 1
+for runs without faults only because their deadline is the shorter $T_{\max}$.
 
-![Coverage over time per map size and failure level.](../../results/plots/coverage_curves.png){width=90%}
+Table: Mean time to 95 % coverage in seconds, by map size and failure level, with the coverage deadline
+$T_{\max}$ (held-out seeds, simulation).
+
++--------+------------------------------------------------------------------+-----------------------------------------------------------------+------------------------------------------------------------------+---------------------------------------------+
+| Map    | No faults                                                        | Low faults                                                      | High faults                                                      | $T_{\max}$                                  |
++========+==================================================================+=================================================================+==================================================================+=============================================+
+| small  | <!--num:mean(t95_s| map_size=small, failure_level=none)-->179.4  | <!--num:mean(t95_s| map_size=small, failure_level=low)-->179.4  | <!--num:mean(t95_s| map_size=small, failure_level=high)-->247.0  | <!--num:max(t_max_s| map_size=small)-->240  |
++--------+------------------------------------------------------------------+-----------------------------------------------------------------+------------------------------------------------------------------+---------------------------------------------+
+| medium | <!--num:mean(t95_s| map_size=medium, failure_level=none)-->625.0 | <!--num:mean(t95_s| map_size=medium, failure_level=low)-->625.0 | <!--num:mean(t95_s| map_size=medium, failure_level=high)-->771.0 | <!--num:max(t_max_s| map_size=medium)-->710 |
++--------+------------------------------------------------------------------+-----------------------------------------------------------------+------------------------------------------------------------------+---------------------------------------------+
+| large  | <!--num:mean(t95_s| map_size=large, failure_level=none)-->2219.2 | <!--num:mean(t95_s| map_size=large, failure_level=low)-->2219.2 | <!--num:mean(t95_s| map_size=large, failure_level=high)-->2715.6 | <!--num:max(t_max_s| map_size=large)-->2460 |
++--------+------------------------------------------------------------------+-----------------------------------------------------------------+------------------------------------------------------------------+---------------------------------------------+
+
+The low failure level (10 % packet loss and a 10 s blackout, no scout failure) did not change the time to 95 %
+coverage: on every seed the no-fault and low-fault runs reached 95 % at the same time. This is consistent with the
+scouts continuing their sweep plans through short radio gaps. The high level slows coverage, since the remaining two scouts must also sweep the failed
+scout's region. The slowest high-fault run per map needed
+<!--num:max(t95_s| map_size=small, failure_level=high)-->293 s (small),
+<!--num:max(t95_s| map_size=medium, failure_level=high)-->866 s (medium) and
+<!--num:max(t95_s| map_size=large, failure_level=high)-->2923 s (large), longer than $T_{\max}$ on every map size but
+within $1.5\,T_{\max}$. The extended fault deadline is therefore what these runs needed, not slack.
+
+<!-- Figure provenance: results/figures/08a_eval_coverage.png.json records the sha256 of its figure CSV
+(results/figures/csv/08a_eval_coverage.csv) and of its 46 inputs (results/matrix.csv and the 45 runs/matrix/*/trace.csv).
+All matched the files on disk on 2026-12-06, and the recorded matrix.csv hash equals the one report-check uses.
+make report-check now re-verifies these hashes on every run. -->
+![Coverage of reachable cells over time by map size and failure level (held-out seeds, simulation). Line: median over the five seeds; band: minimum to maximum. Dashed lines: $T_{\max}$ and $1.5\,T_{\max}$. The no-fault median line is hidden under the low-fault line; on every seed both levels reach 95 % coverage at the same time.](../../results/figures/08a_eval_coverage.png){width=100%}
 
 ### 6.4 Victims
 
 Table: Victim detection by failure level and by map size (sums and means over runs, simulation).
 
-+--------------+----------------------------------------------------+--------------------------------------------------------+-----------------------------------------------------+--------------------------------------------------------+-----------------------------------------------------------+----------------------------------------------------------------+
-| Group        | True victims                                       | Reported                                               | Matched                                             | Mean recall                                            | Mean precision                                            | Median geotag error (m)                                        |
-+==============+====================================================+========================================================+=====================================================+========================================================+===========================================================+================================================================+
-| faults: none | <!--num:sum(victim_n_true| failure_level=none)-->0 | <!--num:sum(victim_n_reported| failure_level=none)-->0 | <!--num:sum(victim_matched| failure_level=none)-->0 | <!--num:mean(victim_recall| failure_level=none)-->0.00 | <!--num:mean(victim_precision| failure_level=none)-->0.00 | <!--num:median(geotag_err_median_m| failure_level=none)-->0.00 |
-+--------------+----------------------------------------------------+--------------------------------------------------------+-----------------------------------------------------+--------------------------------------------------------+-----------------------------------------------------------+----------------------------------------------------------------+
-| faults: low  | <!--num:sum(victim_n_true| failure_level=low)-->0  | <!--num:sum(victim_n_reported| failure_level=low)-->0  | <!--num:sum(victim_matched| failure_level=low)-->0  | <!--num:mean(victim_recall| failure_level=low)-->0.00  | <!--num:mean(victim_precision| failure_level=low)-->0.00  | <!--num:median(geotag_err_median_m| failure_level=low)-->0.00  |
-+--------------+----------------------------------------------------+--------------------------------------------------------+-----------------------------------------------------+--------------------------------------------------------+-----------------------------------------------------------+----------------------------------------------------------------+
-| faults: high | <!--num:sum(victim_n_true| failure_level=high)-->0 | <!--num:sum(victim_n_reported| failure_level=high)-->0 | <!--num:sum(victim_matched| failure_level=high)-->0 | <!--num:mean(victim_recall| failure_level=high)-->0.00 | <!--num:mean(victim_precision| failure_level=high)-->0.00 | <!--num:median(geotag_err_median_m| failure_level=high)-->0.00 |
-+--------------+----------------------------------------------------+--------------------------------------------------------+-----------------------------------------------------+--------------------------------------------------------+-----------------------------------------------------------+----------------------------------------------------------------+
-| map: small   | <!--num:sum(victim_n_true| map_size=small)-->0     | <!--num:sum(victim_n_reported| map_size=small)-->0     | <!--num:sum(victim_matched| map_size=small)-->0     | <!--num:mean(victim_recall| map_size=small)-->0.00     | <!--num:mean(victim_precision| map_size=small)-->0.00     | <!--num:median(geotag_err_median_m| map_size=small)-->0.00     |
-+--------------+----------------------------------------------------+--------------------------------------------------------+-----------------------------------------------------+--------------------------------------------------------+-----------------------------------------------------------+----------------------------------------------------------------+
-| map: medium  | <!--num:sum(victim_n_true| map_size=medium)-->0    | <!--num:sum(victim_n_reported| map_size=medium)-->0    | <!--num:sum(victim_matched| map_size=medium)-->0    | <!--num:mean(victim_recall| map_size=medium)-->0.00    | <!--num:mean(victim_precision| map_size=medium)-->0.00    | <!--num:median(geotag_err_median_m| map_size=medium)-->0.00    |
-+--------------+----------------------------------------------------+--------------------------------------------------------+-----------------------------------------------------+--------------------------------------------------------+-----------------------------------------------------------+----------------------------------------------------------------+
-| map: large   | <!--num:sum(victim_n_true| map_size=large)-->0     | <!--num:sum(victim_n_reported| map_size=large)-->0     | <!--num:sum(victim_matched| map_size=large)-->0     | <!--num:mean(victim_recall| map_size=large)-->0.00     | <!--num:mean(victim_precision| map_size=large)-->0.00     | <!--num:median(geotag_err_median_m| map_size=large)-->0.00     |
-+--------------+----------------------------------------------------+--------------------------------------------------------+-----------------------------------------------------+--------------------------------------------------------+-----------------------------------------------------------+----------------------------------------------------------------+
++--------------+------------------------------------------------------+---------------------------------------------------------+------------------------------------------------------+--------------------------------------------------------+-----------------------------------------------------------+----------------------------------------------------------------+
+| Group        | True victims                                         | Reported                                                | Matched                                              | Mean recall                                            | Mean precision                                            | Median geotag error (m)                                        |
++==============+======================================================+=========================================================+======================================================+========================================================+===========================================================+================================================================+
+| faults: none | <!--num:sum(victim_n_true| failure_level=none)-->300 | <!--num:sum(victim_n_reported| failure_level=none)-->70 | <!--num:sum(victim_matched| failure_level=none)-->52 | <!--num:mean(victim_recall| failure_level=none)-->0.17 | <!--num:mean(victim_precision| failure_level=none)-->0.71 | <!--num:median(geotag_err_median_m| failure_level=none)-->2.85 |
++--------------+------------------------------------------------------+---------------------------------------------------------+------------------------------------------------------+--------------------------------------------------------+-----------------------------------------------------------+----------------------------------------------------------------+
+| faults: low  | <!--num:sum(victim_n_true| failure_level=low)-->300  | <!--num:sum(victim_n_reported| failure_level=low)-->71  | <!--num:sum(victim_matched| failure_level=low)-->53  | <!--num:mean(victim_recall| failure_level=low)-->0.18  | <!--num:mean(victim_precision| failure_level=low)-->0.71  | <!--num:median(geotag_err_median_m| failure_level=low)-->2.85  |
++--------------+------------------------------------------------------+---------------------------------------------------------+------------------------------------------------------+--------------------------------------------------------+-----------------------------------------------------------+----------------------------------------------------------------+
+| faults: high | <!--num:sum(victim_n_true| failure_level=high)-->300 | <!--num:sum(victim_n_reported| failure_level=high)-->61 | <!--num:sum(victim_matched| failure_level=high)-->49 | <!--num:mean(victim_recall| failure_level=high)-->0.16 | <!--num:mean(victim_precision| failure_level=high)-->0.68 | <!--num:median(geotag_err_median_m| failure_level=high)-->2.67 |
++--------------+------------------------------------------------------+---------------------------------------------------------+------------------------------------------------------+--------------------------------------------------------+-----------------------------------------------------------+----------------------------------------------------------------+
+| map: small   | <!--num:sum(victim_n_true| map_size=small)-->300     | <!--num:sum(victim_n_reported| map_size=small)-->67     | <!--num:sum(victim_matched| map_size=small)-->59     | <!--num:mean(victim_recall| map_size=small)-->0.20     | <!--num:mean(victim_precision| map_size=small)-->0.89     | <!--num:median(geotag_err_median_m| map_size=small)-->2.53     |
++--------------+------------------------------------------------------+---------------------------------------------------------+------------------------------------------------------+--------------------------------------------------------+-----------------------------------------------------------+----------------------------------------------------------------+
+| map: medium  | <!--num:sum(victim_n_true| map_size=medium)-->300    | <!--num:sum(victim_n_reported| map_size=medium)-->88    | <!--num:sum(victim_matched| map_size=medium)-->65    | <!--num:mean(victim_recall| map_size=medium)-->0.22    | <!--num:mean(victim_precision| map_size=medium)-->0.71    | <!--num:median(geotag_err_median_m| map_size=medium)-->3.07    |
++--------------+------------------------------------------------------+---------------------------------------------------------+------------------------------------------------------+--------------------------------------------------------+-----------------------------------------------------------+----------------------------------------------------------------+
+| map: large   | <!--num:sum(victim_n_true| map_size=large)-->300     | <!--num:sum(victim_n_reported| map_size=large)-->47     | <!--num:sum(victim_matched| map_size=large)-->30     | <!--num:mean(victim_recall| map_size=large)-->0.10     | <!--num:mean(victim_precision| map_size=large)-->0.51     | <!--num:median(geotag_err_median_m| map_size=large)-->2.85     |
++--------------+------------------------------------------------------+---------------------------------------------------------+------------------------------------------------------+--------------------------------------------------------+-----------------------------------------------------------+----------------------------------------------------------------+
 
-Without faults, pooled recall was <!--num:coord1.recall_pooled-->0.00 and the pooled false-victim rate was
-<!--num:coord1.false_victim_rate_pooled-->0.00.
+Without faults, pooled recall was <!--num:coord1.recall_pooled-->0.17 and the pooled false-victim rate was
+<!--num:coord1.false_victim_rate_pooled-->0.26. Pooled values sum over runs: recall is matched victims
+(<!--num:sum(victim_matched| failure_level=none)-->52) over true victims
+(<!--num:sum(victim_n_true| failure_level=none)-->300), and the false-victim rate is one minus matched over reported
+victims (<!--num:sum(victim_n_reported| failure_level=none)-->70), so pooled precision is one minus the
+false-victim rate. The swarm therefore reports few victims, but most of its reports are real people: it operates at moderate precision and low recall. Recall is lowest on the large map, where
+<!--num:count_if(victim_matched==0| map_size=large)-->7 of the <!--num:count(| map_size=large)-->15 runs matched no
+victim at all. The median geotag error of matched reports stays well inside the 5 m match radius on every map
+size. A run without any report counts as precision 1
+(<!--num:count_if(victim_n_reported==0)-->2 runs, both on the large map), which raises the large-map mean
+precision. The low failure level (10 % packet loss, 10 s blackout) changed the time to 95 % coverage on no seed and the
+victim results on only three seed pairs, by one report each: small map, seed 1002 (matched
+<!--num:sum(victim_matched | run_id=small_none_s1002)-->3 without faults against
+<!--num:sum(victim_matched | run_id=small_low_s1002)-->4 with low faults; reported
+<!--num:sum(victim_n_reported | run_id=small_none_s1002)-->4 against
+<!--num:sum(victim_n_reported | run_id=small_low_s1002)-->5), large map, seed 1002 (reported
+<!--num:sum(victim_n_reported | run_id=large_none_s1002)-->2 against
+<!--num:sum(victim_n_reported | run_id=large_low_s1002)-->1) and large map, seed 1004 (reported
+<!--num:sum(victim_n_reported | run_id=large_none_s1004)-->7 against
+<!--num:sum(victim_n_reported | run_id=large_low_s1004)-->8). On every other seed both levels matched and reported
+the same number of victims. The high level, which removes one of three cameras partway through the mission,
+lowers mean recall only slightly (table above).
+
+<!-- Figure provenance: results/figures/08b_eval_victims.png.json records the sha256 of its figure CSV
+(results/figures/csv/08b_eval_victims.csv) and of its input results/matrix.csv. Both matched the files on disk on
+2026-12-06, and the recorded matrix.csv hash equals the one report-check uses. make report-check now re-verifies these hashes on every run. -->
+![Victim recall (left) and precision (right) by map size and failure level (held-out seeds, simulation). Bars: mean over the five seeds; dots: individual runs. Matching is one-to-one within 5 m.](../../results/figures/08b_eval_victims.png){width=100%}
+
+**Why recall is low (our interpretation, not tested by an ablation).** The detector itself is not the main
+loss: on real HERIDAL test photos it finds a fraction <!--num:mean(recall | split=test)@detector-->0.757 of the
+people (Section 6.2). The loss happens later, in the simulated mission pipeline:
+
+- *Rendering and scale.* From 40 m a person is a few dozen pixels long (about 3.8 cm/px, Section 4.1). Even in
+  the tuning comparison of Section 6.1, the chosen detector mode found only a fraction
+  <!--num:max(frame_recall| det_mode=tiled, sprite_mode=camera)@modes-->0.537 of the victims in view per frame.
+- *Confidence model.* The fitted look-confidence model (Section 4.2) was learned on tuning looks of which only a
+  minority were people (`swarm/experiments/fitted/confidence_model.json`), which pulls its outputs down. A track
+  is reported only when its fused probability reaches 0.5 (Section 4.3), so a victim seen in only one or two weak
+  looks can stay below the reporting threshold.
+- *Confirmation rules and mission length.* The confirmation rules (Section 4.5: only tracks with confidence of
+  at least 0.35 get a confirmation visit, and new visits are issued for at most 240 s after coverage is complete)
+  were not re-tuned for the trained detector. On the small map, held-out missions without faults
+  ended by <!--num:max(t_end_s| map_size=small, failure_level=none)-->451.7 s, earlier than the small-map tuning
+  missions on which the confidence model was fitted, so there was less time for confirmation visits.
+
+All of these settings were frozen with the evaluation configuration (2026-12-06) before any held-out run, and
+nothing was changed after seeing the held-out results. We report the resulting precision–recall trade-off as it
+is; we did not measure how the numbers would change with other settings.
 
 ### 6.5 STL specifications
 
 Table: Robustness by specification over the applicable runs. "Vacuous" counts runs where the specification's
 trigger never happened.
 
-+------------------+------------------------+---------------------------------------------+-----------------------------------------------------------------+------------------------------------------------------------------------------+-----------------------------------------------------------------+
-| Specification    | Runs used              | Runs                                        | rho > 0 (%)                                                     | Vacuous runs                                                                 | Min rho                                                         |
-+==================+========================+=============================================+=================================================================+==============================================================================+=================================================================+
-| separation       | all runs               | <!--num:count(|)-->0                        | <!--num:pct(rho_separation>0)-->0.0                             | <!--num:count_if(status_separation==vacuous)-->0                             | <!--num:min(rho_separation)-->0.000                             |
-+------------------+------------------------+---------------------------------------------+-----------------------------------------------------------------+------------------------------------------------------------------------------+-----------------------------------------------------------------+
-| nfz              | all runs               | <!--num:count(|)-->0                        | <!--num:pct(rho_nfz>0)-->0.0                                    | <!--num:count_if(status_nfz==vacuous)-->0                                    | <!--num:min(rho_nfz)-->0.000                                    |
-+------------------+------------------------+---------------------------------------------+-----------------------------------------------------------------+------------------------------------------------------------------------------+-----------------------------------------------------------------+
-| coverage_tmax    | failure_level=none     | <!--num:count(| failure_level=none)-->0     | <!--num:pct(rho_coverage_tmax>0| failure_level=none)-->0.0      | <!--num:count_if(status_coverage_tmax==vacuous| failure_level=none)-->0      | <!--num:min(rho_coverage_tmax| failure_level=none)-->0.000      |
-+------------------+------------------------+---------------------------------------------+-----------------------------------------------------------------+------------------------------------------------------------------------------+-----------------------------------------------------------------+
-| coverage_fault   | failure_level=low/high | <!--num:count(| failure_level=low/high)-->0 | <!--num:pct(rho_coverage_fault>0| failure_level=low/high)-->0.0 | <!--num:count_if(status_coverage_fault==vacuous| failure_level=low/high)-->0 | <!--num:min(rho_coverage_fault| failure_level=low/high)-->0.000 |
-+------------------+------------------------+---------------------------------------------+-----------------------------------------------------------------+------------------------------------------------------------------------------+-----------------------------------------------------------------+
-| reassign         | failure_level=high     | <!--num:count(| failure_level=high)-->0     | <!--num:pct(rho_reassign>0| failure_level=high)-->0.0           | <!--num:count_if(status_reassign==vacuous| failure_level=high)-->0           | <!--num:min(rho_reassign| failure_level=high)-->0.000           |
-+------------------+------------------------+---------------------------------------------+-----------------------------------------------------------------+------------------------------------------------------------------------------+-----------------------------------------------------------------+
-| reassign_event   | failure_level=high     | <!--num:count(| failure_level=high)-->0     | <!--num:pct(rho_reassign_event>0| failure_level=high)-->0.0     | <!--num:count_if(status_reassign_event==vacuous| failure_level=high)-->0     | <!--num:min(rho_reassign_event| failure_level=high)-->0.000     |
-+------------------+------------------------+---------------------------------------------+-----------------------------------------------------------------+------------------------------------------------------------------------------+-----------------------------------------------------------------+
-| detection        | failure_level=high     | <!--num:count(| failure_level=high)-->0     | <!--num:pct(rho_detection>0| failure_level=high)-->0.0          | <!--num:count_if(status_detection==vacuous| failure_level=high)-->0          | <!--num:min(rho_detection| failure_level=high)-->0.000          |
-+------------------+------------------------+---------------------------------------------+-----------------------------------------------------------------+------------------------------------------------------------------------------+-----------------------------------------------------------------+
-| comms_recovery   | failure_level=low/high | <!--num:count(| failure_level=low/high)-->0 | <!--num:pct(rho_comms_recovery>0| failure_level=low/high)-->0.0 | <!--num:count_if(status_comms_recovery==vacuous| failure_level=low/high)-->0 | <!--num:min(rho_comms_recovery| failure_level=low/high)-->0.000 |
-+------------------+------------------------+---------------------------------------------+-----------------------------------------------------------------+------------------------------------------------------------------------------+-----------------------------------------------------------------+
-| no_false_failure | all runs               | <!--num:count(|)-->0                        | <!--num:pct(rho_no_false_failure>0)-->0.0                       | <!--num:count_if(status_no_false_failure==vacuous)-->0                       | <!--num:min(rho_no_false_failure)-->0.000                       |
-+------------------+------------------------+---------------------------------------------+-----------------------------------------------------------------+------------------------------------------------------------------------------+-----------------------------------------------------------------+
++------------------+------------------------+----------------------------------------------+-------------------------------------------------------------------+------------------------------------------------------------------------------+-----------------------------------------------------------------+
+| Specification    | Runs used              | Runs                                         | rho > 0 (%)                                                       | Vacuous runs                                                                 | Min rho                                                         |
++==================+========================+==============================================+===================================================================+==============================================================================+=================================================================+
+| separation       | all runs               | <!--num:count(|)-->45                        | <!--num:pct(rho_separation>0)-->100.0                             | <!--num:count_if(status_separation==vacuous)-->0                             | <!--num:min(rho_separation)-->2.986                             |
++------------------+------------------------+----------------------------------------------+-------------------------------------------------------------------+------------------------------------------------------------------------------+-----------------------------------------------------------------+
+| nfz              | all runs               | <!--num:count(|)-->45                        | <!--num:pct(rho_nfz>0)-->100.0                                    | <!--num:count_if(status_nfz==vacuous)-->0                                    | <!--num:min(rho_nfz)-->11.793                                   |
++------------------+------------------------+----------------------------------------------+-------------------------------------------------------------------+------------------------------------------------------------------------------+-----------------------------------------------------------------+
+| coverage_tmax    | failure_level=none     | <!--num:count(| failure_level=none)-->15     | <!--num:pct(rho_coverage_tmax>0| failure_level=none)-->100.0      | <!--num:count_if(status_coverage_tmax==vacuous| failure_level=none)-->0      | <!--num:min(rho_coverage_tmax| failure_level=none)-->0.022      |
++------------------+------------------------+----------------------------------------------+-------------------------------------------------------------------+------------------------------------------------------------------------------+-----------------------------------------------------------------+
+| coverage_fault   | failure_level=low/high | <!--num:count(| failure_level=low/high)-->30 | <!--num:pct(rho_coverage_fault>0| failure_level=low/high)-->100.0 | <!--num:count_if(status_coverage_fault==vacuous| failure_level=low/high)-->0 | <!--num:min(rho_coverage_fault| failure_level=low/high)-->0.050 |
++------------------+------------------------+----------------------------------------------+-------------------------------------------------------------------+------------------------------------------------------------------------------+-----------------------------------------------------------------+
+| reassign         | failure_level=high     | <!--num:count(| failure_level=high)-->15     | <!--num:pct(rho_reassign>0| failure_level=high)-->100.0           | <!--num:count_if(status_reassign==vacuous| failure_level=high)-->0           | <!--num:min(rho_reassign| failure_level=high)-->10.000          |
++------------------+------------------------+----------------------------------------------+-------------------------------------------------------------------+------------------------------------------------------------------------------+-----------------------------------------------------------------+
+| reassign_event   | failure_level=high     | <!--num:count(| failure_level=high)-->15     | <!--num:pct(rho_reassign_event>0| failure_level=high)-->100.0     | <!--num:count_if(status_reassign_event==vacuous| failure_level=high)-->0     | <!--num:min(rho_reassign_event| failure_level=high)-->0.500     |
++------------------+------------------------+----------------------------------------------+-------------------------------------------------------------------+------------------------------------------------------------------------------+-----------------------------------------------------------------+
+| detection        | failure_level=high     | <!--num:count(| failure_level=high)-->15     | <!--num:pct(rho_detection>0| failure_level=high)-->86.7           | <!--num:count_if(status_detection==vacuous| failure_level=high)-->0          | <!--num:min(rho_detection| failure_level=high)-->-24.890        |
++------------------+------------------------+----------------------------------------------+-------------------------------------------------------------------+------------------------------------------------------------------------------+-----------------------------------------------------------------+
+| comms_recovery   | failure_level=low/high | <!--num:count(| failure_level=low/high)-->30 | <!--num:pct(rho_comms_recovery>0| failure_level=low/high)-->100.0 | <!--num:count_if(status_comms_recovery==vacuous| failure_level=low/high)-->0 | <!--num:min(rho_comms_recovery| failure_level=low/high)-->0.863 |
++------------------+------------------------+----------------------------------------------+-------------------------------------------------------------------+------------------------------------------------------------------------------+-----------------------------------------------------------------+
+| no_false_failure | all runs               | <!--num:count(|)-->45                        | <!--num:pct(rho_no_false_failure>0)-->100.0                       | <!--num:count_if(status_no_false_failure==vacuous)-->30                      | <!--num:min(rho_no_false_failure)-->0.500                       |
++------------------+------------------------+----------------------------------------------+-------------------------------------------------------------------+------------------------------------------------------------------------------+-----------------------------------------------------------------+
 
-Separation held with positive robustness in <!--num:form2.separation_pass_pct-->0.0 % of runs, with a minimum
-of <!--num:form2.min_rho_separation_m-->0.00 m. NFZ compliance held in <!--num:form2.nfz_pass_pct-->0.0 % of
-runs, with a minimum of <!--num:form2.min_rho_nfz_m-->0.00 m. Both held together in
-<!--num:form2.pass_pct-->0.0 % of runs. Reassignment within 10 s held in
-<!--num:fault1.reassign_pass_pct-->0.0 % of high-fault runs.
+Separation held with positive robustness in <!--num:form2.separation_pass_pct-->100.0 % of runs, with a minimum
+of <!--num:form2.min_rho_separation_m-->2.99 m. NFZ compliance held in <!--num:form2.nfz_pass_pct-->100.0 % of
+runs, with a minimum of <!--num:form2.min_rho_nfz_m-->11.79 m. Both held together in
+<!--num:form2.pass_pct-->100.0 % of runs. Reassignment within 10 s held in
+<!--num:fault1.reassign_pass_pct-->100.0 % of high-fault runs.
 
-![Distribution of robustness per specification over the run matrix.](../../results/plots/robustness_distributions.png){width=90%}
+- *Separation.* The minimum separation robustness is slightly below the 3 m that the barrier guarantee gives
+  under assumptions A1–A4 (Section 4.7), so the closest pair came marginally inside $r_{\text{safe}}$ but stayed
+  far from $d_{\min}$.
+- *Reassignment.* The minimum reassign robustness over the high-fault runs equals the full 10 s bound, so no work
+  was ever left orphaned: the failed scout's cells were replanned in the same coordinator tick in which the failure
+  was declared.
+- *Communication recovery and false failures.* After every blackout, every live scout was heard again and stayed
+  fresh within the required time, and no live scout was ever declared failed. no_false_failure is vacuous in the
+  <!--num:count_if(status_no_false_failure==vacuous)-->30 runs without a scout failure, because nobody was declared
+  there; it is checked non-vacuously only in the high-fault runs.
+- *Coverage by $T_{\max}$* is checked only on runs without faults. On fault runs the matrix records it as not
+  applicable; those runs are judged by coverage_fault, with the $1.5\,T_{\max}$ deadline.
+- *Detection.* The detection bound $B$ was violated in
+  <!--num:count_if(rho_detection<0 | failure_level=high)-->2 of the
+  <!--num:count(| failure_level=high)-->15 high-fault runs: small map, seed 1004 (robustness
+  <!--num:min(rho_detection | run_id=small_high_s1004)-->-24.89 s) and medium map, seed 1004 (robustness
+  <!--num:min(rho_detection | run_id=medium_high_s1004)-->-14.79 s). In both runs the scout was killed while the
+  30 s blackout was in progress, and the coordinator declared it failed about one heartbeat timeout after the link
+  returned, then reassigned its work in the same tick (`runs/matrix/<run>/meta.json`, field `fault_schedule`, and
+  `events.jsonl`). These are exactly the high-fault runs whose failure time fell inside the blackout; in every
+  other high-fault run the failure was declared within $B$. This is the mechanism that falsification found for every detection counterexample (Section 6.6):
+  a failure is not observable during a blackout, so no heartbeat detector can declare it within $B$ of the failure
+  itself. The specification's clock should start when the failure becomes observable, that is, at the later of
+  the failure and the end of the blackout; we keep it as written and report the violations.
+
+![Robustness per run and specification by failure level (held-out seeds, simulation). Filled markers are checked runs, hollow markers vacuous runs, crosses runs where the specification does not apply.](../../results/plots/robustness_distributions.png){width=100%}
 
 ### 6.6 Falsification
 
@@ -931,28 +1044,44 @@ fail them). -->
 
 ### 6.7 Analysis
 
-<!-- TODO(after fill): rewrite each paragraph so it matches the filled numbers. Keep the structure: evidence
-first, then interpretation, labelled as such. -->
+Each paragraph gives the evidence first and then our interpretation.
 
-**Safety.** If the minimum separation robustness is at least 3 m, the CBF buffer was never used up in the matrix.
-This is consistent with the guarantee of Section 4.7, but the guarantee itself does not apply when several
-neighbours or a manoeuvring neighbour are involved (A1). A smaller positive minimum shows that part of the buffer
-was consumed. Any negative value is a violation and must
-be explained from its trace.
+**Safety.** *Evidence:* separation and NFZ robustness were positive in every held-out run; the lowest separation
+robustness was <!--num:form2.min_rho_separation_m-->2.99 m and the lowest NFZ robustness
+<!--num:form2.min_rho_nfz_m-->11.79 m. The final falsification campaign also found no separation counterexample.
+*Interpretation:* the braking-distance barrier kept the drones apart in every run we tried, using almost none of
+its buffer. This is consistent with the guarantee of Section 4.7, but it is empirical evidence: the guarantee
+does not cover several neighbours or a manoeuvring neighbour (A1). The NFZ counterexamples of falsification all
+involve a failed scout flying home uncontrolled (Section 6.6), a fault mode the evaluation runs do not include.
 
-**Faults.** The detection and reassignment specifications test the derived bound $B$ and the 10 s replanning
-requirement. Vacuous runs are excluded from the interpretation. A violated detection specification in a run
-with a blackout is expected from Section 4.6: a failure hidden by a blackout cannot be declared within $B$, and
-falsification found only such cases (Section 6.6). We classify it as a specification (observability) issue, not a
-controller bug. A violated no_false_failure specification would be a controller defect; the final falsification
-run found none.
+**Faults.** *Evidence:* in the high-fault runs, reassignment always happened in the tick of the declaration,
+communication always recovered after the blackout, and no live scout was declared failed. The detection bound
+was violated in exactly the runs in which the scout failed during the blackout. *Interpretation:* the heartbeat
+detector behaves as designed, and its one weakness is the observability limit of Section 4.6, which both the
+held-out runs and falsification expose. We classify these violations as a specification (observability) issue,
+not a controller defect: the bound should be measured from the moment the failure becomes observable.
 
-**Falsification.** If TPE falsifies more campaigns than random search, or reaches lower best robustness at the
-same budget, that is evidence that guided search helps on this system. With few campaigns per cell, this is not a
-statistically strong comparison. Specifications that neither method falsified are not proven safe (Section 4.10).
+**Coverage.** *Evidence:* every run reached 95 % coverage by its deadline, and the slowest high-fault runs needed
+more than $T_{\max}$ but less than $1.5\,T_{\max}$. *Interpretation:* reassignment lets two scouts finish the
+search after losing the third; the price is time, not coverage. $T_{\max}$ was calibrated on the same system
+(Section 6.8), so this shows that the deadlines fit the system, not that they are fast in absolute terms.
 
-**Perception.** Recall and false-victim rate combine detector errors, geotag errors, fusion and coverage. Missed
-victims in uncovered cells are a coverage failure, not a detector failure.
+**Falsification.** *Evidence:* TPE falsified <!--num:sum(n_falsified | method=tpe)@falsify-->5 of
+<!--num:sum(n_campaigns | method=tpe)@falsify-->21 campaigns and random search
+<!--num:sum(n_falsified | method=random)@falsify-->6 of <!--num:sum(n_campaigns | method=random)@falsify-->21. On
+every specification where the two differ, TPE reached the lower best robustness (Section 6.6 table), for example
+<!--num:min(min_best_robustness | spec=separation, method=tpe)@falsify-->0.928 m against
+<!--num:min(min_best_robustness | spec=separation, method=random)@falsify-->2.848 m for separation.
+*Interpretation:* guided search pushed closer to the boundary, but it did not falsify more campaigns. With three
+campaigns per specification and method this is not a statistically strong comparison, and the specifications that
+neither method falsified are not proven safe (Section 4.10).
+
+**Perception.** *Evidence:* the detector finds most people on real test photos, but pooled victim recall in the
+no-fault missions is low, while most reports are correct. *Interpretation:* the system trades recall for
+precision. The loss lies in the simulated mission pipeline (Section 6.4), not in the detector on real images.
+Coverage explains almost none of the missed victims, since every run imaged almost all reachable cells. For a search
+and rescue mission, missed victims are the costlier error, so the confirmation and reporting rules are the first
+thing to revisit, on tuning seeds, in future work.
 
 ### 6.8 Limitations
 
@@ -969,6 +1098,12 @@ victims in uncovered cells are a coverage failure, not a detector failure.
 - The detector is trained on HERIDAL (Croatian terrain), while the simulator composites crops onto New Zealand
   orthophotos, so there is a domain gap.
 - At most one failure per run.
+- Victim recall in the simulated missions is low (Section 6.4). The confirmation rules and the reporting
+  probability were not re-tuned for the trained detector, and the confidence model was fitted on tuning missions
+  that ran longer than the small-map held-out missions. These choices were fixed before the held-out runs and
+  deliberately left unchanged afterwards, so the reported recall reflects them.
+- The detection specification measures its bound from the failure itself, so it counts failures hidden by a
+  blackout as violations even though no heartbeat detector could see them (Sections 4.6 and 6.5).
 
 ## 7. Conclusion
 
@@ -982,7 +1117,10 @@ parameters. Some parts are formal:
 - the barrier-function invariant, under stated assumptions.
 
 Everything else (coverage, victim recall, the frequency of violations) is empirical simulation evidence, and we
-report it as such.
+report it as such. On the held-out simulated missions, separation, NFZ, reassignment, communication recovery and
+no-false-failure held in every run, and every run met its coverage deadline. The failure-detection bound failed
+only when the failure happened during a radio blackout. Victim recall stayed low at moderate precision, a gap between
+the detector on real photos and the simulated mission pipeline that we report as a limitation.
 
 Falsification on the simulator found two controller defects: a loss of separation against an uncontrolled failed
 scout, and a false failure declaration after a short blackout. We fixed both (the first with the braking-distance

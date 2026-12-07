@@ -3,7 +3,7 @@
  "source_csv": "results/figures/csv/06_falsification.csv",
  "csv_sha256": "25c1f5d8d694cb7dcedab8255d022b60e0afc83b1185778f64ff604e6daf8525",
  "generator": "swarm.figures.falsification",
- "created_utc": "2026-12-06T08:29:26+00:00",
+ "created_utc": "2026-12-06T22:56:11+00:00",
  "inputs": [
   {
    "path": "results/falsification.csv",

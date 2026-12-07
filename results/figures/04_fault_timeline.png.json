@@ -3,7 +3,7 @@
  "source_csv": "results/figures/csv/04_fault_timeline.csv",
  "csv_sha256": "5d25b3c74f0adf9592a184f528402b8aebeeeb50dc867203dec47e0828541f43",
  "generator": "swarm.figures.traces",
- "created_utc": "2026-12-06T05:11:35+00:00",
+ "created_utc": "2026-12-06T22:56:07+00:00",
  "inputs": [
   {
    "path": "runs/verify_coord_high/trace.csv",

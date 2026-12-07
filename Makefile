@@ -76,11 +76,11 @@ eval:
 	$(PY) -m swarm.experiments.runner --split $(SPLIT) --sim $(SIM_RUNNER) --procs $(PROCS) $(EVAL_FLAGS)
 
 ## demo: one small mission with a scout failure, then the demo video  -> runs/demo/demo.mp4 + runs/demo/stills/
-##       make demo DEMO_FLAGS="--perception onnx --model <path>"   (flags for swarm.sim.run; default: COCO dev model)
+##       make demo DEMO_FLAGS="--perception onnx --model <path>"   (flags for swarm.sim.run; default: trained HERIDAL model + fitted files from config.toml)
 ##       make demo DEMO_RENDER_FLAGS="--speed 4 --feed s2"          (flags for swarm.demo.render)
 DEMO_OUT          ?= runs/demo
 DEMO_SEED         ?= 0
-DEMO_FLAGS        ?= --perception onnx --model swarm/perception/_dev/yolo11n.onnx
+DEMO_FLAGS        ?= --perception onnx --fitted
 DEMO_RENDER_FLAGS ?=
 .PHONY: demo
 demo:

@@ -3,7 +3,7 @@
  "source_csv": "results/figures/csv/05a_geotag_mc.csv",
  "csv_sha256": "152eddd2f0d44c80af48105598e5f75888a804b9a1744e43f18f390167b598ff",
  "generator": "swarm.figures.geotag",
- "created_utc": "2026-12-06T05:11:47+00:00",
+ "created_utc": "2026-12-06T22:56:10+00:00",
  "inputs": [
   {
    "path": "swarm/perception/results/geotag_mc.json",
