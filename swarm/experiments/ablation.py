@@ -166,6 +166,24 @@ def sign_test_p(diffs) -> float | str:
     return round(float(binomtest(sum(1 for d in nz if d > 0), len(nz), 0.5).pvalue), 6)
 
 
+def seed_cluster(pairs) -> dict:
+    """Paired differences averaged per seed first. One seed draws the same killed scout, kill-time fraction and
+    blackout fraction on every map size (swarm.sim.faults uses stream(seed, "faults")), so the per-map pairs of one
+    seed are not independent; the seed is the independent unit. Sign test over the per-seed mean differences."""
+    by_seed = defaultdict(lambda: ([], []))
+    for a, b in pairs:
+        ca, cb = _f(a["cov_at_deadline"]), _f(b["cov_at_deadline"])
+        ra, rb = _f(a["victim_recall"]), _f(b["victim_recall"])
+        by_seed[a["seed"]][0].append(ca - cb)
+        if ra is not None and rb is not None:
+            by_seed[a["seed"]][1].append(ra - rb)
+    dc = [sum(c) / len(c) for c, _ in by_seed.values() if c]
+    dr = [sum(r) / len(r) for _, r in by_seed.values() if r]
+    return {"n_seeds": len(by_seed), "n_seeds_cov_lower": sum(1 for d in dc if d < -1e-9),
+            "p_sign_cov_seed": sign_test_p(dc), "n_seeds_recall_lower": sum(1 for d in dr if d < -1e-9),
+            "n_seeds_recall_higher": sum(1 for d in dr if d > 1e-9), "p_sign_recall_seed": sign_test_p(dr)}
+
+
 def summarise(rows: list[dict]) -> list[dict]:
     by_key = {(r["variant"], r["map_size"], r["failure_level"], r["seed"]): r for r in rows}
     out = []
@@ -226,6 +244,7 @@ def summarise(rows: list[dict]) -> list[dict]:
                     "n_pairs_recall_lower": sum(1 for d in d_rec if d < -1e-9),
                     "n_pairs_recall_higher": sum(1 for d in d_rec if d > 1e-9),
                     "p_sign_recall": sign_test_p(d_rec),
+                    **seed_cluster(pairs),
                 })
     return out
 
