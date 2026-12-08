@@ -42,8 +42,8 @@ in <!--num:form2.pass_pct-->100.0 % of runs, and coverage of the reachable area 
 <!--num:count(| failure_level=high)-->15 runs with a scout failure; in both, the scout failed during a radio
 blackout, which no heartbeat detector can see. In a paired ablation with the same fault draws but no reassignment
 (fitted sensor model instead of the detector), coverage by the fault deadline was lower in every one of the
-<!--num:max(n_pairs | failure_level=high, map_size=all, variant=b0)@ablation_sum-->15 high-fault pairs and reached
-95 % in only <!--num:max(pct_cov_ok | failure_level=high, map_size=all, variant=b0)@ablation_sum-->26.7 % of them.
+<!--num:max(n_pairs | failure_level=high, map_size=all, variant=b0)@ablation_sum-->15 high-fault pairs (five
+independent fault draws) and reached 95 % in only <!--num:max(pct_cov_ok | failure_level=high, map_size=all, variant=b0)@ablation_sum-->26.7 % of them.
 Victim finding is the weak part: without faults, pooled victim
 recall was <!--num:coord1.recall_pooled-->0.17 with a false-victim rate of
 <!--num:coord1.false_victim_rate_pooled-->0.26, far below the detector's recall on real photos (below).
@@ -1123,7 +1123,7 @@ so different kill timing does not explain the trend. Together with Section 6.3, 
 Section 6.8 that reassignment, not spare time before the deadline, is what lets two scouts finish the search.
 
 **Victims.** *Evidence:* scored at the same time, the mean paired recall difference (B0 minus dynamic) was
-<!--num:max(d_recall_mean | failure_level=high, map_size=all, variant=b0)@ablation_sum-->-0.0733. B0's recall was lower
+<!--num:max(d_recall_mean | failure_level=high, map_size=all, variant=b0)@ablation_sum-->-0.07. B0's recall was lower
 in <!--num:max(n_pairs_recall_lower | failure_level=high, map_size=all, variant=b0)@ablation_sum-->10 pairs and higher
 in <!--num:max(n_pairs_recall_higher | failure_level=high, map_size=all, variant=b0)@ablation_sum-->2. Per seed, it was
 lower on <!--num:max(n_seeds_recall_lower | failure_level=high, map_size=all, variant=b0)@ablation_sum-->3, higher on
@@ -1131,8 +1131,8 @@ lower on <!--num:max(n_seeds_recall_lower | failure_level=high, map_size=all, va
 (sign test, $p =$ <!--num:max(p_sign_recall_seed | failure_level=high, map_size=all, variant=b0)@ablation_sum-->0.25).
 B0 reported fewer victims (<!--num:max(n_reported_sum | failure_level=high, map_size=all, variant=b0)@ablation_sum-->191
 against <!--num:max(n_reported_sum | failure_level=high, map_size=all, variant=dynamic)@ablation_sum-->252), and its mean
-precision was higher (<!--num:max(precision_mean | failure_level=high, map_size=all, variant=b0)@ablation_sum-->0.5917
-against <!--num:max(precision_mean | failure_level=high, map_size=all, variant=dynamic)@ablation_sum-->0.5407).
+precision was higher (<!--num:max(precision_mean | failure_level=high, map_size=all, variant=b0)@ablation_sum-->0.59
+against <!--num:max(precision_mean | failure_level=high, map_size=all, variant=dynamic)@ablation_sum-->0.54).
 *Interpretation:* the victim effect is in the expected direction but inconclusive. Victims in the orphaned sector are
 only part of all victims, and with the sensor model detection is itself random.
 
@@ -1225,6 +1225,9 @@ thing to revisit, on tuning seeds, in future work.
 
 - Simulation only, with flat ground and noise-free neighbour sensing.
 - Five held-out seeds per cell give wide uncertainty.
+- One seed draws the same killed scout and the same kill and blackout times, as fractions of $T_{\max}$, on
+  all three maps, so the high-fault runs are five independent fault draws, not fifteen. Both detection violations
+  come from one of them (seed 1004, Sections 6.5 and 6.7).
 - Falsification runs without perception, on the small map and with tuning seeds. Wind is not searched, because
   the simulator has no wind parameter in the search space yet.
 - In falsification, a failed scout with silent drift flies straight back to its launch pad. This simulator choice
